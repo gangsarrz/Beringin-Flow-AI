@@ -1,0 +1,1378 @@
+[
+  {
+    "text": "Bu Tuti pesen sate 200 tusuk lontong 25 biji diambil bisa nggak dik.?",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Slmt MLM cak Nasir,,,pesan sate lontong 7,500an 10 Bks n 3 Bks 10,000 an DIAMBIL sokpg an bs kah ? Mtrnwn",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "110",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "23 mRet | Antar ke masjid al ikhlas jl. Kemuning",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Sate cilik",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "10 + lontong 1 dibungkus pisah | Jpuk warung",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Anter iGD DKT",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Mb Diana",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Slmt pg cak Nasir klo | pesen sate 10.bks 7,500 n 2 bks 10 rb an Digojekkn ke Jl Menur .bs kah ? Hr ini,,,,,mtrnwn",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Mb citra | Antar ke rumah",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Rita ngawen | Ambil rmh",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Minggu 16 agts | Brambang banyak | Sambal banyak | Durung bayar | Jpuk omah | Irvan",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan lontong 18",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Jpuk omah",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Kak pesan untuk | Diambil wib | - ⁠sate 1 porsi (bumbu terpisah) | Raras | Durung bayar | Jpuk sukowati",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Nanti sore 16 porsi sate lontonge diutuhke 16bj",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "BPR Kridaharta | durung bayar",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Ambil d rumah | Nana",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "(+) sambal | Ambil sukowati",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "10 porsi Sate | diantar ke Jl Merdeka Selatan (SPBU Diponegoro | Sonny | Jam 10.30 | Antar | Belum bayar",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "SMA Sita | Nanti 18.00",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate 80 lontong 16",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Slmt mlm cak Nasir,,,bs pesan 10 sate 7,500 an n 2 bks 10=rb an DIAN, DIANTAR ke jlmMenur. =bs kah ,?.tks",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "An Lis | Sukowati",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "KLO ada bs pesan 4 Bks lontong sate 10 RB an n 8 Bks 7,500 an,,,sy ambil nan,,,,tks, Bu darmadi",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Senin 19 okto | Jupuk sukowati | Durung bayar | Via",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Sukowati",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Ambil Sukowati | Java | SL besar 11 box",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Mas bisa pesan sate pesan sate 50 tusuk bisa u diambil pagi 🙏, Yg @1200/tusuk, Diambil | Bumbu dipisah, Iso g?",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Perimtiningsih",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Diambil pagi saget mas?, jam 7",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Anter | 📌Apotek DKT | 📌ruang cempaka | Sate lontong kecil 15 rb an = 4 | Sate lontong kecil 10 rb an = 3",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "pakai mika",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Ambil rumah | Agung",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Ambil dirumah | Fahmy",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesenan 23 porsi d enteni | Ra iso Bali",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Sari",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Mita | Hari? | Diambil?",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate lontong 20",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "tanpa kulit | Jam 8 pagi | Ambil rumah | Mb enyrose soto patimura",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "FIK | Antar",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Ambil rumah | Bayar qris",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Yulia dkt | Antar IGD dkt",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Klo sokpg Mnggu di gojekkn,,,sy pesan 8 lontng sate 7,500 an n 3 bks 10 ,000 an,,,bs kah ?, Dri bu Darmadi jl Menur,,mtrnwn",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Bude tatik | diambil",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Mb nur | Ambil rumah | Lunassss <This message was edited>",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Jpuk warung | Drung bayar | Mita molina",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Diantar Jl hasanudin Rt4. rw15 Gg1 sidomulyo, ngawen sidomukti salatiga",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Jpuk warung | Durung bayar | BNI kheila",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "tak ambil rumah an | Lombok brambang bawah",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate kecil 125 lontong 20",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Sate lontong dobel 12 bungkus x16rb | Antar sadua",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Kirim ke panti werdha menara kasih",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "kak, mau pesan untuk",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "BPR Restu | Ambil Sukowati",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Sate 30rb | Trya VK DKT | antar",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Jam 5 sore | SB 150 | Lontong 30 | Ambil Sukowati",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate kecil lontong 170",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Slmt pg vak Nasir,,,,klo pesen 3 lontong..n 50 tsk sate sy ambil nan bs kah ? Mtrnwn dr bu Darmadi jl Menur",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Durung bayar | Jpuk warung | Arini",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate kecil 100 lontong 10",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Etas WidhiJayanto.vcf (file attached), Mas, | -120 tusuk | Tak ambil ya mas | Widhi | Jpuk warung | Durung bayar",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Selamat sore, Kak.. | Mau pesan sate ayam 230 tusuk (tanpa lontong) diambil pagi | tanpa lontong",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Mb inul | Sate 300 rb an x 2 | Lontong 50 rbx 2",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "sate lontong kecil 30 bungkus x7000 utk , Di PPA bethel area",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Sobirin | Sambal, cabe, bawang merah pisah | Diambil sekitar sore",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Slmt mlm cak ,,,pesan sate lontong utk sokpg Mnggu di OJEKKAN ,30 ke Menur bs kah ,?!?!, Klo bs,,,12 bks a 7,500 n 2 bks a 10 ,000, jg jml 90 rb,,,,tks",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Slmt mlm cak Nasir,,,,klo sokpg ( sy ambil nan),,,,pesan 5 bks sate 10 rb an n 4 bks 7,500 an,,,,bs kah ? Mtrnwn",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Antar ke jl. Diponegoro 87 depan samsat | Ari setiawan",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate lontong 60 bungkus",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Bude Tatik",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Ambil kota",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Ralat | tanpa kulit",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Diambil jam e menyusul (antara -3 sore",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Sate kecil 300rb | Sigit",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Rabu 20 agust",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Kon ngojekke | Rumah ies yudhisworo | Singosari I no 4 Salatiga | ( Gang depan kantor kecamatan Tingkir Salatiga)",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Jl Arjuna no 90a kr alit Salatiga , samping perumahan Felicia | BU yulis DPRD <This message was edited>",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Gang clinic bening kanan jalan rumah ke2. Abon rambutan | Lunas (no hp di wa mas nasir)",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Slmt mlm cak Nasir,,,klo pesan utk sokpg diambil =nan,,,lontong sate 10=rb an 5=bks n 7-500 an.,,bs kah ? Mtrnwn,, Yg 7;500 an 10 bks",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Sate pagi : 1.000 | Sate siang jam 11 : 1.000 | Antar yaa mas ipul",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate kecil 400 lontong 130",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Mb Inul | Antar",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate besar 625 lontong 100",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Bayar 50 | Bapak2 tuo sing pesen mengko",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Dibuat 2 plastik, per plastik 100 tusuk ya, dan doble sambel kacang | Ayo jeg",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate kecil 120 lontong 15",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Etik dkt | jupuk ojek | Ambil d rumah",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "📌 Risa | Ambil rumah | 📌 PPA Agape | Belum bayar | Antar | Jam 1 siang",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Antar ojol | Nadhine shop",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "SK 20 | Ambil di rumah",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Diambil wib",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Nnti -19.00 ambil rmh | L5",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Slmt mlm cak Nasir,,,,klo sokpg pesan lontong sate diambil an,,,bs kah ?, Klo bs,,,5 bks 10 rb an n 4 bks 7,500 an,,,jd jml 80 rb,,,tks",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate lontong 15 lontong 1",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Anna Indri | SK 100 | Ambil d rumah",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Di ambil di Sukowati",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Blm byr",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Slmt mlm cak Nasir,,,sy pesan 12 bks lontng sate a: 7,500 an,,,utk sokpg Mnggu,,,sy ambil nan,,,bs kah ? Mtrnwn dri bu Darmadi jl Menur",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Order sate ntar sore tak ambil, 40 tusuk ya",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Nonik | g pake lontong sate aja | 50 tusuk (yg harga 1200/tusuk) | diambil ajeg | Apa bisa ?",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Slmt mlm cak Nasir,,,,bs pesen lontong sate utk sokpg Mnggu diambil nan ,?, Klo bs,,,,4 bks 10 rb an n 4 bks 7,500 an,,,,jml.70 rb,,,tks",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate besar 350 lontong 50",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Anik",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate kecil 150",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate kecil 325 lontong 65",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Ambil di rmh | An. Mb ningrum",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Sate kecil 60 tsuk pagi",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan lontong 110",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Astadi , pagi | Ambil Sukowati",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Jegboy | Ambil Sukowati",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Ambil sukowati | Durung bayar",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Durung bayar | Jpuk omah | Kei 55tsuk",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate kecil 220 lontong 20",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Jupuk sukowati | Durung bayar",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Sabtu 15 agts | Durung bayar | Jpuk warung",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Ambil d rumah | Pesen mae",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate besar 100 lontong 15",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "TK ambil makasih | Sidomuncul",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Wes pesen lwat wa",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Ryan kesuwen",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Irma | Ambil rumah",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "slmt pg cak Nasir,,,klo pesen utk di antr / fi gojek kn nan pg ni bs kah ?, Klo bs,,,,12 bks 7 ,500an n 2 bks 10 rb an lontong sate spt biasa, Diantr ke bu Soedarmadi jl Menur no 1,,,,mtrnwn",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Atina fawaida | Sate gede, Pesan u pagi | Cabe bawang brambang dipisah | Bumbu sudah dg kecap | Plus 50 tusuk (yg @1200/tusuk) | Bumbu dipisah | Ada brambang cabe | Bisa ya ?",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate besar 260 lontong 45",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "18.30 | Ambil sukowati",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "/6sore | Besok diambil jam 5 sore buatkan nota GKI Salatiga ya",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "pesan 20 bks sate untuk nanti sore yg harganya @ 11rb ( sate gede 5 lontong 1",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Ambil rumah",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Etas monica",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate 10 lontong 1",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Slmt mlm cak Nasir,,,,pesan sate lontong utk Mnggu sokpg,,,diantar ,30 ke Menur bs .kah ,? Tks, Klo bs pesan ,,5 bks 10 rb an n ,8 bks 7,500 an,,,o",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "L15",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Ambil rumah | Rini",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate besar 100",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "tanpa kulit",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Ambil rumah | Pesen Ng Mae",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Mau pesen buat , bisa gak?",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Extra sambal | Kristina",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate kecil 100 lontong 25",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Antar pesankan jegboy | Kristina, Perumahan Warak (depan SMK Negeri 2), Jl.Antasena Dalam no.13 | RT 1 RW 9 | Perum Grigas, Dukuh,Sidomukti",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Diambil ojek diwarung | Laksmi",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "/jam 1 | tanpa kulit",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Mb Atik bensin | Ambil d rumah",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate besar 400 lontong 50",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Jumat 8 agts | Antar smuki",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Slmt mlm cak,,,klo pesen lontong ste utk sokpg diantr ke Menur pg bs kah ? Mtrnwn,, Klo bs,,,,5 bks 10 rb an n 8 bks 7,500 an ,,jml 110 rb tambh ongkir",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Pesan sate kecil 200 lontong 20",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Antar Kanisius",
+    "intent": "pesanan_baru"
+  },
+  {
+    "text": "Jd lontonge nambah 30 kui, Jadinya bungkusan",
+    "intent": "ubah"
+  },
+  {
+    "text": "Nti uang e tak krm mas, Plastic nya di tulis mas, Iki wa dr wonge brusan",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Note: kacang dan kecap pisah | Brambang dan lombok sendiri2",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Retno",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "PPA Agape Bethel Area",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "ok, pesen 21 bungkus buat besuk, dianter ke PPA ya mas",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Antar wib",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Ninik karisma | Sambel jaluk tambah",
+    "intent": "ubah"
+  },
+  {
+    "text": "Pesan 2 bungkus",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Ganti",
+    "intent": "ubah"
+  },
+  {
+    "text": "PPA Agape",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Lontonge nambah 5",
+    "intent": "ubah"
+  },
+  {
+    "text": "Baik, pesan untuk : | * * pagi* sebanyak 500 tusuk | * Minggu 20 April 2025 *jam 6 pagi* sebanyak 1000 tusuk | * Minggu 20 April 2025 *jam 11 siang* sebanyak 1000 tusuk, Total 2500 tusuk untuk 2 hari tapi pengiriman 3x, https://maps.app.goo.gl/QWne5ipqQkV7Mxje7?g_st=ac, Kesitu kak, Jl. Noroyono no. 39 Rt 3 Rw 10 Dukuh Krajan Sidomukti",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Maju jadi",
+    "intent": "ubah"
+  },
+  {
+    "text": "Nambah dadi 350 | Jpuk ng omah",
+    "intent": "ubah"
+  },
+  {
+    "text": "Tambah lontong utuh 20 | Dyah uksw | Jpuk warung",
+    "intent": "ubah"
+  },
+  {
+    "text": "Tambah lontong 30 ditalangi ojeknya dlu",
+    "intent": "ubah"
+  },
+  {
+    "text": "Iki maju wes bayar",
+    "intent": "ubah"
+  },
+  {
+    "text": "nek g iso nganter tlg ngabari sebelum biar diambil suami plg kerja",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Satene nambah 50",
+    "intent": "ubah"
+  },
+  {
+    "text": "Tambahi 5porsi dadi 30",
+    "intent": "ubah"
+  },
+  {
+    "text": "Nambah 50 didewekke | Jupuk",
+    "intent": "ubah"
+  },
+  {
+    "text": "Pesen sate untuk besuk | Sebanyak ; 16 porsi ( 160 ) tusuk. | Sambal tolong ditambahi yaa.",
+    "intent": "ubah"
+  },
+  {
+    "text": "Pesan 70 bungkus",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "(Kalo tidak ba ambil nanti di ojekke)",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Nambah jadi 33 | diambil",
+    "intent": "ubah"
+  },
+  {
+    "text": "Pak darmono sidone diterke",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Ambil dirumah | Satene tambahi 5tsuk",
+    "intent": "ubah"
+  },
+  {
+    "text": "jpuk warung",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Dijupuk",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "juali ditempat | Cleo 50 | Teh 50 | Kris BcA | Sudah nambah 150 uang buat yg jaga",
+    "intent": "ubah"
+  },
+  {
+    "text": "Tahun depan sisanya",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Jpuk",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Ganti tanggal | Dijupuk",
+    "intent": "ubah"
+  },
+  {
+    "text": "Ttp",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Antar ke KPP Pratama | Sambel minta tambah, wingi kurang | Rara",
+    "intent": "ubah"
+  },
+  {
+    "text": "sidone",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Nambah lontong 40 rung bayar",
+    "intent": "ubah"
+  },
+  {
+    "text": "Tambah 40rb",
+    "intent": "ubah"
+  },
+  {
+    "text": "170 tsuk | 15 x 2 | 10 x 12 | Jpuk warung",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Yo gpp nk dijpuk nk kota normal wes buka",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Nambah 120 | Dadine pesenane 270",
+    "intent": "ubah"
+  },
+  {
+    "text": "Minta tambah sambal | Ambil di rumah",
+    "intent": "ubah"
+  },
+  {
+    "text": "Diojekke | Hadi utomo akupuntur perum prajamukti blok A20 kcandran, tekan gone",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Ganti | Anggun 150 tsuk | Allea 150 tsuk | Rendi 100 | Zhafran 150 tsuk | Ambil d rumah",
+    "intent": "ubah"
+  },
+  {
+    "text": "17 agts | Rendi 200 | 18 agts jam 7 | Dinda 150 | Anggun 150 | Alea 150 | Rendi 100 | Zafran 150 | Iin 50 | Iki fix",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Kirim , Bu siti tambahi dadi 20",
+    "intent": "ubah"
+  },
+  {
+    "text": "Kon hubungi nomer iki",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Tambah sambel 20k | lindra",
+    "intent": "ubah"
+  },
+  {
+    "text": "Mgko uksw sg kardusan dadine 10",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Diganti",
+    "intent": "ubah"
+  },
+  {
+    "text": "Yg ubah jam jadi",
+    "intent": "ubah"
+  },
+  {
+    "text": "Dijupuk mgko",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Santi | Jpuk sukowati | Durung bayar | Sambel minta tambah",
+    "intent": "ubah"
+  },
+  {
+    "text": "Ambil",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Tambah lontong utuh 5 dikon nalangi ojeke",
+    "intent": "ubah"
+  },
+  {
+    "text": "Sate nambah 100 | Lontong nambah 15",
+    "intent": "ubah"
+  },
+  {
+    "text": "Tambah sambel 5rb | tanpa kulit",
+    "intent": "ubah"
+  },
+  {
+    "text": "mangkat",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Sambele jaluk tambah",
+    "intent": "ubah"
+  },
+  {
+    "text": "Tambahi 5 bungkus",
+    "intent": "ubah"
+  },
+  {
+    "text": "Mts al irsyad, Saya sarjiyanto al irsyad",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Iki d bungkus kota po omah ? | Jam Piro ?",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Sambel lombok brambang jaluk tambah, soale arep dibagii dewe karo wonge dadi 50porsi <This message was edited>",
+    "intent": "ubah"
+  },
+  {
+    "text": "- (nota 2): 115 porsi/1.150 tusuk sate+lontong, lontong tambah 100bj | Mas JD psen u ya | - (nota 3) :35 porsi/350 tusuk sate + lontong | - pincuk sedia 100 | Sido Muncul",
+    "intent": "ubah"
+  },
+  {
+    "text": "Yg 115porsi rencana diisi sate 5tsuk, jaluk tambah sambel",
+    "intent": "ubah"
+  },
+  {
+    "text": "Mas pesen | 5 porsi 20ribuan | Ambil , Mbak tri",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Mas, nanti diantar ke ruang guru nggih ditaruh di meja ruang tamu itu saja mas . Karena kelas saya jauh di ujung dekat kantin. Matur nuwun 🙏",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "antar ke syamilla",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Sambel jaluk tambahi | Amel | Durung bayar | Jpuk omah",
+    "intent": "ubah"
+  },
+  {
+    "text": "Antar kurang gunting",
+    "intent": "ubah"
+  },
+  {
+    "text": "SB 20 campur kulit | Tambah 1 plastik sambel | SL 2 (nota sendiri) | Sido Muncul | Durung bayar | Jpuk omah",
+    "intent": "ubah"
+  },
+  {
+    "text": "Pul iki digawekke ya wingi ibu e ngomong /4 gitu",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Revisi | Kirim",
+    "intent": "ubah"
+  },
+  {
+    "text": "SBTK 250K",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "PPA Agape | 41sate lontong @ Rp 7.000,- | Antar",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "SB 50tsuk sambel minta tambah | Antar es kimo jl. pemotongan",
+    "intent": "ubah"
+  },
+  {
+    "text": "50 tsuk x 2 | Antar ke paket kobra",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Diundur , Jam 9",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Di warung | Tanpa kulit",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "40porsi x 20 | Bina jaya",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Nambah sate tok 1 porsi",
+    "intent": "ubah"
+  },
+  {
+    "text": "Nambah dadi 100 lontong 15 | Sambel jaluk tambah",
+    "intent": "ubah"
+  },
+  {
+    "text": "Lan pesenan sing 15 porsi mau ki bener? Dibungkus e gmna?",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "SBTK 100 <This message was edited>",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Nambah 70tsuk lontong 8 | Dijupuk sesok",
+    "intent": "ubah"
+  },
+  {
+    "text": "an jare",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Katanya sudah pesen buat tgl 1 Januari sb150+25 tusuk, jadinya nambah 50 tusuk dibungkus beda ambil jam 9",
+    "intent": "ubah"
+  },
+  {
+    "text": "Nambah sate tok 30",
+    "intent": "ubah"
+  },
+  {
+    "text": "Plus tambah 30 tusuk sate tanpa lontong | Per bungkus | 7 tusuk | Bumbu pisah | Kasi cabe dan bawang",
+    "intent": "ubah"
+  },
+  {
+    "text": "Mgko bengi 25 tsuk x 2 | Antar",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Mas pesan diambil pagi ya | 20 tusuk 1bungkus | 10 tusuk 1bungkus | total 60 tusuk.. | bumbu tolong disendirikan jd 3 ya.. Trimakasih 🙏, Mbake cleo dijupuk ng omah",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "80 tusuk | Diubah iki pesenane",
+    "intent": "ubah"
+  },
+  {
+    "text": "Untuk pesanan saya nanti sore tambah 5 bungkus @20 tusuk dan lontong 2 buah, <Media omitted>, Bina jaya nambah",
+    "intent": "ubah"
+  },
+  {
+    "text": "Ralat jpuk mgko",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Tambah sate 25k",
+    "intent": "ubah"
+  },
+  {
+    "text": "Lontong nambah 5",
+    "intent": "ubah"
+  },
+  {
+    "text": "/10, pakai kerdus, harga sudah termasuk kerdus",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Bedo wong | Jare mau wes wa | Kanggo ssok | 17 porsi loss",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Iki berarti",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "SL isi 5 tusuk+1lontong (30bks) nambah 5 bks lg diplastik sendiri | Ojekke | Adji Satoso | Jl Argoboga no.15 | RT 003 RW 013 | Perumh. Argomas Barat | Kel Ledok - Kec Argomulyo | Salatiga",
+    "intent": "ubah"
+  },
+  {
+    "text": "1. Indri : SK 80 tsuk jam 9 pagi blom bayar ambil rumah , sambel tambah",
+    "intent": "ubah"
+  },
+  {
+    "text": "Meylani dishub | Diambil WIB | 350 tusuk yg harga 1.200 | Ambil rumah <This message was edited>",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Bapak2 jare engko , Wes dijpuk?",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Lombok brambang glondongan aja, minta tambah sambel | Ambil rmh pagi",
+    "intent": "ubah"
+  },
+  {
+    "text": "Slmt siang mas.. | Sy ambil | Trimasksh, Njih mas | Tambah: | Trimaksh",
+    "intent": "ubah"
+  },
+  {
+    "text": "Iyo engko jam 4 sore, ojo 13 tok . Pesene 12bks tambahan e, Sing 300 lontong 50 diojekke engko bengi",
+    "intent": "ubah"
+  },
+  {
+    "text": "Ora ninggalin nomer hp | D jupuk jarene",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Aku ngmg g iso anter,akeh pesenan, jpuk omah | Kei 85porsi | <This message was edited>",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Nanti sore | Ojeke dr sini | Alamat: perum argomas timur no.42",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Maria | Jpuk warung | Durung bayar | Satene tambahi 5tsuk",
+    "intent": "ubah"
+  },
+  {
+    "text": "Satene tambahi 10tsuk | Durung bayar | Jpuk omah",
+    "intent": "ubah"
+  },
+  {
+    "text": "Tko pkaian anak kecil depan samsat",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Pesan 6 bungkus",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Kon ngojekke",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "150 | 20 | Jam stengah 3",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Nambah 2porsi SL @15k | Didewekke",
+    "intent": "ubah"
+  },
+  {
+    "text": "Nambah 7 porsi SL",
+    "intent": "ubah"
+  },
+  {
+    "text": "perum waris 1 blok mallory nomer 7 | gedangan,tuntang, retha",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "- ds. Kemukus : 120 porsi",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "- ds. Kebondowo : 125 porsi",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Rencana ada 2 tempat di joglo besar n Gasebo kaca,bkarnya JD satu d jogbes gpp tp klo bsa orge 2 u njualun d 2 tempat Krn org ku kurang mas, nympe pabrik,makasih",
+    "intent": "ubah"
+  },
+  {
+    "text": "Tambah lontong 20",
+    "intent": "ubah"
+  },
+  {
+    "text": "Jln Argobogo 15 perum Argomas Barat (samping gapura argomas barat I) an Adji Santoso",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Ika pratiwi | pesen sejumlah 1.050 tusuk yg *kecil* | Ambil rumah",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Ralat | Jpuk warung",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Tambah lontong 150 pcs | Pesenan Mega",
+    "intent": "ubah"
+  },
+  {
+    "text": "Nambah jadi | Jpuk omah",
+    "intent": "ubah"
+  },
+  {
+    "text": "Lontong nambah 10",
+    "intent": "ubah"
+  },
+  {
+    "text": "Belum bayar, Nambah lontong 35 pcs | Sate nambah 50 tsuk | Ambil rumah",
+    "intent": "ubah"
+  },
+  {
+    "text": "sudah ready di Wahid Prime | Sebanyak 600 tusuk | Full daging | Rp.1.200.000 sdh termasuj ongkir | Cabe dan bamernya dipisah. | Terima kasih kakak",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Pesan 5 bungkus",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Nambah 3 SL @10rb",
+    "intent": "ubah"
+  },
+  {
+    "text": "Ganti , sate 50 lontong 7",
+    "intent": "ubah"
+  },
+  {
+    "text": "Tambah sambel kc 15k | Ambil sukowati",
+    "intent": "ubah"
+  },
+  {
+    "text": "Jupuk ng omah",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Omane ambarawa | 110 porsi SL15k | djpuk ng warung <This message was edited>",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Sambel minta tambah | Bkar dipabrik sidomuncul",
+    "intent": "ubah"
+  },
+  {
+    "text": "diambil, wes lunas <This message was edited>",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Klau bisa nambah :",
+    "intent": "ubah"
+  },
+  {
+    "text": "Antar LBC",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "/12 siang",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Nambah 3 porsi SL pake dus, g pake lalapan. Lunas, <Media omitted>",
+    "intent": "ubah"
+  },
+  {
+    "text": "Lontong tambah 10",
+    "intent": "ubah"
+  },
+  {
+    "text": "Klo bs pesa. 5 bks 10 rb an n 4 bks 7,500 an,, tks, nan ato stengah 9,,,maaf, Bu darmadi",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Jare wonge uwes an mau",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Dino iki tutup warung terakhir",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "pesene, Buat jam 5 wes bayar",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Pesan 10 bungkus",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Arep dijupuk",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "S60 L10 | Warung",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "nek iso langsung terke | Notane drung",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Tambahan | warung",
+    "intent": "ubah"
+  },
+  {
+    "text": "Punya bude tatik pagi",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Tambah sambal 20rb | Ambil sukowati",
+    "intent": "ubah"
+  },
+  {
+    "text": "Desa samirono gone pak kadus | 50x4 sore | Senin 50x2 jam 5 sore",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Slmt siang mas | Tambah: | Sate =3porsi | Lontong =4biji | Sy ambil | Trimaksh",
+    "intent": "ubah"
+  },
+  {
+    "text": "Lontong sate 3 bungkus, sate tok 10 rb, MB yanti nambah",
+    "intent": "ubah"
+  },
+  {
+    "text": "<This message was edited>",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Tambah SB 30rb <This message was edited> | Ambil rumah",
+    "intent": "ubah"
+  },
+  {
+    "text": "Jadi pesene di wrung | Minta tambah sambal",
+    "intent": "ubah"
+  },
+  {
+    "text": "Lomtong 60 | Warung",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "SBTK 40 tsuk | Ambil rumah",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Mgko hubungi kui",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Nambah sate tok 2 porsi dibungkus terpisah",
+    "intent": "ubah"
+  },
+  {
+    "text": "Slmt sore Cak,,,,bs pesan utk Mnggu sokpg diambil nan ,,,, 4 bks a 7 500 an n 4 bks 10 rb an,,,jml 70 rb nggih,,,,mtrnwn",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Slmt mlm cak,,,klo sokpg pesan utk diambil nan bs kah?, Klo bs,,,5 lontng ste 10 rb an n 4 bks 7,500 an.,,,jml 80 rb,,,,tks",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Sambal nya minta beli tambah agak dibanyakin, Jegboy jupuk omah saiki",
+    "intent": "ubah"
+  },
+  {
+    "text": "/5 sore",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Jumlah menyusul",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Ambil rumah",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Jl. Patimura arah ke Pabelan, sebelum Jembatan Tol belok kanan arah Resto Batur, maju sedikit sudah masuk Ds. Glawan, location: https://maps.google.com/?q=-7.3022776,110.5250663, Nambah lontong 3 | Ke Glawan RT.02, RW.01. | Durung bayar",
+    "intent": "ubah"
+  },
+  {
+    "text": "Dijupuk dewe mgko ng warung",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "37 bumbu kacang dan 3 bumbu kecap | Jeggboy",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Sama nambah sate lontong @10.000 sebanyak 27 bungkus ya mas | Antar sd gendongan",
+    "intent": "ubah"
+  },
+  {
+    "text": "Diantar ya mas. Yg 30 ke ruang guru. Yg 27 ke kelas 4B samping kantin persis. Matur nuwun 🙏",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Mas Mail, maaf pesanan atas nama Budi untuk besok sore dibatalkan ya",
+    "intent": "batal"
+  },
+  {
+    "text": "Nuwun sewu pak, pesenan sate a.n. Bu Ratna batal nggih, wonten keperluan mendadak",
+    "intent": "batal"
+  },
+  {
+    "text": "Min, orderan sate 25 tusuk atas nama Rian tolong di-cancel ya",
+    "intent": "batal"
+  },
+  {
+    "text": "Maaf banget mas, pesanan atas nama Siska hari ini batal dulu ya",
+    "intent": "batal"
+  },
+  {
+    "text": "Pak Mail, sing pesenan 100 tusuk atas nama Pak Hendra mboten sios nggih, dibatalkan mawon",
+    "intent": "batal"
+  },
+  {
+    "text": "Mas, cancel pesanan atas nama Dimas sore ini ya, maaf mendadak",
+    "intent": "batal"
+  },
+  {
+    "text": "Halo pak, pesanan sate atas nama Ayu gak jadi diambil ya, tolong dicoret aja",
+    "intent": "batal"
+  },
+  {
+    "text": "Mas Mail, pesenanku (Fajar) sing 30 tusuk batal yo, udan deres",
+    "intent": "batal"
+  },
+  {
+    "text": "Nuwun sewu pak, pesenan Bu Wati kanggo arisan dibatalkan rumiyin nggih",
+    "intent": "batal"
+  },
+  {
+    "text": "Min, tolong batalkan PO atas nama Eko untuk sore nanti",
+    "intent": "batal"
+  },
+  {
+    "text": "Mas, pesanan atas nama Putri cancel ya, tamu di rumah gak jadi dateng",
+    "intent": "batal"
+  },
+  {
+    "text": "Pak, orderan atas nama Pak Bambang hari Sabtu gak jadi ya, mohon maaf",
+    "intent": "batal"
+  },
+  {
+    "text": "Assalamualaikum, hari ini warung buka jam berapa ya mas?",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Pak Mail, lokasi warungnya sebelah mananya beringin salatiga nggih?",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Mas, satu porsi sate ayam isinya berapa tusuk dan harganya berapa?",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Sugeng enjang sedoyo, mugi-mugi laris manis dinten meniko",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Nuwun sewu, pembayaran saged ngangge QRIS utawi transfer mboten?",
+    "intent": "non_pesanan"
+  },
+  {
+    "text": "Mas, di sini jual sate kambing juga atau khusus sate ayam aja?",
+    "intent": "non_pesanan"
+  }
+]
