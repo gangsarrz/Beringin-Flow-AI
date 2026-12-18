@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { getDb } from "@/lib/data/client";
-import { Field, btn, cx, inputCls } from "./ui";
+import { Field, IconSate, btn, cx, inputCls } from "./ui";
 
 /** Satu akun bersama untuk keluarga/pegawai. Akun dibuat pemilik di dashboard Supabase (pendaftaran umum dimatikan). */
 export function LoginScreen() {
@@ -30,10 +30,16 @@ export function LoginScreen() {
   };
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-5">
-      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-ember">Sate Beringin Pak Mail</p>
-      <h1 className="mb-1 text-[26px] font-bold tracking-tight">Pesanan PO</h1>
-      <p className="mb-6 text-sm text-ink2">Masuk dulu untuk melihat dan mencatat pesanan.</p>
+    <main className="mx-auto flex min-h-dvh max-w-sm flex-col px-6 pb-10 pt-[12dvh]">
+      {/* sampul buku pesanan */}
+      <IconSate className="size-16 -rotate-6 text-ember" />
+      <p className="mt-5 text-[15px] italic text-ink2">Sate Beringin Pak Mail</p>
+      <h1 className="font-judul text-[44px] font-bold leading-[1.02]">
+        Buku
+        <br />
+        Pesanan
+      </h1>
+      <p className="mb-10 mt-3 border-t-2 border-ink pt-3 text-[15px] text-ink2">Buat keluarga dan pegawai warung. Masuk dulu baru bisa lihat dan catat pesanan.</p>
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
         <Field label="Email" htmlFor="l-email">
           <input id="l-email" type="email" autoComplete="username" className={inputCls} value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -41,10 +47,11 @@ export function LoginScreen() {
         <Field label="Kata sandi" htmlFor="l-pass" error={error ?? undefined}>
           <input id="l-pass" type="password" autoComplete="current-password" className={inputCls} value={password} onChange={(e) => setPassword(e.target.value)} aria-invalid={!!error || undefined} />
         </Field>
-        <button type="submit" disabled={busy} className={cx(btn.primary, "w-full")} data-testid="login">
-          {busy ? "Masuk…" : "Masuk"}
+        <button type="submit" disabled={busy} className={cx(btn.primary, "font-judul mt-2 min-h-12 w-full text-[18px]")} data-testid="login">
+          {busy ? "Sebentar…" : "Masuk"}
         </button>
       </form>
+      <p className="mt-6 text-[13px] text-ink3">Lupa kata sandi? Tanya yang pegang akun warung.</p>
     </main>
   );
 }
