@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
+/* Token "buku nota warung". Lihat .interface-design/system.md */
+@theme {
+  --color-paper: #f6efe3;
+  --color-card: #fffbf3;
+  --color-sunk: #efe6d6;
+  --color-ink: #2b2420;
+  --color-ink2: #5a4c40;
+  --color-ink3: #6f5f52;
+  --color-line: rgba(43, 36, 32, 0.14);
+  --color-line-strong: rgba(43, 36, 32, 0.28);
+  --color-ember: #c4410a;
+  --color-ember-dark: #a63708;
+  --color-ember-soft: #fbe3d6;
+  --color-ember-ink: #7a3009;
+  --color-leaf: #4d6b3a;
+  --color-leaf-soft: #e3ebd9;
+  --color-leaf-ink: #2f4a20;
+  --color-amber-soft: #fbebc4;
+  --color-amber-ink: #5e4200;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius-ticket: 14px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 2px;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.sheet-in {
+  animation: sheet-up 160ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-in {
+    animation: none;
+  }
 }
