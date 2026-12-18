@@ -163,6 +163,46 @@ const CONTOH: [string, string, Harap][] = [
     { jenis: "ubah", cara: "ambil" }],
 ];
 
+// Sate lontong custom: harga mengikuti isi (SB 1.800, SK 1.200, L 2.000).
+const SL_CUSTOM: [string, string, Harap][] = [
+  ["nominal di luar paket", "sate lontong 12rb 3 porsi besok jam 9",
+    { items: ["SL-besar:3@12800(6+1)"], cek: ["items"] }],
+  ["nominal di luar paket, kecil", "sate lontong kecil 12rb 2 porsi besok jam 9",
+    { items: ["SL-kecil:2@12800(9+1)"], cek: ["items"] }],
+  ["nominal yang pas setelah dibulatkan", "sate lontong 17000 1 porsi besok jam 9",
+    { items: ["SL-besar:1@18200(9+1)"], cek: ["items"] }],
+  ["porsi lalu isi", "sate lontong 3 porsi isi 5 sate 1,5 lontong besok jam 9",
+    { items: ["SL-besar:3@12000(5+1.5)"], cek: ["items"] }],
+  ["isi lalu porsi, ukuran disebut", "sate lontong kecil isi 8 tusuk lontong 2, 4 porsi besok jam 9",
+    { items: ["SL-kecil:4@13600(8+2)"], takCek: ["items"] }],
+  ["isi tanpa kata 'isi'", "sate lontong besar 12 tusuk 2 lontong 5 porsi besok jam 9",
+    { items: ["SL-besar:5@25600(12+2)"], takCek: ["items"] }],
+  ["per porsi di belakang", "pesan 2 porsi sate lontong kecil, 10 sate 1 lontong per porsi besok jam 9",
+    { items: ["SL-kecil:2@14000(10+1)"], takCek: ["items"] }],
+  ["lontong setengah", "sate lontong besar 2 porsi isi 6 sate satu setengah lontong besok jam 9",
+    { items: ["SL-besar:2@13800(6+1.5)"] }],
+  ["isi sama dengan paket memakai harga paket", "sate lontong besar isi 7 sate 1 lontong 4 porsi besok jam 9",
+    { items: ["SL-besar:4@15000(7+1)"] }],
+  ["isi dan nominal tidak cocok", "sate lontong besar 2 porsi 15rb isi 5 sate 1 lontong besok jam 9",
+    { items: ["SL-besar:2@11000(5+1)"], cek: ["items"] }],
+  ["lontong per porsi tidak disebut", "sate lontong besar 3 porsi isi 5 tusuk besok jam 9",
+    { items: ["SL-besar:3@11000(5+1)"], cek: ["items"] }],
+  ["menu satuan di samping SL custom", "sate lontong besar isi 5 sate 1 lontong 2 porsi, sama sate kecil 30 besok jam 9",
+    { items: ["SL-besar:2@11000(5+1)", "SK:30"] }],
+  ["'sate lontong' diikuti menu terpisah bukan isi", "sate lontong 2 porsi, sate besar 10, lontong 5 besok jam 9",
+    { items: ["SL-besar:2@15000(7+1)", "SB:10", "L:5"] }],
+  ["isi dengan @", "sl 2 porsi @ 10 sate 2 lontong besok jam 9",
+    { items: ["SL-besar:2@22000(10+2)"] }],
+  ["dua isi berbeda", "sate lontong isi 5 sate 1 lontong 3 porsi dan 2 porsi isi 10 sate 2 lontong",
+    { items: ["SL-besar:3@11000(5+1)", "SL-besar:2@22000(10+2)"], cek: ["items"] }],
+  ["'bungkus isi' sate biasa tidak terpengaruh", "sate kecil 2 bungkus isi 10 tusuk, sate lontong 1 porsi 15rb",
+    { items: ["SK:20", "SL-besar:1@15000(7+1)"] }],
+];
+for (const [judul, teks, harap] of SL_CUSTOM) test(`SL custom: ${judul}`, () => periksa(teks, harap));
+
+test("SL custom: isi setelah jumlah porsi tanpa kata 'isi'", { todo: "belum dikenali; perlu kata 'isi', '@', atau 'per porsi'" }, () =>
+  periksa("sate lontong 3 porsi lontongnya 2 satenya 6", { items: ["SL-besar:3@14800(6+2)"] }));
+
 // Keterbatasan yang belum ditangani: tetap dijalankan dan dilaporkan sebagai TODO.
 test("chat: porsi dipecah dua harga", { todo: "baru terbaca satu baris, items ditandai perlu dicek" }, () =>
   periksa("sate lontong 5 ya mas, 3 yang 15rb 2 yang 20rb", { items: ["SL-besar:3@15000(7+1)", "SL-besar:2@20000(10+1)"] }));

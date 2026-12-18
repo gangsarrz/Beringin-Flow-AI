@@ -1,7 +1,7 @@
 "use client";
 
 import { HARGA, NAMA_KIND, SL_PRESETS, rupiah } from "@/lib/menu";
-import { fmtNum, lineQty, lineTotal, satePerPorsiFromHarga } from "@/lib/orders";
+import { fmtNum, hargaPorsiLine, hargaSlPorsi, lineQty, lineTotal } from "@/lib/orders";
 import type { Line, Ukuran } from "@/lib/types";
 import { Field, IconClose, NumInput, Segmented, cx } from "./ui";
 
@@ -76,14 +76,19 @@ function SlFields({ line, onChange }: { line: Line; onChange: (l: Line) => void 
   const ukuran: Ukuran = line.ukuran ?? "besar";
   const presets = SL_PRESETS.filter((p) => p.ukuran === ukuran);
   const lontong = line.lontongPerPorsi ?? 1;
-  const harga = line.hargaPorsi ?? 0;
+  const harga = hargaPorsiLine(line);
   const sate = line.satePerPorsi ?? 0;
   const matchesPreset = presets.some((p) => p.harga === harga && p.sate === sate && p.lontong === lontong);
 
   const setUkuran = (u: Ukuran) => {
-    const first = SL_PRESETS.find((p) => p.ukuran === u);
-    onChange({ ...line, ukuran: u, hargaPorsi: first?.harga ?? harga, satePerPorsi: first?.sate ?? sate, lontongPerPorsi: first?.lontong ?? lontong });
+    // Paket pindah ke paket ukuran lain; isi custom dipertahankan dan harganya dihitung ulang.
+    const first = matchesPreset ? SL_PRESETS.find((p) => p.ukuran === u) : undefined;
+    if (first) onChange({ ...line, ukuran: u, hargaPorsi: first.harga, satePerPorsi: first.sate, lontongPerPorsi: first.lontong });
+    else setIsi(u, sate, lontong);
   };
+  // Harga hanya dihitung ulang saat isi atau ukuran diubah, supaya harga PO lama tidak berubah sendiri.
+  const setIsi = (u: Ukuran, s: number, k: number) => onChange({ ...line, ukuran: u, satePerPorsi: s, lontongPerPorsi: k, hargaPorsi: hargaSlPorsi(u, s, k) });
+  const hargaLama = harga !== hargaSlPorsi(ukuran, sate, lontong);
 
   return (
     <div className="flex flex-col gap-3">
@@ -128,33 +133,37 @@ function SlFields({ line, onChange }: { line: Line; onChange: (l: Line) => void 
             Custom
           </span>
         </div>
-        <p className="mt-1 text-xs text-ink3">Untuk custom, isi harga per porsi di bawah. Jumlah sate dihitung otomatis (dibulatkan ke atas) dan boleh diubah.</p>
+        <p className="mt-1 text-xs text-ink3">Untuk custom, ubah isi sate dan lontong di bawah. Harganya dihitung sendiri.</p>
       </div>
       <div className="grid grid-cols-2 gap-3">
         <Field label="Jumlah porsi" htmlFor={`por-${line.id}`}>
           <NumInput id={`por-${line.id}`} value={line.qty} onChange={(n) => onChange({ ...line, qty: n })} placeholder="0" />
         </Field>
-        <Field label="Harga per porsi" htmlFor={`hrg-${line.id}`}>
-          <NumInput
-            id={`hrg-${line.id}`}
-            value={harga}
-            step={500}
-            placeholder="mis. 12000"
-            onChange={(n) => onChange({ ...line, hargaPorsi: n, satePerPorsi: satePerPorsiFromHarga(ukuran, n, lontong) })}
-          />
-        </Field>
         <Field label="Sate per porsi" htmlFor={`sat-${line.id}`}>
-          <NumInput id={`sat-${line.id}`} value={sate} onChange={(n) => onChange({ ...line, satePerPorsi: n })} placeholder="0" />
+          <NumInput id={`sat-${line.id}`} value={sate} onChange={(n) => setIsi(ukuran, n, lontong)} placeholder="0" />
         </Field>
         <Field label="Lontong per porsi" htmlFor={`lon-${line.id}`} hint="Boleh pecahan, mis. 1,5 atau 2">
-          <NumInput id={`lon-${line.id}`} value={lontong} onChange={(n) => onChange({ ...line, lontongPerPorsi: n })} placeholder="0" step={0.5} decimal />
+          <NumInput id={`lon-${line.id}`} value={lontong} onChange={(n) => setIsi(ukuran, sate, n)} placeholder="0" step={0.5} decimal />
         </Field>
       </div>
-      {line.qty > 0 && harga > 0 && (
-        <p className="tabular text-sm text-ink2">
-          {line.qty} porsi = {line.qty * sate} sate {ukuran} + {fmtNum(line.qty * lontong)} lontong · <b className="text-ink">{rupiah(lineTotal(line))}</b>
+      <div className="border-t border-dashed border-line-strong pt-2" data-testid="sl-harga">
+        <p className="tabular flex items-baseline justify-between gap-3">
+          <span className="text-[14px] font-semibold text-ink2">Harga per porsi</span>
+          <b className="font-judul text-[20px]">{rupiah(harga)}</b>
         </p>
-      )}
+        <p className="tabular text-[13px] text-ink3">
+          {hargaLama
+            ? "Harga yang dulu dicatat. Dihitung ulang kalau isi atau ukuran diubah."
+            : matchesPreset
+              ? "Harga paket"
+              : `${sate} sate x ${rupiah(HARGA[ukuran === "besar" ? "SB" : "SK"])} + ${fmtNum(lontong)} lontong x ${rupiah(HARGA.L)}`}
+        </p>
+        {line.qty > 0 && (
+          <p className="tabular mt-1 text-sm text-ink2">
+            {line.qty} porsi = {line.qty * sate} sate {ukuran} + {fmtNum(line.qty * lontong)} lontong · <b className="text-ink">{rupiah(lineTotal(line))}</b>
+          </p>
+        )}
+      </div>
     </div>
   );
 }

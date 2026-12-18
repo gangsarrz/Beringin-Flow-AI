@@ -1,4 +1,4 @@
-import { HARGA, NAMA_KIND, rupiah } from "./menu";
+import { HARGA, NAMA_KIND, SL_PRESETS, rupiah } from "./menu";
 import { addDaysYmd, fmtHm, hmToMin, JAM_SESI, minutesUntil, wibInstant, ymdWib } from "./time";
 import type { Line, Order, OrderDraft, Production, Ukuran } from "./types";
 
@@ -24,12 +24,25 @@ export function lineQty(l: Line): number {
 }
 
 export function lineTotal(l: Line): number {
-  if (l.kind === "SL") return l.qty * (l.hargaPorsi ?? 0);
+  if (l.kind === "SL") return l.qty * hargaPorsiLine(l);
   if (isNominal(l)) return l.nominal as number;
   return l.qty * HARGA[l.kind];
 }
 
-/** Berapa tusuk sate per porsi untuk harga tertentu (custom), dibulatkan ke atas. */
+/** Harga per porsi dari isinya. Isi yang sama persis dengan paket baku memakai harga paket. */
+export function hargaSlPorsi(ukuran: Ukuran, sate: number, lontong: number): number {
+  const paket = SL_PRESETS.find((p) => p.ukuran === ukuran && p.sate === sate && p.lontong === lontong);
+  if (paket) return paket.harga;
+  const unit = ukuran === "besar" ? HARGA.SB : HARGA.SK;
+  return Math.round(sate * unit + lontong * HARGA.L);
+}
+
+/** Harga yang sudah tersimpan selalu dipakai (PO lama tidak berubah); kalau kosong, dihitung dari isi. */
+export function hargaPorsiLine(l: Line): number {
+  return l.hargaPorsi || hargaSlPorsi(l.ukuran ?? "besar", l.satePerPorsi ?? 0, l.lontongPerPorsi ?? 0);
+}
+
+/** Isi sate per porsi untuk nominal yang disebut di chat, dibulatkan ke atas. */
 export function satePerPorsiFromHarga(ukuran: Ukuran, harga: number, lontong: number): number {
   const unit = ukuran === "besar" ? HARGA.SB : HARGA.SK;
   return Math.max(0, Math.ceil((harga - lontong * HARGA.L) / unit));
@@ -77,7 +90,7 @@ export function prodText(p: Production): string {
 export function describeLine(l: Line): string {
   const q = lineQty(l);
   if (l.kind === "SL") {
-    return `Sate lontong ${l.ukuran ?? "besar"} ${l.qty} porsi (${l.satePerPorsi ?? 0} sate + ${fmtNum(l.lontongPerPorsi ?? 0)} lontong, ${rupiah(l.hargaPorsi ?? 0)}/porsi)`;
+    return `Sate lontong ${l.ukuran ?? "besar"} ${l.qty} porsi (${l.satePerPorsi ?? 0} sate + ${fmtNum(l.lontongPerPorsi ?? 0)} lontong, ${rupiah(hargaPorsiLine(l))}/porsi)`;
   }
   if (isNominal(l)) {
     const unit = l.kind === "L" ? "lontong" : "tusuk";

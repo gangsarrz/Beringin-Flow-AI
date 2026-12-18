@@ -5,7 +5,10 @@
 2. Isi **nama** (wajib) dan HP (boleh kosong).
 3. Pilih menu: **SB** sate besar, **SK** sate kecil, **L** lontong, **SL** sate lontong.
    - SB/SK/L: isi **Jumlah**, atau pilih **Nominal (Rp)** kalau pembeli bilang "400 ribu sate". Aplikasi menghitung perkiraan tusuk (dibulatkan ke atas).
-   - SL: pilih Sate besar/kecil, lalu paket (Rp15.000 / Rp20.000 untuk besar, Rp10.000 untuk kecil) atau isi harga sendiri. Isi per porsi bisa diubah.
+   - SL: pilih Sate besar/kecil, lalu paket (Rp15.000 / Rp20.000 untuk besar, Rp10.000 untuk kecil).
+     Kalau pembeli mau isi lain (**custom**), cukup ubah **Sate per porsi** dan **Lontong per porsi** (lontong boleh pecahan, mis. 1,5). Harga tidak diketik: aplikasi menghitung sendiri, sate besar Rp1.800 atau sate kecil Rp1.200 per tusuk, ditambah lontong Rp2.000. Contoh: 5 sate besar + 1,5 lontong = Rp12.000 per porsi.
+     Isi yang sama persis dengan paket tetap memakai harga paket (7 sate besar + 1 lontong = Rp15.000).
+     PO lama tetap memakai harga yang dulu dicatat, sampai isi atau ukurannya diubah.
 4. Pilih **Diambil** (rumah/warung, siapa yang ambil) atau **Diantar** (alamat dan siapa yang mengantar). Isi **tanggal dan jam** (hanya jam **05.00 sampai 21.00**; di luar itu PO ditolak). Untuk sate lontong, lontong per porsi boleh pecahan (mis. 1,5 atau 2).
 5. Pilih **wadah** dan isi **biaya packing** kalau pakai craft box/mika/styrofoam/thinwall. Kertas bungkus gratis.
 6. Pilih pembayaran: Belum bayar / DP (isi nominal) / Lunas, lalu Cash / QRIS / Transfer.
@@ -19,6 +22,8 @@ Kalau muncul kotak kuning "Kemungkinan pesanan dobel", cek PO yang disebut. Kala
 2. Tekan **Tempel chat WA** (kanan bawah), tempel, lalu **Baca pesan**.
 3. Formulir terbuka sudah terisi. Bandingkan dengan pesan asli di bagian atas, terutama yang bertanda kuning **Perlu dicek**.
 4. Lengkapi yang kosong, lalu **Simpan PO**. Tanpa menekan Simpan, tidak ada yang tersimpan.
+
+Untuk sate lontong: kalau chat menyebut harga di luar paket (mis. "12rb"), isinya dihitung dari harga itu dan dibulatkan ke atas, sehingga harga per porsi bisa sedikit lebih tinggi (12rb jadi Rp12.800). Bagian ini selalu bertanda **Perlu dicek**: pastikan ke pembeli.
 
 Kalau pesannya berisi perubahan atau pembatalan, aplikasi memberi tahu dan menawarkan mencari PO yang lama. Teks dibaca di HP itu saja.
 

@@ -5,7 +5,7 @@ Tanggal uji: 18 Des 2026. Lingkungan: Next.js 16.5.3 build produksi (`next start
 ## A. Uji logika (19 tes, `npx tsx --test src/lib/logic.test.ts`): 19 lulus
 Juga dijalankan dengan TZ=Asia/Jakarta dan TZ=America/New_York (hasil sama; waktu dihitung eksplisit WIB).
 - Harga SB 1.800, SK 1.200, L 2.000; pesan nominal dibulatkan ke atas (400rb sate besar = 223 tusuk).
-- Sate lontong: paket baku, produksi tusuk/lontong, custom dari harga (dibulatkan ke atas).
+- Sate lontong: paket baku memakai harga paket; custom dihitung dari isi (sate x harga + lontong x 2.000); harga PO lama tidak dihitung ulang.
 - Total, DP, lunas, sisa (termasuk packing).
 - Urut tanggal lalu jam; nomor PO berurutan.
 - Peringatan dobel: nama/HP sama, hari sama vs lain, abaikan PO batal dan diri sendiri.
@@ -23,6 +23,10 @@ Server Supabase ditiru lewat pencegat permintaan, jadi ini menguji kode kita, bu
 Tes: `src/lib/parse/waParser.test.ts`, 61 tes (56 contoh chat buatan, 4 tes perilaku, 1 TODO); 60 lulus, 1 TODO gagal: porsi sate lontong dipecah dua harga dalam satu kalimat.
 43 contoh pertama lulus sekaligus, tetapi ditulis oleh pembuat parser yang sama. 30 kalimat tambahan menemukan bug (nama menelan kata sesudahnya sehingga jam/tanggal hilang, "nanti sore jam 5" jadi 05.00, "kodi", dll.) yang lalu diperbaiki dan dijadikan tes.
 Uji UI (Playwright + Chrome, 390x844): 18 lulus. Termasuk: tidak tersimpan otomatis, dobel dan jam layanan tetap berlaku, pesan batal ditahan, tidak ada permintaan ke luar.
+
+## B4. Sate lontong custom
+`logic.test.ts` + `waParser.test.ts`: 102 tes, 100 lulus, 2 TODO (porsi dipecah dua harga; isi sesudah jumlah porsi tanpa kata "isi").
+Uji UI (Playwright + Chrome, 390x844): 15 lulus, termasuk mengetik 1.5 dan 0.5 di kolom lontong dan PO lama yang harganya tidak berubah.
 
 ## C. Belum diuji (jujur)
 - Akurasi pembacaan pada chat pelanggan asli.

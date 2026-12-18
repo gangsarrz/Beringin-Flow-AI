@@ -5,8 +5,8 @@
  * singkatan sb/sk/sl/L, harga satuan "@1200 x 75", dan acuan "besok" dari tanggal pesan diadaptasi
  * dari 04-data-science/capstone_project_asah.py (pekerjaan Orisa).
  */
-import { HARGA, SL_PRESETS, WADAH_LIST } from "../menu";
-import { satePerPorsiFromHarga } from "../orders";
+import { HARGA, SL_PRESETS, WADAH_LIST, rupiah } from "../menu";
+import { hargaSlPorsi, satePerPorsiFromHarga } from "../orders";
 import { addDaysYmd, dalamJamLayanan, isValidYmd } from "../time";
 import type { Line, OrderDraft, Ukuran } from "../types";
 
@@ -51,7 +51,7 @@ const EJAAN: [RegExp, string][] = [
   [/\bsb\b/g, "sate besar"],
   [/\bsk\b/g, "sate kecil"],
   [/\bsl\b/g, "sate lontong"],
-  [/\blontong sate\b/g, "sate lontong"],
+  [/(?<!\d )\blontong sate\b/g, "sate lontong"],
   [/\bl(?=\s*[:=]?\s*\d)/g, "lontong"],
 ];
 
@@ -164,6 +164,41 @@ function jenisDari(t: string, adaItem: boolean): JenisPesan {
   return "lainnya";
 }
 
+/* ---------- Isi sate lontong custom ---------- */
+
+const N_SATE = String.raw`(?:\d{1,3} ?(?:tusuk|sate)(?: sate)?(?: (?:besar|kecil))?|(?:sate(?: besar| kecil)?|tusuk) \d{1,3}(?: tusuk)?)`;
+const N_LONTONG = String.raw`(?:\d{1,2}(?:[.,]\d)? ?(?:biji |buah )?lontong|lontong \d{1,2}(?:[.,]\d)?(?![.,]?\d| ?(?:porsi|rb|ribu)))`;
+const SAMBUNG = String.raw`\s*(?:[,+&]|dan|sama|sm)?\s*`;
+const ISI = `(?:${N_SATE}(?:${SAMBUNG}${N_LONTONG})?|${N_LONTONG}${SAMBUNG}${N_SATE})`;
+const PER_PORSI = String.raw`(?:per ?porsi|tiap porsi|se ?porsi|masing[- ]masing)`;
+/** Isi dikenali kalau diawali "isi"/"per porsi", menempel pada "sate lontong", atau diakhiri "per porsi". */
+const POLA_ISI = [
+  new RegExp(String.raw`()(?:\b(?:isi(?:nya)?|${PER_PORSI})|@)\s*[:=(]?\s*(${ISI})(?:\s*\)?\s*${PER_PORSI})?`, "g"),
+  new RegExp(String.raw`(sate lontong(?: besar| kecil)?)\s*[:=(]?\s*(${ISI})(?:\s*\)?\s*${PER_PORSI})?`, "g"),
+  new RegExp(String.raw`()(${ISI})\s*\)?\s*${PER_PORSI}`, "g"),
+];
+
+/** Ganti isi per porsi dengan penanda `isiporsi_<sate>_<lontong|x>_<ukuran>` supaya tidak dibaca sebagai menu satuan. */
+function tandaiIsi(baris: string, adaSl: boolean): string {
+  let t = baris
+    .replace(/\b(\d+) setengah(?= (?:biji |buah )?lontong)/g, "$1,5")
+    .replace(/\bsetengah(?= (?:biji |buah )?lontong)/g, "0,5");
+  for (const pola of POLA_ISI) {
+    t = t.replace(pola, (semua: string, awal: string, isi: string, posisi: number, utuh: string) => {
+      const klausa = `${utuh.slice(0, posisi).split(/[,;]/).pop()} ${awal}`;
+      const lon = /(\d{1,2}(?:[.,]\d)?) ?(?:biji |buah )?lontong|lontong (\d{1,2}(?:[.,]\d)?)/.exec(isi);
+      const tanpaLontong = lon ? isi.replace(lon[0], " ") : isi;
+      const sate = /\d+/.exec(tanpaLontong)?.[0];
+      // Tanpa lontong, "isi 10 tusuk" hanya dianggap isi porsi kalau pesannya memang soal sate lontong.
+      if (!sate || (!lon && !(adaSl && /sate lontong|porsi/.test(klausa)))) return semua;
+      const ukuran = /besar|kecil/.exec(isi)?.[0] ?? "";
+      const lontong = lon ? (lon[1] ?? lon[2]).replace(",", ".") : "x";
+      return `${awal} isiporsi_${sate}_${lontong}_${ukuran} `;
+    });
+  }
+  return t;
+}
+
 /* ---------- Item ---------- */
 
 type Kode = "SB" | "SK" | "SATE" | "L" | "SL" | "UK";
@@ -171,11 +206,13 @@ type Token =
   | { t: "kind"; k: Kode; ukuran?: Ukuran }
   | { t: "num"; n: number; unit?: "tusuk" | "porsi" | "biji" }
   | { t: "uang"; n: number; satuan: boolean }
+  | { t: "isi"; sate: number; lontong?: number; ukuran?: Ukuran }
   | { t: "sep" }
   | { t: "lain"; w: string };
 
 const TOKEN = new RegExp(
   [
+    String.raw`(?<isi>isiporsi_(?<is>\d+)_(?<ik>x|\d+(?:\.\d)?)_(?<iu>besar|kecil)?)`,
     String.raw`(?<sl>sate\s+lontong(?:\s+(?:yang\s+|yg\s+)?(?<slu>besar|kecil))?|paket(?=\s*(?:rp\.?\s*)?\d+\s*(?:rb|ribu|k)\b))`,
     String.raw`(?<sate>sate(?:\s+(?:yang\s+|yg\s+)?(?<su>besar|kecil))?)`,
     String.raw`(?<lon>lontong)`,
@@ -192,7 +229,8 @@ function tokenkan(t: string): Token[] {
   const out: Token[] = [];
   for (const m of t.matchAll(TOKEN)) {
     const g = m.groups!;
-    if (g.sl) out.push({ t: "kind", k: "SL", ukuran: g.slu as Ukuran | undefined });
+    if (g.isi) out.push({ t: "isi", sate: Number(g.is), lontong: g.ik === "x" ? undefined : Number(g.ik), ukuran: g.iu as Ukuran | undefined });
+    else if (g.sl) out.push({ t: "kind", k: "SL", ukuran: g.slu as Ukuran | undefined });
     else if (g.sate) out.push({ t: "kind", k: g.su === "besar" ? "SB" : g.su === "kecil" ? "SK" : "SATE" });
     else if (g.lon) out.push({ t: "kind", k: "L" });
     else if (g.uk) out.push({ t: "kind", k: "UK", ukuran: g.uk as Ukuran });
@@ -230,6 +268,7 @@ interface Kumpul {
   unit?: string;
   uang?: number;
   satuan?: number;
+  isi?: { sate: number; lontong?: number };
 }
 
 function kumpulkanItem(tk: Token[]): Kumpul[] {
@@ -241,7 +280,16 @@ function kumpulkanItem(tk: Token[]): Kumpul[] {
     c = {};
   };
   tk.forEach((x, i) => {
-    if (x.t === "sep") {
+    if (x.t === "isi") {
+      // "3 porsi, isi ..." setelah koma: isi milik sate lontong sebelumnya.
+      const lalu = hasil[hasil.length - 1];
+      const sasaran = !c.k && !punyaIsi() && lalu?.k === "SL" && !lalu.isi ? lalu : c;
+      if (sasaran === c && c.isi) tutup();
+      const s = sasaran === c ? c : sasaran;
+      s.k = "SL";
+      s.isi = { sate: x.sate, lontong: x.lontong };
+      s.ukuran ??= x.ukuran;
+    } else if (x.t === "sep") {
       if (c.k && punyaIsi()) tutup();
     } else if (x.t === "kind") {
       if (x.k === "UK") {
@@ -254,9 +302,10 @@ function kumpulkanItem(tk: Token[]): Kumpul[] {
         }
         return;
       }
-      if (c.k) tutup();
+      // "porsi isi ... sate lontong": menu disebut sesudah isinya.
+      if (c.k && !(c.isi && x.k === "SL")) tutup();
       c.k = x.k;
-      c.ukuran = x.ukuran;
+      c.ukuran = x.ukuran ?? c.ukuran;
     } else if (x.t === "num") {
       if (!x.unit && !menempel(tk, i)) return;
       // Angka kedua pada item yang sudah punya jumlah = awal item berikutnya.
@@ -315,25 +364,30 @@ function jadiBaris(kumpul: Kumpul[], ragu: (alasan: string) => void): Line[] {
     const id = `wa-${lines.length + 1}`;
 
     if (k === "SL") {
-      const ukuran: Ukuran = c.ukuran ?? "besar";
-      const hargaDisebut = c.uang ?? c.satuan;
-      const preset =
-        hargaDisebut != null
-          ? SL_PRESETS.find((p) => p.harga === hargaDisebut && (!c.ukuran || p.ukuran === c.ukuran))
-          : SL_PRESETS.find((p) => p.ukuran === ukuran);
-      const harga = hargaDisebut ?? preset?.harga ?? 0;
-      if (hargaDisebut == null) ragu("Harga paket sate lontong tidak disebut");
+      const disebut = c.uang ?? c.satuan;
+      let ukuran: Ukuran = c.ukuran ?? "besar";
+      let sate: number;
+      let lontong: number;
+      if (c.isi) {
+        sate = c.isi.sate;
+        lontong = c.isi.lontong ?? 1;
+        if (!c.ukuran) ragu("Ukuran sate tidak disebut, dihitung sate besar");
+        if (c.isi.lontong == null) ragu("Jumlah lontong per porsi tidak disebut, diisi 1");
+      } else {
+        const paket = SL_PRESETS.find((p) => (disebut == null || p.harga === disebut) && (c.ukuran ? p.ukuran === c.ukuran : disebut != null || p.ukuran === ukuran));
+        if (paket) {
+          ({ ukuran, sate, lontong } = paket);
+          if (disebut == null) ragu("Harga paket sate lontong tidak disebut");
+        } else {
+          lontong = 1;
+          sate = satePerPorsiFromHarga(ukuran, disebut ?? 0, lontong);
+        }
+      }
+      const harga = hargaSlPorsi(ukuran, sate, lontong);
+      if (disebut != null && disebut !== harga) ragu(`Disebut ${rupiah(disebut)}, dihitung ${sate} sate ${ukuran} + ${String(lontong).replace(".", ",")} lontong = ${rupiah(harga)} per porsi`);
+      else if (!c.isi && !SL_PRESETS.some((p) => p.harga === harga && p.ukuran === ukuran)) ragu("Harga sate lontong di luar paket, cek isi per porsi");
       if (c.qty == null) ragu("Jumlah porsi tidak disebut");
-      if (!preset) ragu("Harga sate lontong di luar paket, cek isi per porsi");
-      lines.push({
-        id,
-        kind: "SL",
-        qty: c.qty ?? 1,
-        ukuran: preset?.ukuran ?? ukuran,
-        hargaPorsi: harga,
-        satePerPorsi: preset?.sate ?? satePerPorsiFromHarga(ukuran, harga, 1),
-        lontongPerPorsi: preset?.lontong ?? 1,
-      });
+      lines.push({ id, kind: "SL", qty: c.qty ?? 1, ukuran, hargaPorsi: harga, satePerPorsi: sate, lontongPerPorsi: lontong });
       continue;
     }
 
@@ -595,6 +649,12 @@ export function parseOrderText(teks: string, todayYmdWib: string): ParseResult {
 
   /* Item (terakhir: tanggal, jam, nomor, alamat sudah diambil) */
   k.ambil(/\bongkir\b\D{0,10}\d[\d.]*\s*(?:rb|ribu|k\b)?/, () => {});
+  const adaSl = k.baris.some((t) => /\bsate lontong\b/.test(t));
+  k.baris = k.baris.map((t, i) => {
+    const hasilIsi = tandaiIsi(t, adaSl);
+    if (hasilIsi.includes("isiporsi_")) k.dipakai.add(i);
+    return hasilIsi;
+  });
   k.baris = k.baris.map((t) =>
     t
       .replace(/\bsetengah kodi\b/g, () => (ragu("items", "Kodi dihitung 20 tusuk"), "10 tusuk"))

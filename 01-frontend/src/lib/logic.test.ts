@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fmtNum, rekapHari, rekapText, sesiLontong, lineQty, lineTotal, sumProduction, orderTotal, dibayar, sisaBayar, sortOrders, findDuplicates, emptyDraft, satePerPorsiFromHarga, tabOf, nextNomor } from "./orders";
+import { fmtNum, rekapHari, rekapText, sesiLontong, lineQty, lineTotal, sumProduction, orderTotal, dibayar, sisaBayar, sortOrders, findDuplicates, emptyDraft, satePerPorsiFromHarga, hargaSlPorsi, describeLine, tabOf, nextNomor } from "./orders";
 import { validateDraft, hasErrors, validateLine } from "./validate";
 import { buildEvents, dueEvents, inAppReminders } from "./reminders";
 import { wibInstant, ymdWib, addDaysYmd } from "./time";
@@ -34,7 +34,45 @@ test("sate lontong: paket baku dan produksi", () => {
   assert.deepEqual(sumProduction([slk]), { besar: 0, kecil: 21, lontong: 3 });
 });
 
-test("SL custom: jumlah sate dihitung dari harga, dibulatkan ke atas", () => {
+test("SL custom: harga per porsi dihitung dari isi", () => {
+  assert.equal(hargaSlPorsi("besar", 5, 1), 11000);
+  assert.equal(hargaSlPorsi("kecil", 5, 1), 8000);
+  assert.equal(hargaSlPorsi("besar", 10, 1.5), 21000);
+  assert.equal(hargaSlPorsi("kecil", 8, 2), 13600);
+  assert.equal(hargaSlPorsi("besar", 0, 2), 4000);
+  assert.equal(hargaSlPorsi("kecil", 6, 0), 7200);
+});
+
+test("SL paket baku memakai harga paket, bukan hitungan isi", () => {
+  assert.equal(hargaSlPorsi("besar", 7, 1), 15000); // hitungan isi 14600
+  assert.equal(hargaSlPorsi("besar", 10, 1), 20000);
+  assert.equal(hargaSlPorsi("kecil", 7, 1), 10000); // hitungan isi 10400
+  assert.equal(hargaSlPorsi("kecil", 10, 1), 14000); // bukan paket
+});
+
+test("PO lama: harga per porsi tersimpan tetap dipakai", () => {
+  const lama = L({ kind: "SL", qty: 3, ukuran: "besar", satePerPorsi: 6, lontongPerPorsi: 1, hargaPorsi: 12000 });
+  assert.equal(lineTotal(lama), 36000); // tidak dihitung ulang jadi 12.800
+  assert.match(describeLine(lama), /Rp12\.000\/porsi/);
+  assert.equal(validateLine(lama), null);
+});
+
+test("SL tanpa harga tersimpan dihitung dari isi", () => {
+  const l = L({ kind: "SL", qty: 2, ukuran: "besar", satePerPorsi: 5, lontongPerPorsi: 1 });
+  assert.equal(lineTotal(l), 22000);
+  assert.equal(validateLine(l), null);
+});
+
+test("SL: isi per porsi tetap divalidasi", () => {
+  const sl = (s: number, k: number) => L({ kind: "SL", qty: 1, ukuran: "besar", satePerPorsi: s, lontongPerPorsi: k });
+  assert.ok(validateLine(sl(-1, 1)));
+  assert.ok(validateLine(sl(5, -1)));
+  assert.ok(validateLine(sl(2.5, 1)));
+  assert.ok(validateLine(sl(0, 0)));
+  assert.equal(validateLine(sl(5, 1.5)), null);
+});
+
+test("isi dari nominal (untuk chat): jumlah sate dibulatkan ke atas", () => {
   assert.equal(satePerPorsiFromHarga("kecil", 10000, 1), 7); // 8000/1200 = 6,67
   assert.equal(satePerPorsiFromHarga("besar", 20000, 1), 10); // 18000/1800
   assert.equal(satePerPorsiFromHarga("besar", 1000, 1), 0);
@@ -90,7 +128,6 @@ test("validasi jumlah: kosong, nol, negatif, pecahan ditolak", () => {
   assert.ok(validateLine(L({ kind: "SB", qty: 2.5 })));
   assert.equal(validateLine(L({ kind: "SB", qty: 3 })), null);
   assert.ok(validateLine(L({ kind: "SB", nominal: 0 })));
-  assert.ok(validateLine(L({ kind: "SL", qty: 1, hargaPorsi: 0, satePerPorsi: 7, lontongPerPorsi: 1 })));
   assert.ok(validateLine(L({ kind: "SL", qty: 1, hargaPorsi: 15000, satePerPorsi: 0, lontongPerPorsi: 0 })));
 });
 

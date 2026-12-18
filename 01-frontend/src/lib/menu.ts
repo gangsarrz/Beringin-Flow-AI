@@ -17,7 +17,7 @@ export interface SlPreset {
   lontong: number;
 }
 
-/** Paket sate lontong yang sudah baku. Selain ini bisa custom (isi dihitung dari nominal). */
+/** Paket sate lontong yang sudah baku. Selain ini custom: harga dihitung dari isi (lihat hargaSlPorsi). */
 export const SL_PRESETS: SlPreset[] = [
   { ukuran: "besar", harga: 15000, sate: 7, lontong: 1 },
   { ukuran: "besar", harga: 20000, sate: 10, lontong: 1 },

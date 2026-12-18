@@ -11,7 +11,7 @@ export type Wadah = "kertas" | "craftbox" | "mika" | "styrofoam" | "thinwall";
  * Satu baris pesanan.
  * - SB/SK/L: `qty` = jumlah. Jika `nominal` terisi, pesanan berdasarkan uang (mis. "400rb sate")
  *   dan jumlah dihitung otomatis (dibulatkan ke atas).
- * - SL (sate lontong): `qty` = jumlah porsi; isi per porsi dan harga per porsi diisi di baris.
+ * - SL (sate lontong): `qty` = jumlah porsi; isi per porsi diisi di baris; harga per porsi dari paket atau dihitung dari isi.
  */
 export interface Line {
   id: string;
