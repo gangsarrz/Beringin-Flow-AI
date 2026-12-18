@@ -20,13 +20,13 @@ export function LineEditor({
   const byNominal = line.kind !== "SL" && line.nominal != null;
 
   return (
-    <div className={cx("rounded-xl border bg-card p-3", error ? "border-ember" : "border-line")} data-testid={`line-${line.kind}`}>
+    <div className={cx("nota border-l-4 p-3", error ? "border-ember" : "border-l-ink")} data-testid={`line-${line.kind}`}>
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="grid size-8 place-items-center rounded-lg bg-ink text-xs font-bold text-paper">{line.kind}</span>
-          <span className="font-semibold">{NAMA_KIND[line.kind]}</span>
+          <span className="font-judul text-[18px] font-bold">{NAMA_KIND[line.kind]}</span>
+          <span className="text-[13px] text-ink3">{line.kind}</span>
         </div>
-        <button type="button" onClick={onRemove} aria-label={`Hapus ${NAMA_KIND[line.kind]}`} className="grid size-11 place-items-center rounded-xl text-ink3 hover:bg-sunk hover:text-ink">
+        <button type="button" onClick={onRemove} aria-label={`Hapus ${NAMA_KIND[line.kind]}`} className="grid size-11 place-items-center rounded-full text-ink3 hover:bg-sunk hover:text-ink">
           <IconClose />
         </button>
       </div>
@@ -108,7 +108,7 @@ function SlFields({ line, onChange }: { line: Line; onChange: (l: Line) => void 
                 aria-pressed={on}
                 onClick={() => onChange({ ...line, ukuran, hargaPorsi: p.harga, satePerPorsi: p.sate, lontongPerPorsi: p.lontong })}
                 className={cx(
-                  "min-h-11 rounded-xl border px-3 text-left text-sm",
+                  "min-h-11 rounded-[6px] border px-3 text-left text-sm",
                   on ? "border-ember bg-ember-soft font-semibold text-ember-ink" : "border-line-strong bg-card text-ink hover:bg-sunk",
                 )}
               >
@@ -121,7 +121,7 @@ function SlFields({ line, onChange }: { line: Line; onChange: (l: Line) => void 
           })}
           <span
             className={cx(
-              "grid min-h-11 place-items-center rounded-xl border px-3 text-sm",
+              "grid min-h-11 place-items-center rounded-[6px] border px-3 text-sm",
               !matchesPreset ? "border-ember bg-ember-soft font-semibold text-ember-ink" : "border-dashed border-line-strong text-ink3",
             )}
           >

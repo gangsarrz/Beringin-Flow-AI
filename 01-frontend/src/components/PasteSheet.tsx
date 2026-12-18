@@ -46,11 +46,11 @@ export function PasteSheet({ onClose, onFill, onSearch }: { onClose: () => void;
       onClose={onClose}
       footer={
         <button type="button" className={cx(btn.primary, "w-full")} disabled={!teks.trim() || sibuk} onClick={baca} data-testid="paste-read">
-          {sibuk ? "Membaca…" : "Baca pesan"}
+          {sibuk ? "Lagi dibaca…" : "Baca pesan"}
         </button>
       }
     >
-      <label htmlFor="f-chat" className="mb-1.5 block text-[13px] font-medium text-ink2">
+      <label htmlFor="f-chat" className="mb-1.5 block text-[14px] font-semibold text-ink2">
         Pesan dari pelanggan
       </label>
       <textarea
@@ -66,14 +66,14 @@ export function PasteSheet({ onClose, onFill, onSearch }: { onClose: () => void;
         autoComplete="off"
         data-testid="paste-text"
       />
-      <p className="mt-2 text-xs text-ink3">Dibaca di HP ini saja, teks tidak dikirim ke mana pun. Tidak ada yang tersimpan sebelum kamu cek dan tekan Simpan.</p>
+      <p className="mt-2 text-[13px] text-ink3">Dibaca di HP ini saja, teks tidak dikirim ke mana pun. Tidak ada yang tersimpan sebelum kamu cek dan tekan Simpan.</p>
       {galat && (
-        <p role="alert" className="mt-3 rounded-xl bg-ember-soft p-3 text-sm font-medium text-ember-ink">
+        <p role="alert" className="mt-4 border-l-4 border-ember bg-ember-soft p-3 text-sm font-semibold text-ember-ink">
           {galat}
         </p>
       )}
       {tahan && jenis && jenis !== "baru" && (
-        <div role="status" className="mt-3 rounded-xl bg-amber-soft p-3 text-sm text-amber-ink" data-testid="paste-kind">
+        <div role="status" className="mt-4 border-l-4 border-amber-ink bg-amber-soft p-3 text-sm text-amber-ink" data-testid="paste-kind">
           <p className="flex items-start gap-2 font-semibold">
             <IconWarn className="shrink-0" /> {BUKAN_BARU[jenis]}
           </p>

@@ -1,14 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { WADAH_LIST, SL_PRESETS, NAMA_KIND, rupiah } from "@/lib/menu";
+import { HARGA, WADAH_LIST, SL_PRESETS, NAMA_KIND, rupiah } from "@/lib/menu";
 import { dibayar, emptyDraft, findDuplicates, orderSubtotal, orderTotal, sisaBayar, uid } from "@/lib/orders";
 import { fmtDay, normHm, ymdWib } from "@/lib/time";
 import type { Kind, Line, Order, OrderDraft } from "@/lib/types";
 import { hasErrors, validateDraft } from "@/lib/validate";
 import { LineEditor } from "./LineEditor";
 import type { Imported } from "./PasteSheet";
-import { CekNote, Field, IconWarn, NumInput, Section, Segmented, Sheet, btn, cx, inputCls } from "./ui";
+import { CekNote, Field, IconPlus, IconWarn, NumInput, Section, Segmented, Sheet, btn, cx, inputCls } from "./ui";
 
 function newLine(kind: Kind): Line {
   if (kind === "SL") {
@@ -106,23 +106,23 @@ export function OrderForm({
       footer={
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-xs text-ink3">Total</p>
-            <p className="tabular text-lg font-bold leading-tight" data-testid="form-total">
+            <p className="text-[13px] text-ink3">Total</p>
+            <p className="font-judul tabular w-fit border-b-4 border-double border-ink text-[24px] font-bold leading-tight" data-testid="form-total">
               {rupiah(total)}
             </p>
           </div>
           <button type="button" className={cx(btn.primary, "min-w-36")} disabled={saving} onClick={submit} data-testid="save">
-            {saving ? "Menyimpan…" : sameDay.length ? "Tetap simpan" : "Simpan PO"}
+            {saving ? "Lagi dicatat…" : sameDay.length ? "Tetap simpan" : "Simpan PO"}
           </button>
         </div>
       }
     >
       {imported && (
-        <div className="mb-5 rounded-xl border border-line-strong bg-card p-3 text-sm" data-testid="chat-source">
-          <p className="font-semibold">Diisi dari chat. Cek dulu sebelum disimpan.</p>
-          <p className="mt-1 max-h-40 overflow-y-auto whitespace-pre-wrap break-words rounded-lg bg-sunk p-2 text-ink2">{imported.teks}</p>
+        <div className="nota sobek mb-8 p-3 text-[14px]" data-testid="chat-source">
+          <p className="font-judul text-[16px] font-bold">Diisi dari chat. Cek dulu sebelum disimpan.</p>
+          <p className="mt-1 max-h-40 overflow-y-auto whitespace-pre-wrap break-words border-l-[3px] border-line-strong pl-2 text-ink2">{imported.teks}</p>
           {imported.hasil.tidakTerbaca.length > 0 && (
-            <div className="mt-2 rounded-lg bg-amber-soft p-2 text-amber-ink">
+            <div className="mt-2 bg-amber-soft p-2 text-amber-ink">
               <p className="font-semibold">Perlu dicek: baris ini tidak terbaca</p>
               <ul className="list-disc pl-5">
                 {imported.hasil.tidakTerbaca.map((t, i) => (
@@ -134,7 +134,7 @@ export function OrderForm({
         </div>
       )}
 
-      <Section title="Pemesan">
+      <Section title="Siapa yang pesan">
         <Field label="Nama pemesan" htmlFor="f-nama" warn={cek("nama")} error={show ? errors.nama : undefined}>
           <input id="f-nama" className={inputCls} value={d.nama} onChange={(e) => set("nama", e.target.value)} aria-invalid={(show && !!errors.nama) || undefined} autoComplete="off" />
         </Field>
@@ -142,7 +142,7 @@ export function OrderForm({
           <input id="f-hp" className={inputCls} inputMode="tel" value={d.hp} onChange={(e) => set("hp", e.target.value)} placeholder="08xxxxxxxxxx" autoComplete="off" />
         </Field>
         {dups.length > 0 && (
-          <div className="rounded-xl bg-amber-soft p-3 text-sm text-amber-ink" role="status" data-testid="dup-warning">
+          <div className="border-l-4 border-amber-ink bg-amber-soft p-3 text-sm text-amber-ink" role="status" data-testid="dup-warning">
             <p className="flex items-center gap-2 font-semibold">
               <IconWarn /> Kemungkinan pesanan dobel
             </p>
@@ -163,19 +163,25 @@ export function OrderForm({
         )}
       </Section>
 
-      <Section title="Pesanan">
+      <Section title="Pesan apa">
         <CekNote pesan={cek("items")} />
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Tambah item pesanan">
-          {(["SB", "SK", "L", "SL"] as Kind[]).map((k) => (
-            <button key={k} type="button" onClick={() => addLine(k)} className={cx(btn.secondary, "min-h-11 px-3")} aria-label={`Tambah ${NAMA_KIND[k]}`} data-testid={`add-${k}`}>
-              <span className="grid size-6 place-items-center rounded-md bg-ink text-[11px] font-bold text-paper">{k}</span>
-              <span className="text-sm">{NAMA_KIND[k]}</span>
+        {/* daftar menu seperti papan harga di warung */}
+        <div className="nota grid grid-cols-2 overflow-hidden" role="group" aria-label="Tambah item pesanan">
+          {(["SB", "SK", "L", "SL"] as Kind[]).map((k, i) => (
+            <button key={k} type="button" onClick={() => addLine(k)} className={cx("flex min-h-14 items-center gap-2 border-line-strong px-3 text-left hover:bg-sunk active:bg-sunk", i % 2 === 0 && "border-r border-dashed", i < 2 && "border-b border-dashed")} aria-label={`Tambah ${NAMA_KIND[k]}`} data-testid={`add-${k}`}>
+              <IconPlus className="size-4 shrink-0 text-ember" />
+              <span className="min-w-0">
+                <span className="block text-[15px] font-bold leading-tight">
+                  {NAMA_KIND[k]} <span className="font-normal text-ink3">{k}</span>
+                </span>
+                <span className="tabular block text-[12px] text-ink3">{k === "SL" ? "paket per porsi" : rupiah(HARGA[k])}</span>
+              </span>
             </button>
           ))}
         </div>
         {d.items.length === 0 && (
-          <p className={cx("rounded-xl border border-dashed p-3 text-sm", show && errors.items ? "border-ember text-ember-ink" : "border-line-strong text-ink3")} role={show && errors.items ? "alert" : undefined}>
-            {show && errors.items ? errors.items : "Pilih menu di atas. SB sate besar, SK sate kecil, L lontong, SL sate lontong."}
+          <p className={cx("px-1 text-[14px]", show && errors.items ? "font-semibold text-ember-ink" : "text-ink3")} role={show && errors.items ? "alert" : undefined}>
+            {show && errors.items ? errors.items : "Pesan apa? Pencet menunya di atas."}
           </p>
         )}
         {d.items.map((l) => (
@@ -234,7 +240,7 @@ export function OrderForm({
         </datalist>
       </Section>
 
-      <Section title="Kemasan">
+      <Section title="Bungkusnya">
         <div className="grid grid-cols-2 gap-3">
           <Field label="Wadah" htmlFor="f-wadah" warn={cek("wadah")}>
             <select
@@ -259,7 +265,7 @@ export function OrderForm({
         </div>
       </Section>
 
-      <Section title="Pembayaran">
+      <Section title="Bayar">
         <CekNote pesan={cek("statusBayar")} />
         <CekNote pesan={cek("metode")} />
         <Segmented
@@ -297,7 +303,7 @@ export function OrderForm({
             )}
           </div>
         )}
-        <dl className="tabular rounded-xl bg-card p-3 text-sm">
+        <dl className="nota tabular px-3 py-2 text-[15px]">
           <Row k="Pesanan" v={rupiah(orderSubtotal(d))} />
           <Row k="Packing" v={rupiah(d.biayaPacking || 0)} />
           <Row k="Total" v={rupiah(total)} strong />
@@ -306,7 +312,7 @@ export function OrderForm({
         </dl>
       </Section>
 
-      <Section title="Pencatat">
+      <Section title="Yang mencatat">
         <Field label="Dicatat oleh" htmlFor="f-by" error={show ? errors.diinputOleh : undefined} hint="Supaya kalau ada yang urgent, langsung tahu tanya ke siapa.">
           <select id="f-by" className={inputCls} value={d.diinputOleh} onChange={(e) => set("diinputOleh", e.target.value)} aria-invalid={(show && !!errors.diinputOleh) || undefined}>
             <option value="">Pilih nama…</option>
@@ -340,13 +346,13 @@ export function OrderForm({
       </Section>
 
       {saveErr && (
-        <p role="alert" className="rounded-xl bg-ember-soft p-3 text-sm font-medium text-ember-ink">
-          {saveErr}
+        <p role="alert" className="mt-5 border-l-4 border-ember bg-ember-soft p-3 text-sm font-semibold text-ember-ink">
+          Belum tersimpan: {saveErr}
         </p>
       )}
       {show && hasErrors(errors) && (
-        <p role="alert" className="rounded-xl bg-ember-soft p-3 text-sm font-medium text-ember-ink">
-          Ada isian yang perlu diperbaiki (ditandai merah).
+        <p role="alert" className="mt-5 border-l-4 border-ember bg-ember-soft p-3 text-sm font-semibold text-ember-ink">
+          Masih ada yang kurang. Lihat yang merah.
         </p>
       )}
     </Sheet>

@@ -96,14 +96,15 @@ export const btn = {
     "inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-ember/40 bg-card px-4 text-[15px] font-medium text-ember-ink hover:bg-ember-soft active:translate-y-px disabled:opacity-50 disabled:pointer-events-none",
 };
 
+/* Isian seperti menulis di garis nota: garis bawah tebal, sudut hampir tajam. */
 export const inputCls =
-  "min-h-11 w-full rounded-xl border border-line-strong bg-card px-3 text-[15px] text-ink placeholder:text-ink3/70 focus:border-ember aria-[invalid=true]:border-ember aria-[invalid=true]:bg-ember-soft/40 disabled:opacity-60";
+  "min-h-11 w-full rounded-t-[4px] border border-b-2 border-line border-b-ink3 bg-card px-3 text-[16px] text-ink placeholder:text-ink3/70 focus:border-b-ember aria-[invalid=true]:border-ember aria-[invalid=true]:bg-ember-soft/50 disabled:opacity-60";
 
 /* ---------- Penanda "perlu dicek" (isian dari chat) ---------- */
 export function CekNote({ pesan }: { pesan?: string }) {
   if (!pesan) return null;
   return (
-    <p className="rounded-lg border border-amber-ink/30 bg-amber-soft px-2 py-1 text-xs text-amber-ink" data-testid="cek">
+    <p className="border-l-[3px] border-amber-ink/70 bg-amber-soft px-2 py-1 text-[13px] leading-snug text-amber-ink" data-testid="cek">
       <b>Perlu dicek:</b> {pesan}
     </p>
   );
@@ -129,7 +130,7 @@ export function Field({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={htmlFor} className="text-[13px] font-medium text-ink2">
+      <label htmlFor={htmlFor} className="text-[14px] font-semibold text-ink2">
         {label}
         {optional && <span className="ml-1 font-normal text-ink3">(opsional)</span>}
       </label>
@@ -137,7 +138,8 @@ export function Field({
       <CekNote pesan={warn} />
       {hint && !error && <p className="text-xs text-ink3">{hint}</p>}
       {error && (
-        <p role="alert" className="text-xs font-medium text-ember-ink">
+        <p role="alert" className="flex items-center gap-1.5 text-[13px] font-semibold text-ember-ink">
+          <IconWarn className="size-4 shrink-0" />
           {error}
         </p>
       )}
@@ -158,7 +160,7 @@ export function Segmented<T extends string>({
   label: string;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex rounded-xl bg-sunk p-1">
+    <div role="radiogroup" aria-label={label} className="flex divide-x divide-line-strong overflow-hidden rounded-[8px] border border-line-strong bg-card">
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -169,8 +171,8 @@ export function Segmented<T extends string>({
             aria-checked={on}
             onClick={() => onChange(o.value)}
             className={cx(
-              "min-h-10 flex-1 rounded-lg px-2 text-sm font-medium transition-colors",
-              on ? "bg-card text-ink shadow-[0_1px_2px_rgba(43,36,32,0.18)]" : "text-ink2 hover:text-ink",
+              "min-h-11 flex-1 px-2 text-[15px] font-semibold",
+              on ? "bg-ink text-paper" : "text-ink2 hover:bg-sunk hover:text-ink",
             )}
           >
             {o.label}
@@ -232,16 +234,16 @@ export function Sheet({
         role="dialog"
         aria-modal="true"
         aria-label={label}
-        className="sheet-in flex max-h-[94dvh] w-full flex-col rounded-t-2xl bg-paper outline-none md:max-w-xl md:rounded-2xl"
+        className="sheet-in flex max-h-[94dvh] w-full flex-col rounded-t-[18px] bg-paper shadow-[0_-8px_30px_rgba(43,36,32,0.25)] outline-none md:max-w-xl md:rounded-[10px]"
       >
-        <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-          <h2 className="text-[17px] font-bold tracking-tight">{title}</h2>
+        <div className="flex items-center justify-between gap-3 border-b-2 border-ink py-2 pl-4 pr-2">
+          <h2 className="font-judul text-[22px] font-bold">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Tutup" className="grid size-11 place-items-center rounded-xl text-ink2 hover:bg-sunk">
             <IconClose />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto px-4 py-4">{children}</div>
-        {footer && <div className="border-t border-line bg-card px-4 py-3">{footer}</div>}
+        <div className="flex-1 overflow-y-auto px-4 pb-6 pt-4">{children}</div>
+        {footer && <div className="border-t-[1.5px] border-dashed border-line-strong bg-card px-4 py-3">{footer}</div>}
       </div>
     </div>
   );
@@ -250,9 +252,12 @@ export function Sheet({
 /* ---------- Seksi formulir ---------- */
 export function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mb-5">
-      <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-ink3">{title}</h3>
-      <div className="flex flex-col gap-3">{children}</div>
+    <section className="mt-9 first:mt-0">
+      <h3 className="font-judul mb-3 flex items-center gap-3 text-[19px] font-bold">
+        {title}
+        <span className="h-px flex-1 bg-line-strong" aria-hidden />
+      </h3>
+      <div className="flex flex-col gap-3.5">{children}</div>
     </section>
   );
 }
