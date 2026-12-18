@@ -84,6 +84,16 @@ export const btn = {
 export const inputCls =
   "min-h-11 w-full rounded-xl border border-line-strong bg-card px-3 text-[15px] text-ink placeholder:text-ink3/70 focus:border-ember aria-[invalid=true]:border-ember aria-[invalid=true]:bg-ember-soft/40 disabled:opacity-60";
 
+/* ---------- Penanda "perlu dicek" (isian dari chat) ---------- */
+export function CekNote({ pesan }: { pesan?: string }) {
+  if (!pesan) return null;
+  return (
+    <p className="rounded-lg border border-amber-ink/30 bg-amber-soft px-2 py-1 text-xs text-amber-ink" data-testid="cek">
+      <b>Perlu dicek:</b> {pesan}
+    </p>
+  );
+}
+
 /* ---------- Field ---------- */
 export function Field({
   label,
@@ -92,8 +102,10 @@ export function Field({
   htmlFor,
   children,
   optional,
+  warn,
 }: {
   label: string;
+  warn?: string;
   hint?: string;
   error?: string;
   htmlFor?: string;
@@ -107,6 +119,7 @@ export function Field({
         {optional && <span className="ml-1 font-normal text-ink3">(opsional)</span>}
       </label>
       {children}
+      <CekNote pesan={warn} />
       {hint && !error && <p className="text-xs text-ink3">{hint}</p>}
       {error && (
         <p role="alert" className="text-xs font-medium text-ember-ink">

@@ -14,6 +14,14 @@
 
 Kalau muncul kotak kuning "Kemungkinan pesanan dobel", cek PO yang disebut. Kalau memang beda pesanan, tekan **Tetap simpan**.
 
+## Tempel chat WA
+1. Salin pesan pelanggan di WhatsApp.
+2. Tekan **Tempel chat WA** (kanan bawah), tempel, lalu **Baca pesan**.
+3. Formulir terbuka sudah terisi. Bandingkan dengan pesan asli di bagian atas, terutama yang bertanda kuning **Perlu dicek**.
+4. Lengkapi yang kosong, lalu **Simpan PO**. Tanpa menekan Simpan, tidak ada yang tersimpan.
+
+Kalau pesannya berisi perubahan atau pembatalan, aplikasi memberi tahu dan menawarkan mencari PO yang lama. Teks dibaca di HP itu saja.
+
 ## Melihat, mengubah, membatalkan
 - Daftar diurutkan dari yang paling awal. "Siapkan:" di atas daftar adalah total tusuk dan lontong yang harus disiapkan hari itu.
 - Tekan kartu PO untuk melihat detail. Dari sana: **Ubah**, **Batalkan** (ada konfirmasi), **Sudah diambil/diantar**, **Tandai sudah lunas**.

@@ -19,7 +19,13 @@ Alur: data uji disuntik lewat localStorage (aplikasi mulai kosong); daftar urut 
 ## B2. Uji login dan adapter Supabase terhadap server TIRUAN (Playwright, 14 lulus)
 Server Supabase ditiru lewat pencegat permintaan, jadi ini menguji kode kita, bukan Supabase asli. Tanpa login tidak ada permintaan data; email/sandi kosong dan sandi salah menampilkan pesan jelas; login benar masuk; permintaan memakai token login (bukan kunci anon); kolom terkirim sesuai skema (snake_case); PO baru muncul dari data server; status selesai terkirim lewat PATCH; keluar kembali ke layar Masuk.
 
+## B3. Tempel chat WA
+Tes: `src/lib/parse/waParser.test.ts`, 61 tes (56 contoh chat buatan, 4 tes perilaku, 1 TODO); 60 lulus, 1 TODO gagal: porsi sate lontong dipecah dua harga dalam satu kalimat.
+43 contoh pertama lulus sekaligus, tetapi ditulis oleh pembuat parser yang sama. 30 kalimat tambahan menemukan bug (nama menelan kata sesudahnya sehingga jam/tanggal hilang, "nanti sore jam 5" jadi 05.00, "kodi", dll.) yang lalu diperbaiki dan dijadikan tes.
+Uji UI (Playwright + Chrome, 390x844): 18 lulus. Termasuk: tidak tersimpan otomatis, dobel dan jam layanan tetap berlaku, pesan batal ditahan, tidak ada permintaan ke luar.
+
 ## C. Belum diuji (jujur)
+- Akurasi pembacaan pada chat pelanggan asli.
 - **Supabase sungguhan**: skema SQL, aturan RLS (hanya pengguna login), login, dan adapter belum dijalankan pada project asli. Bagian B2 hanya menguji dengan tiruan.
 - **Notifikasi HP sungguhan** (Web Push): kode subscribe, service worker, dan endpoint cron sudah ditulis dan build lolos, tetapi belum dijalankan dengan Supabase, kunci VAPID, penjadwal, dan HP asli.
 - Adapter Supabase terhadap database asli dan sinkron dua HP.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { repo, sharedMode } from "@/lib/data";
 import { getDb } from "@/lib/data/client";
 import { useNow, useOrders, useSession, useStaff } from "@/lib/hooks";
@@ -12,10 +12,11 @@ import { LoginScreen } from "./LoginScreen";
 import { OrderDetail } from "./OrderDetail";
 import { OrderForm } from "./OrderForm";
 import { OrderTicket } from "./OrderTicket";
+import { PasteSheet, type Imported } from "./PasteSheet";
 import { ReminderPanel } from "./ReminderPanel";
 import { IconBell, IconPlus, IconSearch, btn, cx, inputCls } from "./ui";
 
-type Sheetstate = { type: "none" } | { type: "form"; id?: string } | { type: "detail"; id: string } | { type: "reminder" };
+type Sheetstate = { type: "none" } | { type: "form"; id?: string; imported?: Imported } | { type: "paste" } | { type: "detail"; id: string } | { type: "reminder" };
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: "hari-ini", label: "Hari ini" },
@@ -65,7 +66,8 @@ function PoMain({ onLogout }: { onLogout?: () => void }) {
   const reminders = useMemo(() => inAppReminders(orders, now), [orders, now]);
   const urgent = reminders.filter((r) => r.level === "urgent").length;
   const current: Order | undefined = sheet.type === "detail" || sheet.type === "form" ? orders.find((o) => o.id === sheet.id) : undefined;
-  const close = () => setSheet({ type: "none" });
+  // Stabil supaya Sheet tidak memindahkan fokus tiap kali jam di layar diperbarui.
+  const close = useCallback(() => setSheet({ type: "none" }), []);
 
   const save = async (d: OrderDraft) => {
     if (sheet.type === "form" && sheet.id) {
@@ -201,7 +203,10 @@ function PoMain({ onLogout }: { onLogout?: () => void }) {
         })}
       </main>
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto flex max-w-2xl justify-end px-4 pb-5">
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto flex max-w-2xl justify-end gap-2 px-4 pb-5">
+        <button type="button" className={cx(btn.secondary, "pointer-events-auto min-h-14 rounded-2xl px-4 shadow-[0_6px_16px_rgba(43,36,32,0.18)]")} onClick={() => setSheet({ type: "paste" })} data-testid="paste-wa">
+          Tempel chat WA
+        </button>
         <button type="button" className={cx(btn.primary, "pointer-events-auto min-h-14 rounded-2xl px-5 text-base shadow-[0_6px_16px_rgba(196,65,10,0.35)]")} onClick={() => setSheet({ type: "form" })} data-testid="new-po">
           <IconPlus /> Catat PO
         </button>
@@ -213,8 +218,18 @@ function PoMain({ onLogout }: { onLogout?: () => void }) {
         </div>
       )}
 
+      {sheet.type === "paste" && (
+        <PasteSheet
+          onClose={close}
+          onFill={(imported) => setSheet({ type: "form", imported })}
+          onSearch={(q) => {
+            setQuery(q);
+            close();
+          }}
+        />
+      )}
       {sheet.type === "form" && (
-        <OrderForm editing={current ?? null} orders={orders} staff={staff.staff} lastInputter={staff.last} onAddStaff={staff.add} onSave={save} onClose={close} />
+        <OrderForm imported={sheet.imported} editing={current ?? null} orders={orders} staff={staff.staff} lastInputter={staff.last} onAddStaff={staff.add} onSave={save} onClose={close} />
       )}
       {sheet.type === "detail" && current && (
         <OrderDetail order={current} now={now} onClose={close} onEdit={() => setSheet({ type: "form", id: current.id })} onStatus={(s) => setStatus(current, s)} onLunas={() => lunas(current)} />

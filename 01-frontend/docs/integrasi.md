@@ -19,7 +19,7 @@ Perlu: Supabase (langkah 1), hosting (Vercel), dan penjadwal.
 6. **Belum diuji end-to-end** (butuh Supabase, VAPID, dan HP sungguhan). Yang sudah diuji: logika penentuan pengingat (unit test).
 
 ## 3. Sambungan ke AI (chat WhatsApp jadi PO)
-Belum disambung (sengaja, standalone dulu). Titik sambung: `OrderDraft` di `src/lib/types.ts`. Layanan AI tim cukup mengembalikan isian `OrderDraft` (nama, items, tanggal, jam, cara) dari teks chat, lalu UI memanggil `repo.create`. Kirim hanya teks pesan, tanpa nama/nomor/alamat pelanggan asli.
+Belum disambung. Saat ini "Tempel chat WA" memakai aturan di browser. Titik sambung: `parseOrder` di `src/lib/parse/index.ts`. Ganti isinya dengan `POST /api/v1/ai/parse-order` yang mengembalikan `ParseResult` (`draft`, `perluDicek`, `tidakTerbaca`, `jenisPesan`); UI tidak perlu diubah. Penyimpanan tetap manual lewat formulir. Begitu disambung, teks chat (bisa berisi nama, nomor, alamat) keluar dari HP: sepakati dulu penanganannya dan ubah keterangan privasi di `PasteSheet`.
 
 ## 4. Deploy
 Vercel: import repo, Root Directory `01-frontend`, isi environment variable, Deploy.

@@ -7,7 +7,8 @@ import { fmtDay, normHm, ymdWib } from "@/lib/time";
 import type { Kind, Line, Order, OrderDraft } from "@/lib/types";
 import { hasErrors, validateDraft } from "@/lib/validate";
 import { LineEditor } from "./LineEditor";
-import { Field, IconWarn, NumInput, Section, Segmented, Sheet, btn, cx, inputCls } from "./ui";
+import type { Imported } from "./PasteSheet";
+import { CekNote, Field, IconWarn, NumInput, Section, Segmented, Sheet, btn, cx, inputCls } from "./ui";
 
 function newLine(kind: Kind): Line {
   if (kind === "SL") {
@@ -38,6 +39,7 @@ const draftOf = (o: Order): OrderDraft => ({
 
 export function OrderForm({
   editing,
+  imported,
   orders,
   staff,
   lastInputter,
@@ -46,6 +48,8 @@ export function OrderForm({
   onClose,
 }: {
   editing: Order | null;
+  /** Draf hasil "Tempel chat WA". Tetap harus dicek dan disimpan manual. */
+  imported?: Imported;
   orders: Order[];
   staff: string[];
   lastInputter: string;
@@ -53,7 +57,14 @@ export function OrderForm({
   onSave: (d: OrderDraft) => Promise<void>;
   onClose: () => void;
 }) {
-  const [d, setD] = useState<OrderDraft>(() => (editing ? draftOf(editing) : emptyDraft(ymdWib(new Date()), lastInputter)));
+  const [d, setD] = useState<OrderDraft>(() => {
+    if (editing) return draftOf(editing);
+    const kosong = emptyDraft(ymdWib(new Date()), lastInputter);
+    // Dari chat: tanggal yang tidak terbaca dibiarkan kosong, jangan diam-diam dianggap hari ini.
+    return imported ? { ...kosong, tanggal: "", ...imported.hasil.draft } : kosong;
+  });
+  const hasil = imported?.hasil;
+  const cek = (k: keyof OrderDraft) => (hasil?.perluDicek.includes(k) ? (hasil.alasan?.[k] ?? "Cek isian ini") : undefined);
   const [tried, setTried] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveErr, setSaveErr] = useState<string | null>(null);
@@ -106,11 +117,28 @@ export function OrderForm({
         </div>
       }
     >
+      {imported && (
+        <div className="mb-5 rounded-xl border border-line-strong bg-card p-3 text-sm" data-testid="chat-source">
+          <p className="font-semibold">Diisi dari chat. Cek dulu sebelum disimpan.</p>
+          <p className="mt-1 max-h-40 overflow-y-auto whitespace-pre-wrap break-words rounded-lg bg-sunk p-2 text-ink2">{imported.teks}</p>
+          {imported.hasil.tidakTerbaca.length > 0 && (
+            <div className="mt-2 rounded-lg bg-amber-soft p-2 text-amber-ink">
+              <p className="font-semibold">Perlu dicek: baris ini tidak terbaca</p>
+              <ul className="list-disc pl-5">
+                {imported.hasil.tidakTerbaca.map((t, i) => (
+                  <li key={i}>{t}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+
       <Section title="Pemesan">
-        <Field label="Nama pemesan" htmlFor="f-nama" error={show ? errors.nama : undefined}>
+        <Field label="Nama pemesan" htmlFor="f-nama" warn={cek("nama")} error={show ? errors.nama : undefined}>
           <input id="f-nama" className={inputCls} value={d.nama} onChange={(e) => set("nama", e.target.value)} aria-invalid={(show && !!errors.nama) || undefined} autoComplete="off" />
         </Field>
-        <Field label="No. HP" htmlFor="f-hp" optional>
+        <Field label="No. HP" htmlFor="f-hp" warn={cek("hp")} optional>
           <input id="f-hp" className={inputCls} inputMode="tel" value={d.hp} onChange={(e) => set("hp", e.target.value)} placeholder="08xxxxxxxxxx" autoComplete="off" />
         </Field>
         {dups.length > 0 && (
@@ -136,6 +164,7 @@ export function OrderForm({
       </Section>
 
       <Section title="Pesanan">
+        <CekNote pesan={cek("items")} />
         <div className="flex flex-wrap gap-2" role="group" aria-label="Tambah item pesanan">
           {(["SB", "SK", "L", "SL"] as Kind[]).map((k) => (
             <button key={k} type="button" onClick={() => addLine(k)} className={cx(btn.secondary, "min-h-11 px-3")} aria-label={`Tambah ${NAMA_KIND[k]}`} data-testid={`add-${k}`}>
@@ -155,6 +184,7 @@ export function OrderForm({
       </Section>
 
       <Section title="Ambil atau antar">
+        <CekNote pesan={cek("cara")} />
         <Segmented
           label="Cara terima"
           value={d.cara}
@@ -165,10 +195,10 @@ export function OrderForm({
           onChange={(v) => set("cara", v)}
         />
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Tanggal" htmlFor="f-tgl" error={show ? errors.tanggal : undefined}>
+          <Field label="Tanggal" htmlFor="f-tgl" warn={cek("tanggal")} error={show ? errors.tanggal : undefined}>
             <input id="f-tgl" type="date" className={cx(inputCls, "tabular")} value={d.tanggal} onChange={(e) => set("tanggal", e.target.value)} aria-invalid={(show && !!errors.tanggal) || undefined} />
           </Field>
-          <Field label="Jam" htmlFor="f-jam" error={show ? errors.jam : undefined} hint="Hanya 05.00 sampai 21.00">
+          <Field label="Jam" htmlFor="f-jam" warn={cek("jam")} error={show ? errors.jam : undefined} hint="Hanya 05.00 sampai 21.00">
             <input id="f-jam" type="time" min="05:00" max="21:00" className={cx(inputCls, "tabular")} value={d.jam} onChange={(e) => set("jam", e.target.value)} aria-invalid={(show && !!errors.jam) || undefined} />
           </Field>
         </div>
@@ -189,7 +219,7 @@ export function OrderForm({
           </>
         ) : (
           <>
-            <Field label="Alamat pengantaran" htmlFor="f-alm" error={show ? errors.alamat : undefined}>
+            <Field label="Alamat pengantaran" htmlFor="f-alm" warn={cek("alamat")} error={show ? errors.alamat : undefined}>
               <textarea id="f-alm" rows={2} className={cx(inputCls, "py-2")} value={d.alamat} onChange={(e) => set("alamat", e.target.value)} aria-invalid={(show && !!errors.alamat) || undefined} />
             </Field>
             <Field label="Yang mengantar" htmlFor="f-pel2" error={show ? errors.pelaksana : undefined}>
@@ -206,7 +236,7 @@ export function OrderForm({
 
       <Section title="Kemasan">
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Wadah" htmlFor="f-wadah">
+          <Field label="Wadah" htmlFor="f-wadah" warn={cek("wadah")}>
             <select
               id="f-wadah"
               className={inputCls}
@@ -230,6 +260,8 @@ export function OrderForm({
       </Section>
 
       <Section title="Pembayaran">
+        <CekNote pesan={cek("statusBayar")} />
+        <CekNote pesan={cek("metode")} />
         <Segmented
           label="Status bayar"
           value={d.statusBayar}
@@ -241,7 +273,7 @@ export function OrderForm({
           onChange={(v) => set("statusBayar", v)}
         />
         {d.statusBayar === "dp" && (
-          <Field label="Nominal DP (Rp)" htmlFor="f-dp" error={show ? errors.dp : undefined}>
+          <Field label="Nominal DP (Rp)" htmlFor="f-dp" warn={cek("dp")} error={show ? errors.dp : undefined}>
             <NumInput id="f-dp" value={d.dp} onChange={(n) => set("dp", n)} invalid={show && !!errors.dp} placeholder="mis. 200000" step={1000} />
           </Field>
         )}
@@ -302,7 +334,7 @@ export function OrderForm({
             Tambah
           </button>
         </div>
-        <Field label="Catatan" htmlFor="f-cat" optional>
+        <Field label="Catatan" htmlFor="f-cat" warn={cek("catatan")} optional>
           <textarea id="f-cat" rows={2} className={cx(inputCls, "py-2")} value={d.catatan} onChange={(e) => set("catatan", e.target.value)} placeholder="mis. bumbu dipisah, tidak pedas" />
         </Field>
       </Section>
