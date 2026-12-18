@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { enablePush, pushState, type PushState } from "@/lib/push";
 import type { InAppReminder } from "@/lib/reminders";
-import { Sheet, btn, cx } from "./ui";
+import { IconBell, IconWarn, Sheet, btn, cx } from "./ui";
 
 const PUSH_TEXT: Record<PushState, string> = {
   "tidak-didukung": "Browser ini belum mendukung notifikasi HP. Coba Chrome di Android atau pasang ke layar utama di iPhone.",
@@ -37,25 +37,33 @@ export function ReminderPanel({
 
   return (
     <Sheet label="Pengingat" title="Pengingat" onClose={onClose}>
-      <ul className="mb-5 flex flex-col gap-2" data-testid="reminder-list">
-        {reminders.length === 0 && <li className="rounded-xl border border-dashed border-line-strong p-4 text-sm text-ink3">Belum ada pengingat. Ringkasan besok muncul setelah jam 09.00, ringkasan hari ini setelah jam 05.00, dan PO yang tinggal 1 jam lagi.</li>}
+      <ul className="nota divide-y-[1.5px] divide-dashed divide-line-strong" data-testid="reminder-list">
+        {reminders.length === 0 && (
+          <li className="buku py-[30px] pl-10 pr-4 text-[15px] leading-[30px] text-ink2">
+            <span className="font-judul block text-[19px] font-bold text-ink">Belum ada yang perlu diingatkan</span>
+            Ringkasan besok muncul setelah jam 09.00, ringkasan hari ini setelah jam 05.00, dan PO yang tinggal 1 jam lagi.
+          </li>
+        )}
         {reminders.map((r) => (
-          <li key={r.id} className={cx("rounded-xl border p-3", r.level === "urgent" ? "border-ember bg-ember-soft/60" : "border-line bg-card")}>
-            <p className="font-semibold">{r.title}</p>
-            <p className="mt-0.5 text-sm text-ink2">{r.body}</p>
-            {r.orderId && (
-              <button type="button" className={cx(btn.ghost, "mt-1 -ml-3")} onClick={() => onOpenOrder(r.orderId as string)}>
-                Buka PO
-              </button>
-            )}
+          <li key={r.id} className={cx("flex gap-3 p-3", r.level === "urgent" && "bg-ember-soft/60 shadow-[inset_5px_0_0_var(--color-ember)]")}>
+            {r.level === "urgent" ? <IconWarn className="mt-0.5 shrink-0 text-ember" /> : <IconBell className="mt-0.5 shrink-0 text-ink3" />}
+            <div className="min-w-0">
+              <p className="font-judul text-[17px] font-bold leading-snug">{r.title}</p>
+              <p className="mt-0.5 text-[14px] text-ink2">{r.body}</p>
+              {r.orderId && (
+                <button type="button" className={cx(btn.ghost, "-ml-3 underline underline-offset-4")} onClick={() => onOpenOrder(r.orderId as string)}>
+                  Buka PO
+                </button>
+              )}
+            </div>
           </li>
         ))}
       </ul>
 
-      <section className="rounded-xl border border-line bg-card p-3">
-        <h3 className="mb-1 text-xs font-bold uppercase tracking-wider text-ink3">Notifikasi ke HP</h3>
+      <section className="mt-10">
+        <h3 className="font-judul mb-1 text-[17px] font-bold text-ink2">Notifikasi ke HP</h3>
         <p className="text-sm text-ink2" data-testid="push-status">
-          {ps ? PUSH_TEXT[ps] : "Memeriksa…"}
+          {ps ? PUSH_TEXT[ps] : "Lagi dicek…"}
         </p>
         <p className="mt-1 text-xs text-ink3">Jadwal: H-1 jam 09.00, hari-H jam 05.00, dan 1 jam sebelum ambil/antar.</p>
         {ps === "belum" && (
