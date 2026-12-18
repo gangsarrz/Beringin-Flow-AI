@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 export const cx = (...a: (string | false | null | undefined)[]) => a.filter(Boolean).join(" ");
 
-/* ---------- Ikon (garis 1.75, 20px) ---------- */
+/* ---------- Ikon buatan sendiri (kisi 24, garis 1.75) ---------- */
 type IconProps = { className?: string };
 const base = {
   width: 20,
@@ -69,16 +69,31 @@ export const IconBag = ({ className }: IconProps) => (
   </svg>
 );
 
+/** Tiga tusuk sate: dipakai untuk keadaan kosong dan memuat. */
+export const IconSate = ({ className }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M3 21 8 16M9 21l5-5M15 21l5-5" />
+    <path d="m8 16 7-12M14 16l5-10M20 16l1-3" />
+    <path d="m9.5 11.5 3.5 2M11.5 8l3.5 2M15.5 11l3 1.5M17 8l2.5 1.3" />
+  </svg>
+);
+export const IconTempel = ({ className }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M9 4H6v17h12V4h-3" />
+    <path d="M9 3h6v3H9zM9 11h6M9 15h4" />
+  </svg>
+);
+
 /* ---------- Tombol ---------- */
 export const btn = {
   primary:
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-ember px-4 text-[15px] font-semibold text-white shadow-[0_1px_0_rgba(0,0,0,0.15)] hover:bg-ember-dark active:translate-y-px disabled:opacity-50 disabled:pointer-events-none",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-ember px-4 text-[15px] font-semibold text-white shadow-[0_2px_0_#7a3009] hover:bg-ember-dark active:translate-y-px disabled:opacity-50 disabled:pointer-events-none",
   secondary:
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line-strong bg-card px-4 text-[15px] font-medium text-ink hover:bg-sunk active:translate-y-px disabled:opacity-50 disabled:pointer-events-none",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-line-strong bg-card px-4 text-[15px] font-medium text-ink hover:bg-sunk active:translate-y-px disabled:opacity-50 disabled:pointer-events-none",
   ghost:
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-[15px] font-medium text-ink2 hover:bg-sunk active:translate-y-px disabled:opacity-50 disabled:pointer-events-none",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] px-3 text-[15px] font-medium text-ink2 hover:bg-sunk active:translate-y-px disabled:opacity-50 disabled:pointer-events-none",
   danger:
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-ember/40 bg-card px-4 text-[15px] font-medium text-ember-ink hover:bg-ember-soft active:translate-y-px disabled:opacity-50 disabled:pointer-events-none",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-ember/40 bg-card px-4 text-[15px] font-medium text-ember-ink hover:bg-ember-soft active:translate-y-px disabled:opacity-50 disabled:pointer-events-none",
 };
 
 export const inputCls =
