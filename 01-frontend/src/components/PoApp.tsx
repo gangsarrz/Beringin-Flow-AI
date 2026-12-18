@@ -15,7 +15,7 @@ import { OrderTicket } from "./OrderTicket";
 import { PasteSheet, type Imported } from "./PasteSheet";
 import { ReminderPanel } from "./ReminderPanel";
 import { Galat, Kosong, Memuat } from "./States";
-import { IconBell, IconPlus, IconSearch, IconTempel, btn, cx, inputCls } from "./ui";
+import { IconBell, IconPlus, IconSearch, IconTempel, btn, cx } from "./ui";
 
 type Sheetstate = { type: "none" } | { type: "form"; id?: string; imported?: Imported } | { type: "paste" } | { type: "detail"; id: string } | { type: "reminder" };
 
@@ -194,7 +194,7 @@ function PoMain({ onLogout }: { onLogout?: () => void }) {
                   )}
                 </div>
               )}
-              <div className="flex flex-col gap-3">
+              <div className="nota sobek divide-y-[1.5px] divide-dashed divide-line-strong">
                 {g.orders.map((o) => (
                   <OrderTicket key={o.id} order={o} now={now} onOpen={() => setSheet({ type: "detail", id: o.id })} />
                 ))}

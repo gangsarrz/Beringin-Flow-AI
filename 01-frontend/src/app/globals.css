@@ -45,6 +45,13 @@ body {
 .tabular {
   font-variant-numeric: tabular-nums;
 }
+/* Zilla Slab bawaannya angka gaya lama (naik-turun); jam harus sejajar supaya terbaca sekilas. */
+.font-judul {
+  font-variant-numeric: lining-nums;
+}
+.font-judul.tabular {
+  font-variant-numeric: lining-nums tabular-nums;
+}
 
 :focus-visible {
   outline: 2px solid var(--color-ember);
