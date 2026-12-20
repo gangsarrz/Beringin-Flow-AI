@@ -6,8 +6,8 @@ services:
       - .env
     # Tidak perlu expose ports ke host/publik kalau hanya dipanggil internal oleh backend-web.
     # Jika butuh akses Swagger http://localhost:8000/docs di lokal, buka komentar baris di bawah:
-    # ports:
-    #   - "8000:8000"
+    ports:
+      - "8000:8000"
     networks:
       - sate-net
     restart: unless-stopped
