@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+    /* Token permukaan & teks utama (selaras shadcn/ui) */
+    --background: #f5f5f5;
+    --foreground: #171826;
+    --card: #ffffff;
+    --card-foreground: #171826;
+    --popover: #ffffff;
+    --popover-foreground: #171826;
+    --primary: #fc8019;
+    --primary-foreground: #ffffff;
+    --secondary: #f1f1ef;
+    --secondary-foreground: #171826;
+    --muted: #f3f3f1;
+    --muted-foreground: #666773;
+    --accent: #fff3e8;
+    --accent-foreground: #c2410c;
+    --destructive: #b91c1c;
+    --destructive-foreground: #ffffff;
+    --border: #d9d9d7;
+    --input: #d9d9d7;
+    --ring: #fc8019;
+    --radius: 0.625rem;
+
+    /* Token semantik domain Sate Pak Mail */
+    --brand: #fc8019;
+    --brand-dark: #c2410c;
+    --success: #077d1f;
+    --danger: #b91c1c;
+    --raisin: #171826;
+    --cultured: #f5f5f5;
+    --paper: #d9d9d7;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-brand: var(--brand);
+    --color-brand-dark: var(--brand-dark);
+    --color-success: var(--success);
+    --color-danger: var(--danger);
+    --color-raisin: var(--raisin);
+    --color-cultured: var(--cultured);
+    --color-paper: var(--paper);
+
+    --font-sans: var(--font-public-sans), system-ui, sans-serif;
+    --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+    * {
+        border-color: var(--border);
+    }
+
+    body {
+        background-color: var(--background);
+        color: var(--foreground);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+}
+
+/* Mode cetak thermal: sembunyikan seluruh shell & tampilkan hanya struk */
+@media print {
+    body {
+        background: #ffffff;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    .printable-receipt,
+    .printable-receipt * {
+        visibility: visible;
+    }
+
+    .printable-receipt {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: none !important;
+    }
+}

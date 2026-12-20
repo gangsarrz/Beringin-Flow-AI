@@ -1,0 +1,7 @@
+{
+    "scripts": {
+        "dev": "bun --watch src/server.ts",
+        "migrate": "bun run src/db/migrate.ts",
+        "seed": "bun run src/db/seed.ts"
+    }
+}
