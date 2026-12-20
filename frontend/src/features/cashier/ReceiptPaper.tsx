@@ -1,5 +1,3 @@
-'use client';
-
 import { Fragment } from 'react';
 import type { ReactNode } from 'react';
 import type {

@@ -3,7 +3,6 @@ import { COLOR_STYLES, ICON_LIBRARY } from '@/data';
 
 /**
  * Base path aset menu di Next.js (`public/assets/menu`).
- * Pada prototipe HTML relatifnya adalah `../assets/menu`.
  */
 export const MENU_ASSET_BASE_PATH = '/assets/menu';
 

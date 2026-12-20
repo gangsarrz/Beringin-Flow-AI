@@ -1,0 +1,203 @@
+/* [project]/frontend/src/app/globals.css [app-client] (css) */
+:root {
+  --amber-sae: #fc8019;
+  --green-pantone: #09aa29;
+  --linen: #fff2e8;
+  --raisin-black: #171826;
+  --spanish-gray: #9f9f9e;
+  --cultured-white: #f5f5f5;
+  --brand: #fc8019;
+  --brand-hover: #e66d0b;
+  --brand-soft: #fff2e8;
+  --brand-foreground: #171826;
+  --brand-text: #a84400;
+  --success: #077d1f;
+  --success-hover: #066519;
+  --success-active: #055215;
+  --success-soft: #e9f7ec;
+  --success-foreground: #fff;
+  --success-text: #087a20;
+  --success-border: #b8e3c0;
+  --raisin: #171826;
+  --spanish: #9f9f9e;
+  --spanish-strong: #71716f;
+  --cultured: #f5f5f5;
+  --paper: #d9d9d7;
+  --background: 0 0% 96.08%;
+  --foreground: 236 24.59% 11.96%;
+  --card: 0 0% 100%;
+  --card-foreground: 236 24.59% 11.96%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 236 24.59% 11.96%;
+  --primary: 17 88% 40%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 96.08%;
+  --secondary-foreground: 236 24.59% 11.96%;
+  --muted: 0 0% 96.08%;
+  --muted-foreground: 60 0.89% 43.92%;
+  --accent: 26.09 100% 95.49%;
+  --accent-foreground: 24.29 100% 32.94%;
+  --destructive: 0 73.71% 41.76%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 60 4.35% 90.98%;
+  --input: 60 3.7% 84.12%;
+  --ring: 27.22 97.42% 54.31%;
+  --radius: .5rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-public-sans), "Public Sans", "Roboto", sans-serif;
+    --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+
+    --color-border: hsl(var(--border));
+    --color-input: hsl(var(--input));
+    --color-ring: hsl(var(--ring));
+    --color-background: hsl(var(--background));
+    --color-foreground: hsl(var(--foreground));
+
+    --color-primary: #c2410c;
+    --color-primary-foreground: #fff;
+    --color-primary-hover: #9a3412;
+    --color-primary-active: #7c2d12;
+
+    --color-secondary: hsl(var(--secondary));
+    --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+    --color-destructive: #b91c1c;
+    --color-destructive-foreground: #fff;
+    --color-destructive-hover: #991b1b;
+    --color-destructive-active: #7f1d1d;
+
+    --color-muted: hsl(var(--muted));
+    --color-muted-foreground: hsl(var(--muted-foreground));
+
+    --color-accent: hsl(var(--accent));
+    --color-accent-foreground: hsl(var(--accent-foreground));
+
+    --color-card: hsl(var(--card));
+    --color-card-foreground: hsl(var(--card-foreground));
+
+    --color-popover: hsl(var(--popover));
+    --color-popover-foreground: hsl(var(--popover-foreground));
+
+    --color-brand: #fc8019;
+    --color-brand-hover: #e66d0b;
+    --color-brand-soft: #fff2e8;
+    --color-brand-foreground: #171826;
+    --color-brand-text: #a84400;
+
+    --color-success: #077d1f;
+    --color-success-hover: #066519;
+    --color-success-active: #055215;
+    --color-success-soft: #e9f7ec;
+    --color-success-foreground: #fff;
+    --color-success-text: #087a20;
+    --color-success-border: #b8e3c0;
+
+    --color-raisin: #171826;
+    --color-spanish: #9f9f9e;
+    --color-spanish-strong: #71716f;
+    --color-cultured: #f5f5f5;
+    --color-paper: #d9d9d7;
+
+    --color-amber-50: #fff2e8;
+    --color-amber-100: #fbe2d0;
+    --color-amber-200: #efcdb4;
+    --color-amber-300: #e3ae84;
+    --color-amber-400: #d98c52;
+    --color-amber-500: #fc8019;
+    --color-amber-600: #a84400;
+    --color-amber-700: #843600;
+    --color-amber-800: #682c00;
+    --color-amber-900: #4d2100;
+
+    --color-emerald-50: #e9f7ec;
+    --color-emerald-100: #d7f0dd;
+    --color-emerald-200: #b8e3c0;
+    --color-emerald-300: #8ecd9c;
+    --color-emerald-400: #4cb863;
+    --color-emerald-500: #09aa29;
+    --color-emerald-600: #087a20;
+    --color-emerald-700: #08661c;
+    --color-emerald-800: #075419;
+    --color-emerald-900: #064315;
+
+    --color-rose-50: #fef0ef;
+    --color-rose-100: #fbe2e0;
+    --color-rose-200: #f2c2bf;
+    --color-rose-300: #e8a09b;
+    --color-rose-400: #d77670;
+    --color-rose-500: #c94c48;
+    --color-rose-600: #c62828;
+    --color-rose-700: #a61f24;
+    --color-rose-800: #861c22;
+    --color-rose-900: #69171c;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+}
+
+@layer base {
+  body {
+    color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-color: #f5f5f5;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+  }
+
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.thermal-receipt {
+  box-sizing: border-box;
+  color: #171826;
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  background: #fff;
+}
+
+.thermal-receipt[data-paper-size="58mm"] {
+  width: 58mm;
+  max-width: 100%;
+}
+
+.thermal-receipt[data-paper-size="80mm"] {
+  width: 80mm;
+  max-width: 100%;
+}
+
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  html, body {
+    background: #fff;
+    width: auto;
+    min-height: 0;
+    margin: 0;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .thermal-receipt, .thermal-receipt * {
+    visibility: visible !important;
+  }
+
+  .thermal-receipt {
+    padding: 3mm;
+    position: absolute;
+    inset: 0 auto auto 0;
+    box-shadow: none !important;
+  }
+}
+
+/*# sourceMappingURL=frontend_src_app_globals_css_1igg3k2-ikub5._.single.css.map*/

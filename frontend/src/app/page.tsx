@@ -2,55 +2,62 @@
 
 import { AppHeader } from '@/components/layout/AppHeader';
 import { SubHeaderTabs } from '@/components/layout/SubHeaderTabs';
+import { CashierModal } from '@/features/cashier/CashierModal';
+import { ThermalSummaryModal } from '@/features/cashier/ThermalSummaryModal';
 import { LoginView } from '@/features/auth/LoginView';
-import type { AppTab } from '@/types';
+import { MenuCrudView } from '@/features/menu/MenuCrudView';
+import { OrderInputView } from '@/features/order-input/OrderInputView';
+import { OwnerSummaryView } from '@/features/owner-summary/OwnerSummaryView';
+import { QueueDashboardView } from '@/features/queue/QueueDashboardView';
+import { ReceiptSettingsView } from '@/features/receipt-settings/ReceiptSettingsView';
 import { useAppStore } from '@/store/AppStoreContext';
-
-const TAB_CONTENT: Record<AppTab, { title: string; placeholder: string }> = {
-    queue: {
-        title: 'Dashboard Antrean',
-        placeholder: 'Konten antrean pesanan akan tersedia pada Tahap 3.',
-    },
-    'order-input': {
-        title: 'Input & Pencatatan Pesanan Baru',
-        placeholder: 'Form input pesanan akan tersedia pada Tahap 4.',
-    },
-    'menu-crud': {
-        title: 'Kelola Menu',
-        placeholder: 'Pengelolaan menu akan tersedia pada Tahap 5.',
-    },
-    'owner-summary': {
-        title: 'Rekap & Insight Pemilik',
-        placeholder: 'Ringkasan pemilik akan tersedia pada Tahap 6.',
-    },
-    'receipt-settings': {
-        title: 'Nota & Printer',
-        placeholder: 'Pengaturan nota dan printer akan tersedia pada Tahap 6.',
-    },
-};
+import { getRolePermissions } from '@/utils/badges';
 
 export default function HomePage() {
-    const { isAuthenticated, currentTab } = useAppStore();
+    const { currentRole, currentTab, isAuthenticated } = useAppStore();
     if (!isAuthenticated) return <LoginView />;
 
-    const content = TAB_CONTENT[currentTab];
+    const permissions = getRolePermissions(currentRole);
+    const activeTab = (() => {
+        switch (currentTab) {
+            case 'queue':
+                return <QueueDashboardView />;
+            case 'order-input':
+                return permissions.canAccessOrderInput ? (
+                    <OrderInputView />
+                ) : (
+                    <QueueDashboardView />
+                );
+            case 'menu-crud':
+                return permissions.canAccessMenuCrud ? (
+                    <MenuCrudView />
+                ) : (
+                    <QueueDashboardView />
+                );
+            case 'owner-summary':
+                return permissions.canAccessOwnerSummary ? (
+                    <OwnerSummaryView />
+                ) : (
+                    <QueueDashboardView />
+                );
+            case 'receipt-settings':
+                return permissions.canAccessReceiptSettings ? (
+                    <ReceiptSettingsView />
+                ) : (
+                    <QueueDashboardView />
+                );
+        }
+    })();
 
     return (
         <div id="app-shell" className="flex min-h-screen flex-col">
             <AppHeader />
             <SubHeaderTabs />
             <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
-                <section className="space-y-6">
-                    <div className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-2xs">
-                        <h1 className="text-base font-semibold tracking-tight">
-                            {content.title}
-                        </h1>
-                        <p className="mt-2 text-xs text-muted-foreground">
-                            {content.placeholder}
-                        </p>
-                    </div>
-                </section>
+                {activeTab}
             </main>
+            <CashierModal />
+            <ThermalSummaryModal />
         </div>
     );
 }

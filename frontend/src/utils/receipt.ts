@@ -12,7 +12,7 @@ import {
     getLontongPrice,
     getOrderBaseQuantities,
     getSatePrice,
-} from './orderCalculations';
+} from './oderCalculations';
 
 /**
  * Membangun data terstruktur struk thermal 58mm / 80mm untuk dirender JSX React

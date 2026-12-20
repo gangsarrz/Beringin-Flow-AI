@@ -14,7 +14,7 @@ import type {
     QueueViewMode,
     UserRole,
 } from '@/types';
-import { INITIAL_CATEGORIES } from '@/data/categories..ts';
+import { INITIAL_CATEGORIES } from '@/data/categories';
 import { INITIAL_MENU_ITEMS } from '@/data/menu';
 import {
     INITIAL_AUDIT_LOGS,

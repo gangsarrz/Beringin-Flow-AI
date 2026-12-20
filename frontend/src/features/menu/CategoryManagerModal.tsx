@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import type { CategoryColorKey, CategoryIconKey } from '@/types';
 import { Modal } from '@/components/ui/Modal';
-import { COLOR_STYLES, ICON_LIBRARY } from '@/data/categories..ts';
+import { COLOR_STYLES, ICON_LIBRARY } from '@/data/categories';
 import { useAppStore } from '@/store/AppStoreContext';
 import { getCategoryVisual } from '@/utils/menu';
 
