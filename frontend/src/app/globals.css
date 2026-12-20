@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+:root {
+    --amber-sae: #FC8019;
+    --green-pantone: #09AA29;
+    --linen: #FFF2E8;
+    --raisin-black: #171826;
+    --spanish-gray: #9F9F9E;
+    --cultured-white: #F5F5F5;
+
+    --background: 0 0% 96.08%;
+    --foreground: 236 24.59% 11.96%;
+    --card: 0 0% 100%;
+    --card-foreground: 236 24.59% 11.96%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 236 24.59% 11.96%;
+    --primary: 17 88% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96.08%;
+    --secondary-foreground: 236 24.59% 11.96%;
+    --muted: 0 0% 96.08%;
+    --muted-foreground: 60 0.89% 43.92%;
+    --accent: 26.09 100% 95.49%;
+    --accent-foreground: 24.29 100% 32.94%;
+    --destructive: 0 73.71% 41.76%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 60 4.35% 90.98%;
+    --input: 60 3.7% 84.12%;
+    --ring: 27.22 97.42% 54.31%;
+    --radius: 0.5rem;
+}
+
+@theme inline {
+    --font-sans: var(--font-public-sans), "Public Sans", "Roboto", sans-serif;
+    --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+
+    --color-border: hsl(var(--border));
+    --color-input: hsl(var(--input));
+    --color-ring: hsl(var(--ring));
+    --color-background: hsl(var(--background));
+    --color-foreground: hsl(var(--foreground));
+
+    --color-primary: #C2410C;
+    --color-primary-foreground: #FFFFFF;
+    --color-primary-hover: #9A3412;
+    --color-primary-active: #7C2D12;
+
+    --color-secondary: hsl(var(--secondary));
+    --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+    --color-destructive: #B91C1C;
+    --color-destructive-foreground: #FFFFFF;
+    --color-destructive-hover: #991B1B;
+    --color-destructive-active: #7F1D1D;
+
+    --color-muted: hsl(var(--muted));
+    --color-muted-foreground: hsl(var(--muted-foreground));
+
+    --color-accent: hsl(var(--accent));
+    --color-accent-foreground: hsl(var(--accent-foreground));
+
+    --color-card: hsl(var(--card));
+    --color-card-foreground: hsl(var(--card-foreground));
+
+    --color-popover: hsl(var(--popover));
+    --color-popover-foreground: hsl(var(--popover-foreground));
+
+    --color-brand: #FC8019;
+    --color-brand-hover: #E66D0B;
+    --color-brand-soft: #FFF2E8;
+    --color-brand-foreground: #171826;
+    --color-brand-text: #A84400;
+
+    --color-success: #077D1F;
+    --color-success-hover: #066519;
+    --color-success-active: #055215;
+    --color-success-soft: #E9F7EC;
+    --color-success-foreground: #FFFFFF;
+    --color-success-text: #087A20;
+    --color-success-border: #B8E3C0;
+
+    --color-raisin: #171826;
+    --color-spanish: #9F9F9E;
+    --color-spanish-strong: #71716F;
+    --color-cultured: #F5F5F5;
+    --color-paper: #D9D9D7;
+
+    --color-amber-50: #FFF2E8;
+    --color-amber-100: #FBE2D0;
+    --color-amber-200: #EFCDB4;
+    --color-amber-300: #E3AE84;
+    --color-amber-400: #D98C52;
+    --color-amber-500: #FC8019;
+    --color-amber-600: #A84400;
+    --color-amber-700: #843600;
+    --color-amber-800: #682C00;
+    --color-amber-900: #4D2100;
+
+    --color-emerald-50: #E9F7EC;
+    --color-emerald-100: #D7F0DD;
+    --color-emerald-200: #B8E3C0;
+    --color-emerald-300: #8ECD9C;
+    --color-emerald-400: #4CB863;
+    --color-emerald-500: #09AA29;
+    --color-emerald-600: #087A20;
+    --color-emerald-700: #08661C;
+    --color-emerald-800: #075419;
+    --color-emerald-900: #064315;
+
+    --color-rose-50: #FEF0EF;
+    --color-rose-100: #FBE2E0;
+    --color-rose-200: #F2C2BF;
+    --color-rose-300: #E8A09B;
+    --color-rose-400: #D77670;
+    --color-rose-500: #C94C48;
+    --color-rose-600: #C62828;
+    --color-rose-700: #A61F24;
+    --color-rose-800: #861C22;
+    --color-rose-900: #69171C;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+}
+
+@layer base {
+    body {
+        background-color: #F5F5F5;
+        color: hsl(var(--foreground));
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        font-family: inherit;
+    }
+
+    .font-mono {
+        font-variant-numeric: tabular-nums;
+    }
+}
