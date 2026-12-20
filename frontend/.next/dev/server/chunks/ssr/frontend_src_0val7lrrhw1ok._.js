@@ -1332,7 +1332,6 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$nex
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/.bun/next@16.5.3+d8c1f0af9bf0673a/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$frontend$2f$src$2f$utils$2f$curency$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/frontend/src/utils/curency.ts [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$frontend$2f$src$2f$utils$2f$receipt$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/frontend/src/utils/receipt.ts [app-ssr] (ecmascript)");
-'use client';
 ;
 ;
 ;
@@ -1348,7 +1347,7 @@ function ReceiptPaper({ order, config, menuItems, currentRole, isPaidOverride = 
                     children: config.storeName
                 }, void 0, false, {
                     fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                    lineNumber: 42,
+                    lineNumber: 40,
                     columnNumber: 17
                 }, this),
                 config.storeSubtitle && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1356,7 +1355,7 @@ function ReceiptPaper({ order, config, menuItems, currentRole, isPaidOverride = 
                     children: config.storeSubtitle
                 }, void 0, false, {
                     fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                    lineNumber: 46,
+                    lineNumber: 44,
                     columnNumber: 21
                 }, this),
                 config.storePhone && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1364,7 +1363,7 @@ function ReceiptPaper({ order, config, menuItems, currentRole, isPaidOverride = 
                     children: config.storePhone
                 }, void 0, false, {
                     fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                    lineNumber: 51,
+                    lineNumber: 49,
                     columnNumber: 21
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1378,13 +1377,13 @@ function ReceiptPaper({ order, config, menuItems, currentRole, isPaidOverride = 
                     ]
                 }, void 0, true, {
                     fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                    lineNumber: 55,
+                    lineNumber: 53,
                     columnNumber: 17
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-            lineNumber: 41,
+            lineNumber: 39,
             columnNumber: 13
         }, this),
         CUSTOMER: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1398,7 +1397,7 @@ function ReceiptPaper({ order, config, menuItems, currentRole, isPaidOverride = 
                             children: "Pelanggan:"
                         }, void 0, false, {
                             fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                            lineNumber: 64,
+                            lineNumber: 62,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1406,13 +1405,13 @@ function ReceiptPaper({ order, config, menuItems, currentRole, isPaidOverride = 
                             children: receipt.customerName
                         }, void 0, false, {
                             fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                            lineNumber: 65,
+                            lineNumber: 63,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                    lineNumber: 63,
+                    lineNumber: 61,
                     columnNumber: 17
                 }, this),
                 config.showTime && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1423,7 +1422,7 @@ function ReceiptPaper({ order, config, menuItems, currentRole, isPaidOverride = 
                             children: "Jam Ambil:"
                         }, void 0, false, {
                             fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                            lineNumber: 71,
+                            lineNumber: 69,
                             columnNumber: 25
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1433,13 +1432,13 @@ function ReceiptPaper({ order, config, menuItems, currentRole, isPaidOverride = 
                             ]
                         }, void 0, true, {
                             fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                            lineNumber: 72,
+                            lineNumber: 70,
                             columnNumber: 25
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                    lineNumber: 70,
+                    lineNumber: 68,
                     columnNumber: 21
                 }, this),
                 config.showSource && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1450,26 +1449,26 @@ function ReceiptPaper({ order, config, menuItems, currentRole, isPaidOverride = 
                             children: "Kanal:"
                         }, void 0, false, {
                             fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                            lineNumber: 77,
+                            lineNumber: 75,
                             columnNumber: 25
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                             children: receipt.sourceLabel
                         }, void 0, false, {
                             fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                            lineNumber: 78,
+                            lineNumber: 76,
                             columnNumber: 25
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                    lineNumber: 76,
+                    lineNumber: 74,
                     columnNumber: 21
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-            lineNumber: 62,
+            lineNumber: 60,
             columnNumber: 13
         }, this),
         ITEMS: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1482,7 +1481,7 @@ function ReceiptPaper({ order, config, menuItems, currentRole, isPaidOverride = 
                                 children: line.label
                             }, void 0, false, {
                                 fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                                lineNumber: 90,
+                                lineNumber: 88,
                                 columnNumber: 25
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1490,13 +1489,13 @@ function ReceiptPaper({ order, config, menuItems, currentRole, isPaidOverride = 
                                 children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$frontend$2f$src$2f$utils$2f$curency$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatRupiah"])(line.subtotal)
                             }, void 0, false, {
                                 fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                                lineNumber: 91,
+                                lineNumber: 89,
                                 columnNumber: 25
                             }, this)
                         ]
                     }, `${line.label}-${index}`, true, {
                         fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                        lineNumber: 86,
+                        lineNumber: 84,
                         columnNumber: 21
                     }, this)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1506,7 +1505,7 @@ function ReceiptPaper({ order, config, menuItems, currentRole, isPaidOverride = 
                             children: "TOTAL"
                         }, void 0, false, {
                             fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                            lineNumber: 97,
+                            lineNumber: 95,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1514,19 +1513,19 @@ function ReceiptPaper({ order, config, menuItems, currentRole, isPaidOverride = 
                             children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$frontend$2f$src$2f$utils$2f$curency$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatRupiah"])(receipt.total)
                         }, void 0, false, {
                             fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                            lineNumber: 98,
+                            lineNumber: 96,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                    lineNumber: 96,
+                    lineNumber: 94,
                     columnNumber: 17
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-            lineNumber: 84,
+            lineNumber: 82,
             columnNumber: 13
         }, this),
         NOTES: config.showNotes && receipt.notes ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1537,7 +1536,7 @@ function ReceiptPaper({ order, config, menuItems, currentRole, isPaidOverride = 
             ]
         }, void 0, true, {
             fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-            lineNumber: 106,
+            lineNumber: 104,
             columnNumber: 17
         }, this) : null,
         STATUS: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1549,13 +1548,13 @@ function ReceiptPaper({ order, config, menuItems, currentRole, isPaidOverride = 
                     children: receipt.statusText
                 }, void 0, false, {
                     fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                    lineNumber: 112,
+                    lineNumber: 110,
                     columnNumber: 25
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-            lineNumber: 111,
+            lineNumber: 109,
             columnNumber: 13
         }, this),
         FOOTER: config.footerMessage ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1563,7 +1562,7 @@ function ReceiptPaper({ order, config, menuItems, currentRole, isPaidOverride = 
             children: config.footerMessage
         }, void 0, false, {
             fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-            lineNumber: 116,
+            lineNumber: 114,
             columnNumber: 13
         }, this) : null
     };
@@ -1574,12 +1573,12 @@ function ReceiptPaper({ order, config, menuItems, currentRole, isPaidOverride = 
                 children: blocks[block]
             }, `${block}-${index}`, false, {
                 fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-                lineNumber: 128,
+                lineNumber: 126,
                 columnNumber: 17
             }, this))
     }, void 0, false, {
         fileName: "[project]/frontend/src/features/cashier/ReceiptPaper.tsx",
-        lineNumber: 123,
+        lineNumber: 121,
         columnNumber: 9
     }, this);
 }
@@ -6682,7 +6681,7 @@ function OwnerSummaryView() {
                                         }, void 0, false, {
                                             fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
                                             lineNumber: 30,
-                                            columnNumber: 33
+                                            columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             className: "rounded-full border border-border bg-secondary px-2 py-0.5 font-mono text-[11px] font-medium text-secondary-foreground",
@@ -6690,13 +6689,13 @@ function OwnerSummaryView() {
                                         }, void 0, false, {
                                             fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
                                             lineNumber: 33,
-                                            columnNumber: 33
+                                            columnNumber: 29
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
                                     lineNumber: 29,
-                                    columnNumber: 29
+                                    columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                     className: "mt-1 text-xs text-muted-foreground",
@@ -6704,13 +6703,13 @@ function OwnerSummaryView() {
                                 }, void 0, false, {
                                     fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
                                     lineNumber: 37,
-                                    columnNumber: 29
+                                    columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
                             lineNumber: 28,
-                            columnNumber: 25
+                            columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "flex flex-wrap items-center gap-2 self-start lg:self-auto",
@@ -6730,12 +6729,12 @@ function OwnerSummaryView() {
                                         }, period.key, false, {
                                             fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
                                             lineNumber: 49,
-                                            columnNumber: 37
+                                            columnNumber: 33
                                         }, this))
                                 }, void 0, false, {
                                     fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
                                     lineNumber: 44,
-                                    columnNumber: 29
+                                    columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     type: "button",
@@ -6752,75 +6751,75 @@ function OwnerSummaryView() {
                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                                 strokeLinecap: "round",
                                                 strokeLinejoin: "round",
-                                                d: "M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"
+                                                d: "M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 00-2-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"
                                             }, void 0, false, {
                                                 fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
-                                                lineNumber: 88,
-                                                columnNumber: 37
+                                                lineNumber: 84,
+                                                columnNumber: 33
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
-                                            lineNumber: 80,
-                                            columnNumber: 33
+                                            lineNumber: 76,
+                                            columnNumber: 29
                                         }, this),
                                         "Cetak Report"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
-                                    lineNumber: 71,
-                                    columnNumber: 29
+                                    lineNumber: 69,
+                                    columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
                             lineNumber: 43,
-                            columnNumber: 25
+                            columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
                     lineNumber: 27,
-                    columnNumber: 21
+                    columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$frontend$2f$src$2f$features$2f$owner$2d$summary$2f$OwnerStatsCards$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["OwnerStatsCards"], {}, void 0, false, {
                     fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
-                    lineNumber: 99,
-                    columnNumber: 21
+                    lineNumber: 95,
+                    columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "grid grid-cols-1 gap-4 lg:grid-cols-12",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$frontend$2f$src$2f$features$2f$owner$2d$summary$2f$OwnerTrendChart$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["OwnerTrendChart"], {}, void 0, false, {
                             fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
-                            lineNumber: 102,
-                            columnNumber: 25
+                            lineNumber: 98,
+                            columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$frontend$2f$src$2f$features$2f$owner$2d$summary$2f$OwnerProportionCard$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["OwnerProportionCard"], {}, void 0, false, {
                             fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
-                            lineNumber: 103,
-                            columnNumber: 25
+                            lineNumber: 99,
+                            columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
-                    lineNumber: 101,
-                    columnNumber: 21
+                    lineNumber: 97,
+                    columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$frontend$2f$src$2f$features$2f$owner$2d$summary$2f$OwnerTransactionsTable$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["OwnerTransactionsTable"], {}, void 0, false, {
                     fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
-                    lineNumber: 106,
-                    columnNumber: 21
+                    lineNumber: 102,
+                    columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$bun$2f$next$40$16$2e$5$2e$3$2b$d8c1f0af9bf0673a$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$frontend$2f$src$2f$features$2f$owner$2d$summary$2f$OwnerInsightsRow$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["OwnerInsightsRow"], {}, void 0, false, {
                     fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
-                    lineNumber: 107,
-                    columnNumber: 21
+                    lineNumber: 103,
+                    columnNumber: 17
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",
             lineNumber: 26,
-            columnNumber: 17
+            columnNumber: 13
         }, this)
     }, void 0, false, {
         fileName: "[project]/frontend/src/features/owner-summary/OwnerSummaryView.tsx",

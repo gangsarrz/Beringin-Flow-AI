@@ -1,0 +1,99 @@
+{
+  "brand": [
+    {
+      "source": "Gemini_Generated_Image_7ec14ed42da7fcac.png",
+      "output": "assets/brand/logo-login.webp",
+      "trim_transparent": true
+    },
+    {
+      "source": "Gemini_Generated_Image_9b0681fe552002de.png",
+      "output": "assets/brand/logo-header.webp",
+      "trim_transparent": true
+    }
+  ],
+  "menu": [
+    {
+      "source": "Gemini_Generated_Image_14792001214e8d24.jpeg",
+      "output": "assets/menu/sate-ayam.webp",
+      "match": "Sate Ayam",
+      "note": "Food photo does not imply a fixed serving count."
+    },
+    {
+      "source": "Gemini_Generated_Image_bec20996998e3595.png",
+      "output": "assets/menu/sate-lontong.webp",
+      "match": "Sate with lontong"
+    },
+    {
+      "source": "Gemini_Generated_Image_512e014f061191c0 (2).jpeg",
+      "output": "assets/menu/sate-nasi.webp",
+      "match": "Sate with rice",
+      "display_output": "assets/menu/sate-nasi-white-shadow.webp"
+    },
+    {
+      "source": "Gemini_Generated_Image_bec20996998e3595 (2).png",
+      "output": "assets/menu/sate-saja.webp",
+      "match": "Sate only"
+    },
+    {
+      "source": "Gemini_Generated_Image_bec20996998e3595 (3).png",
+      "output": "assets/menu/sate-varian.webp",
+      "match": "Sate serving variant"
+    },
+    {
+      "source": "Gemini_Generated_Image_512e014f061191c0 (3).jpeg",
+      "output": "assets/menu/sate-10-lontong.webp",
+      "match": "Sate 10 tusuk with lontong",
+      "display_output": "assets/menu/sate-10-lontong-white-shadow.webp"
+    },
+    {
+      "source": "Gemini_Generated_Image_512e014f061191c0 (1).jpeg",
+      "output": "assets/menu/sate-10.webp",
+      "match": "Sate only",
+      "display_output": "assets/menu/sate-only-white-shadow.webp"
+    },
+    {
+      "source": "Gemini_Generated_Image_512e014f061191c0.jpeg",
+      "output": "assets/menu/sate-paket-lontong.webp",
+      "match": "Sate package with lontong",
+      "display_output": "assets/menu/sate-paket-lontong-white-shadow.webp"
+    },
+    {
+      "source": "Gemini_Generated_Image_fb895ef9c706929b.jpeg",
+      "output": "assets/menu/teh-panas.webp",
+      "match": "Hot tea"
+    },
+    {
+      "source": "Gemini_Generated_Image_fb895ef9c706929b (1).jpeg",
+      "output": "assets/menu/teh-dingin.webp",
+      "match": "Iced tea"
+    },
+    {
+      "source": "Gemini_Generated_Image_8468c5b3080464af.jpeg",
+      "output": "assets/menu/jeruk-panas.webp",
+      "match": "Hot orange drink"
+    },
+    {
+      "source": "Gemini_Generated_Image_8468c5b3080464af (1).jpeg",
+      "output": "assets/menu/jeruk-dingin.webp",
+      "match": "Iced orange drink"
+    },
+    {
+      "source": null,
+      "output": "assets/menu/lontong.webp",
+      "fallback": "Category illustration in the app",
+      "prompt": "A realistic Indonesian food menu photo of freshly made lontong rice cakes cut into neat pieces, subtle banana-leaf texture, on a small ceramic plate, warm natural daylight, clean neutral background, no text, no logo."
+    },
+    {
+      "source": null,
+      "output": "assets/menu/kerupuk-putih.webp",
+      "fallback": "Category illustration in the app",
+      "prompt": "A realistic Indonesian warung menu photo of crisp white kerupuk crackers in a small woven bowl, airy rippled texture, a few crackers beside the bowl, warm natural daylight, clean neutral background, no text, no logo."
+    },
+    {
+      "source": null,
+      "output": "assets/menu/kacang-goreng-bawang.webp",
+      "fallback": "Category illustration in the app",
+      "prompt": "A realistic Indonesian warung menu photo of golden fried garlic peanuts in a small handmade ceramic bowl, visible fried garlic chips, warm natural daylight, clean neutral background, no text, no logo."
+    }
+  ]
+}

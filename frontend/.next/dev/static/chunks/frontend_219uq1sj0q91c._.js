@@ -1,5 +1,5 @@
 (globalThis["TURBOPACK_CHUNK_LISTS"] || (globalThis["TURBOPACK_CHUNK_LISTS"] = [])).push({
     script: "object"==typeof document?document.currentScript:void 0,
-    chunks: ["static/chunks/[root-of-the-server]__003_wx43ungmq._.css","static/chunks/03h0_next_dist_compiled_crypto-browserify_index_17by7-s2ryqwb.js","static/chunks/03h0_next_dist_compiled_assert_assert_06thb85xowfb7.js","static/chunks/03h0_next_dist_compiled_1657qq5fqy7b7._.js","static/chunks/03h0_next_dist_0zh4_9qwxf_q8._.js","static/chunks/03od_tailwindcss_183fughcx8_7y._.js","static/chunks/0pvb_postcss_lib_1txk9v79fevvl._.js","static/chunks/0ta5_postcss-selector-parser_dist_1yro0uriubpfe._.js","static/chunks/0mme_jiti_dist_jiti_15vgos6x62sar.js","static/chunks/0mme_jiti_dist_babel_1yw0v_vxdi6l6.js","static/chunks/0mme_jiti_lib_index_00gmaoehe4asa.js","static/chunks/1n4__sucrase_dist_esm_parser_1qleqqmigubo2._.js","static/chunks/1n4__sucrase_dist_esm_transformers_0nsspsmcfanxk._.js","static/chunks/1n4__sucrase_dist_esm_11rr3ga2422a8._.js","static/chunks/node_modules__bun_1eg5_-_ns1je_._.js","static/chunks/[root-of-the-server]__0qgugt7lkol5s._.js","static/chunks/frontend_src_0qwukznk05b8i._.js"],
+    chunks: ["static/chunks/[root-of-the-server]__003_wx43ungmq._.css","static/chunks/_17_cvvn35xm7y._.js","static/chunks/frontend_src_0qwukznk05b8i._.js"],
     source: "entry"
 });
