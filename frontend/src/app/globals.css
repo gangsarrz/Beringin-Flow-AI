@@ -7,6 +7,23 @@
     --raisin-black: #171826;
     --spanish-gray: #9F9F9E;
     --cultured-white: #F5F5F5;
+    --brand: #FC8019;
+    --brand-hover: #E66D0B;
+    --brand-soft: #FFF2E8;
+    --brand-foreground: #171826;
+    --brand-text: #A84400;
+    --success: #077D1F;
+    --success-hover: #066519;
+    --success-active: #055215;
+    --success-soft: #E9F7EC;
+    --success-foreground: #FFFFFF;
+    --success-text: #087A20;
+    --success-border: #B8E3C0;
+    --raisin: #171826;
+    --spanish: #9F9F9E;
+    --spanish-strong: #71716F;
+    --cultured: #F5F5F5;
+    --paper: #D9D9D7;
 
     --background: 0 0% 96.08%;
     --foreground: 236 24.59% 11.96%;
@@ -139,5 +156,53 @@
 
     .font-mono {
         font-variant-numeric: tabular-nums;
+    }
+}
+
+.thermal-receipt {
+    box-sizing: border-box;
+    color: #171826;
+    font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+    background: #FFFFFF;
+}
+
+.thermal-receipt[data-paper-size="58mm"] {
+    width: 58mm;
+    max-width: 100%;
+}
+
+.thermal-receipt[data-paper-size="80mm"] {
+    width: 80mm;
+    max-width: 100%;
+}
+
+@media print {
+    @page {
+        margin: 0;
+    }
+
+    html,
+    body {
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        background: #FFFFFF;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    .thermal-receipt,
+    .thermal-receipt * {
+        visibility: visible !important;
+    }
+
+    .thermal-receipt {
+        position: absolute;
+        inset: 0 auto auto 0;
+        padding: 3mm;
+        box-shadow: none !important;
     }
 }

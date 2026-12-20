@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Public_Sans, JetBrains_Mono } from "next/font/google";
-import { ToastProvider } from "@/shared/components/ToastContainer";
-import { AppStateProvider } from "@/shared/store/AppStateContext";
+import { AppStoreProvider } from "@/store/AppStoreContext";
+import { ToastContainer } from "@/components/ui/ToastContainer";
 import "./globals.css";
 
 const publicSans = Public_Sans({
@@ -31,9 +31,10 @@ export default function RootLayout({
     return (
         <html lang="id" className={`light ${publicSans.variable} ${jetbrainsMono.variable}`}>
             <body className="min-h-screen font-sans antialiased selection:bg-brand selection:text-brand-foreground">
-                <ToastProvider>
-                    <AppStateProvider>{children}</AppStateProvider>
-                </ToastProvider>
+                <AppStoreProvider>
+                    {children}
+                    <ToastContainer />
+                </AppStoreProvider>
             </body>
         </html>
     );
