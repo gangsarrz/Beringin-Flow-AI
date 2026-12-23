@@ -1,0 +1,12 @@
+services:
+  backend:
+    build:
+      target: dev
+    environment:
+      NODE_ENV: development
+      DATABASE_PATH: /app/data/beringin.db
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ./data:/app/data
+    command: ["bun", "--watch", "src/server.ts"]
