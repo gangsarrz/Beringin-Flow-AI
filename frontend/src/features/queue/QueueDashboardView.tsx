@@ -45,6 +45,7 @@ export function QueueDashboardView() {
                 }
             } catch (err) {
                 if (isMounted) {
+                    dispatch({ type: 'SET_ORDERS', orders: [] });
                     setOrdersError(
                         err instanceof Error
                             ? err.message
@@ -77,7 +78,7 @@ export function QueueDashboardView() {
         <div className="space-y-6">
             {ordersError && (
                 <div className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-                    Gagal mengambil data terbaru dari API ({ordersError}). Menampilkan data lokal sementara.
+                    Gagal mengambil data dari API ({ordersError}).
                 </div>
             )}
             {isLoadingOrders && (

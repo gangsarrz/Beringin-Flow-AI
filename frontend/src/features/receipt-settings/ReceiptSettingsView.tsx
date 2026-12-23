@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import type { PrinterConfig } from '@/types';
+import { api } from '@/utils/api';
 import { DEFAULT_PRINTER_CONFIG } from '@/data/receipt';
 import { useAppStore } from '@/store/AppStoreContext';
 import { ReceiptBlockDndList } from './ReceiptBlockDndList';
@@ -33,6 +34,23 @@ export function ReceiptSettingsView() {
         clonePrinterConfig(receiptSettings)
     );
     const [statusLabel, setStatusLabel] = useState('Siap Cetak');
+
+    useEffect(() => {
+        let isMounted = true;
+        api.get<PrinterConfig>('/api/receipt-settings')
+            .then((data) => {
+                if (isMounted && data) {
+                    dispatch({ type: 'SET_RECEIPT_SETTINGS', settings: data });
+                    setDraft(clonePrinterConfig(data));
+                }
+            })
+            .catch(() => {
+                // Fallback ke konfigurasi lokal sementara jika API belum aktif
+            });
+        return () => {
+            isMounted = false;
+        };
+    }, [dispatch]);
     const liveConfig = normalizePrinterConfig({
         ...draft,
         blockOrder: receiptSettings.blockOrder,

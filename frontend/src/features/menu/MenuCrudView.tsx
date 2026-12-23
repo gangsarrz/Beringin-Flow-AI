@@ -1,7 +1,8 @@
 'use client';
 
-import { useCallback, useState } from 'react';
-import type { MenuItem } from '@/types';
+import { useCallback, useEffect, useState } from 'react';
+import type { Category, MenuItem } from '@/types';
+import { api } from '@/utils/api';
 import { PaginationBar } from '@/components/ui/PaginationBar';
 import { useAppStore } from '@/store/AppStoreContext';
 import { selectCatalogMenuItems } from '@/store/selectors';
@@ -30,6 +31,31 @@ export function MenuCrudView() {
         showToast,
     } = store;
     const [searchQuery, setSearchQuery] = useState('');
+
+    useEffect(() => {
+        let isMounted = true;
+        Promise.all([
+            api.get<MenuItem[]>('/api/menus'),
+            api.get<Category[]>('/api/categories'),
+        ])
+            .then(([menusData, categoriesData]) => {
+                if (!isMounted) return;
+                if (Array.isArray(menusData)) {
+                    dispatch({ type: 'SET_MENUS', menuItems: menusData });
+                }
+                if (Array.isArray(categoriesData)) {
+                    dispatch({ type: 'SET_CATEGORIES', categories: categoriesData });
+                }
+            })
+            .catch(() => {
+                if (!isMounted) return;
+                dispatch({ type: 'SET_MENUS', menuItems: [] });
+                dispatch({ type: 'SET_CATEGORIES', categories: [] });
+            });
+        return () => {
+            isMounted = false;
+        };
+    }, [dispatch]);
     const [isMenuFormOpen, setIsMenuFormOpen] = useState(false);
     const [menuToEdit, setMenuToEdit] = useState<MenuItem | null>(null);
     const [isDeleteOpen, setIsDeleteOpen] = useState(false);

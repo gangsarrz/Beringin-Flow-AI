@@ -14,13 +14,8 @@ import type {
     QueueViewMode,
     UserRole,
 } from '@/types';
-import { INITIAL_CATEGORIES } from '@/data/categories';
-import { INITIAL_MENU_ITEMS } from '@/data/menu';
 import {
-    INITIAL_AUDIT_LOGS,
     INITIAL_CHART_CONFIG,
-    INITIAL_HISTORICAL_ORDERS,
-    INITIAL_ORDERS,
     INITIAL_PAGINATION,
 } from '@/data/orders';
 import { DEFAULT_PRINTER_CONFIG } from '@/data/receipt';
@@ -104,14 +99,10 @@ export type AppAction =
           updatedAt: string;
       }
     | { type: 'SET_ORDERS'; orders: Order[] }
+    | { type: 'SET_MENUS'; menuItems: MenuItem[] }
+    | { type: 'SET_CATEGORIES'; categories: Category[] }
+    | { type: 'SET_RECEIPT_SETTINGS'; settings: PrinterConfig }
     | { type: 'PREPEND_AUDIT_LOG'; message: string };
-
-function copyOrders(orders: Order[]): Order[] {
-    return orders.map((order) => ({
-        ...order,
-        addons: order.addons.map((addon) => ({ ...addon })),
-    }));
-}
 
 function prependAudit(state: AppReducerState, message: string): string[] {
     return [message, ...state.auditLogs];
@@ -157,14 +148,11 @@ export function createInitialAppState(): AppReducerState {
             menu: { ...INITIAL_PAGINATION.menu },
             ownerTx: { ...INITIAL_PAGINATION.ownerTx },
         },
-        categories: INITIAL_CATEGORIES.map((category) => ({ ...category })),
-        menuItems: INITIAL_MENU_ITEMS.map((item) => ({ ...item })),
-        orders: copyOrders(INITIAL_ORDERS),
-        historicalOrders: INITIAL_HISTORICAL_ORDERS.map((order) => ({
-            ...order,
-            addons: order.addons.map((addon) => ({ ...addon })),
-        })),
-        auditLogs: [...INITIAL_AUDIT_LOGS],
+        categories: [],
+        menuItems: [],
+        orders: [],
+        historicalOrders: [],
+        auditLogs: [],
     };
 }
 
@@ -601,6 +589,24 @@ export function appReducer(
             return {
                 ...state,
                 orders: action.orders,
+            };
+
+        case 'SET_MENUS':
+            return {
+                ...state,
+                menuItems: action.menuItems,
+            };
+
+        case 'SET_CATEGORIES':
+            return {
+                ...state,
+                categories: action.categories,
+            };
+
+        case 'SET_RECEIPT_SETTINGS':
+            return {
+                ...state,
+                receiptSettings: action.settings,
             };
 
         case 'PREPEND_AUDIT_LOG':
