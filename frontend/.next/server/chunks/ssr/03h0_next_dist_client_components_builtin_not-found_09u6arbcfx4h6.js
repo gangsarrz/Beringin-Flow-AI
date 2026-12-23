@@ -1,3 +1,0 @@
-module.exports=[72520,(a,b,c)=>{"use strict";Object.defineProperty(c,"__esModule",{value:!0}),Object.defineProperty(c,"default",{enumerable:!0,get:function(){return f}});let d=a.r(29369),e=a.r(50736);function f(){return(0,d.jsx)(e.HTTPAccessErrorFallback,{status:404,message:"This page could not be found."})}("function"==typeof c.default||"object"==typeof c.default&&null!==c.default)&&void 0===c.default.__esModule&&(Object.defineProperty(c.default,"__esModule",{value:!0}),Object.assign(c.default,c),b.exports=c.default)},97916,function(a){a.n(a.i(72520))}];
-
-//# sourceMappingURL=03h0_next_dist_client_components_builtin_not-found_09u6arbcfx4h6.js.map

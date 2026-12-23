@@ -1,3 +1,0 @@
-module.exports=[(()=>{"use strict";return[34249,(a,b,c)=>{b.exports=a.r(18622)},29369,(a,b,c)=>{b.exports=a.r(34249).vendored["react-rsc"].ReactJsxRuntime},32532,(a,b,c)=>{b.exports=a.r(34249).vendored["react-rsc"].ReactServerDOMTurbopackServer}]})(),18622,(a,b,c)=>{b.exports=a.x("next/dist/compiled/next-server/app-page-turbo.runtime.prod.js",()=>require("next/dist/compiled/next-server/app-page-turbo.runtime.prod.js"))}];
-
-//# sourceMappingURL=%5Broot-of-the-server%5D__0nk5yucc_yip7._.js.map
