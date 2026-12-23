@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PaginationBar } from '@/components/ui/PaginationBar';
 import type { Order } from '@/types';
+import { api } from '@/utils/api';
 import {
     filterAndSortQueueOrders,
 } from '@/utils/oderCalculations';
@@ -28,6 +29,40 @@ export function QueueDashboardView() {
         queueViewMode,
     } = store;
     const [searchQuery, setSearchQuery] = useState('');
+    const [isLoadingOrders, setIsLoadingOrders] = useState(true);
+    const [ordersError, setOrdersError] = useState<string | null>(null);
+
+    useEffect(() => {
+        let isMounted = true;
+
+        async function fetchOrders() {
+            try {
+                setIsLoadingOrders(true);
+                setOrdersError(null);
+                const data = await api.get<Order[]>('/api/orders');
+                if (isMounted && Array.isArray(data)) {
+                    dispatch({ type: 'SET_ORDERS', orders: data });
+                }
+            } catch (err) {
+                if (isMounted) {
+                    setOrdersError(
+                        err instanceof Error
+                            ? err.message
+                            : 'Gagal memuat data antrian dari API'
+                    );
+                }
+            } finally {
+                if (isMounted) {
+                    setIsLoadingOrders(false);
+                }
+            }
+        }
+
+        fetchOrders();
+        return () => {
+            isMounted = false;
+        };
+    }, [dispatch]);
 
     const allMatchingQueueOrders =
         queueViewMode === 'KANBAN'
@@ -40,6 +75,16 @@ export function QueueDashboardView() {
 
     return (
         <div className="space-y-6">
+            {ordersError && (
+                <div className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+                    Gagal mengambil data terbaru dari API ({ordersError}). Menampilkan data lokal sementara.
+                </div>
+            )}
+            {isLoadingOrders && (
+                <div className="text-sm text-slate-500">
+                    Memuat data antrian dari API...
+                </div>
+            )}
             <QueueKpiCards />
             <QueueToolbar
                 searchQuery={searchQuery}

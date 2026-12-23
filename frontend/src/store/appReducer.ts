@@ -103,6 +103,7 @@ export type AppAction =
           paymentMethod: Exclude<Order['paymentMethod'], '-'>;
           updatedAt: string;
       }
+    | { type: 'SET_ORDERS'; orders: Order[] }
     | { type: 'PREPEND_AUDIT_LOG'; message: string };
 
 function copyOrders(orders: Order[]): Order[] {
@@ -596,6 +597,12 @@ export function appReducer(
                 ),
             };
         }
+        case 'SET_ORDERS':
+            return {
+                ...state,
+                orders: action.orders,
+            };
+
         case 'PREPEND_AUDIT_LOG':
             return { ...state, auditLogs: prependAudit(state, action.message) };
         default:
