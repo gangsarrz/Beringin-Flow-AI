@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { PaginationBar } from '@/components/ui/PaginationBar';
 import type { Order } from '@/types';
-import { api } from '@/utils/api';
+import { ordersApi } from '@/services/apiServices';
 import {
     filterAndSortQueueOrders,
 } from '@/utils/oderCalculations';
@@ -39,7 +39,7 @@ export function QueueDashboardView() {
             try {
                 setIsLoadingOrders(true);
                 setOrdersError(null);
-                const data = await api.get<Order[]>('/api/orders');
+                const data = await ordersApi.list();
                 if (isMounted && Array.isArray(data)) {
                     dispatch({ type: 'SET_ORDERS', orders: data });
                 }

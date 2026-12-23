@@ -1,8 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import type { Category, MenuItem } from '@/types';
-import { api } from '@/utils/api';
+import type { MenuItem } from '@/types';
+import { categoriesApi, menusApi } from '@/services/apiServices';
 import { PaginationBar } from '@/components/ui/PaginationBar';
 import { useAppStore } from '@/store/AppStoreContext';
 import { selectCatalogMenuItems } from '@/store/selectors';
@@ -35,8 +35,8 @@ export function MenuCrudView() {
     useEffect(() => {
         let isMounted = true;
         Promise.all([
-            api.get<MenuItem[]>('/api/menus'),
-            api.get<Category[]>('/api/categories'),
+            menusApi.list(),
+            categoriesApi.list(),
         ])
             .then(([menusData, categoriesData]) => {
                 if (!isMounted) return;

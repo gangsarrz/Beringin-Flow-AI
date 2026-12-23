@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import type { PrinterConfig } from '@/types';
-import { api } from '@/utils/api';
+import { receiptApi } from '@/services/apiServices';
 import { DEFAULT_PRINTER_CONFIG } from '@/data/receipt';
 import { useAppStore } from '@/store/AppStoreContext';
 import { ReceiptBlockDndList } from './ReceiptBlockDndList';
@@ -37,7 +37,7 @@ export function ReceiptSettingsView() {
 
     useEffect(() => {
         let isMounted = true;
-        api.get<PrinterConfig>('/api/receipt-settings')
+        receiptApi.get()
             .then((data) => {
                 if (isMounted && data) {
                     dispatch({ type: 'SET_RECEIPT_SETTINGS', settings: data });
