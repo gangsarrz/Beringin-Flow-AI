@@ -1,0 +1,24 @@
+{
+    "name": "beringin-flow-backend",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "bun --watch src/server.ts",
+        "start": "bun src/server.ts",
+        "typecheck": "tsc --noEmit",
+        "test": "bun test"
+    },
+    "dependencies": {
+        "cors": "2",
+        "express": "4",
+        "helmet": "8",
+        "zod": "3"
+    },
+    "devDependencies": {
+        "@types/bun": "^1.5.0",
+        "@types/cors": "2",
+        "@types/express": "4",
+        "typescript": "5"
+    }
+}
