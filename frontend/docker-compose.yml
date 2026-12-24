@@ -10,4 +10,11 @@ services:
       - .env
     environment:
       - NODE_ENV=production
+    networks:
+      - sate-net
     restart: unless-stopped
+
+networks:
+  sate-net:
+    name: sate-net
+    driver: bridge
