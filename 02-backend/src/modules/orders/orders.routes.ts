@@ -1,4 +1,5 @@
 import { Router, type Response } from "express";
+import { authenticate, authorize } from "../../middlewares/auth";
 import { z } from "zod";
 import { getDb } from "../../db/database";
 import type { Order, OrderAddon } from "../../types";
@@ -177,7 +178,7 @@ function replaceOrderAddons(orderId: string, addons: OrderAddon[]) {
   }
 }
 
-ordersRouter.get("/", (req, res: Response, next) => {
+ordersRouter.get("/", authenticate, authorize("PEMILIK", "KASIR", "DAPUR"), (req, res: Response, next) => {
   try {
     const { status, source, search } = req.query;
     const conditions: string[] = [];
@@ -212,7 +213,7 @@ ordersRouter.get("/", (req, res: Response, next) => {
   }
 });
 
-ordersRouter.post("/", (req, res: Response, next) => {
+ordersRouter.post("/", authenticate, authorize("PEMILIK", "KASIR"), (req, res: Response, next) => {
   try {
     const body = createOrderSchema.parse(req.body);
     const db = getDb();
@@ -257,7 +258,7 @@ ordersRouter.post("/", (req, res: Response, next) => {
   }
 });
 
-ordersRouter.patch("/:id", (req, res: Response, next) => {
+ordersRouter.patch("/:id", authenticate, authorize("PEMILIK", "KASIR"), (req, res: Response, next) => {
   try {
     const { id } = req.params;
     const body = reviseOrderSchema.parse(req.body);
@@ -297,7 +298,7 @@ ordersRouter.patch("/:id", (req, res: Response, next) => {
   }
 });
 
-ordersRouter.patch("/:id/status", (req, res: Response, next) => {
+ordersRouter.patch("/:id/status", authenticate, authorize("PEMILIK", "KASIR", "DAPUR"), (req, res: Response, next) => {
   try {
     const { id } = req.params;
     const body = statusSchema.parse(req.body);
@@ -313,7 +314,7 @@ ordersRouter.patch("/:id/status", (req, res: Response, next) => {
   }
 });
 
-ordersRouter.patch("/:id/pay", (req, res: Response, next) => {
+ordersRouter.patch("/:id/pay", authenticate, authorize("PEMILIK", "KASIR"), (req, res: Response, next) => {
   try {
     const { id } = req.params;
     const body = paySchema.parse(req.body);
@@ -339,7 +340,7 @@ ordersRouter.patch("/:id/pay", (req, res: Response, next) => {
   }
 });
 
-ordersRouter.delete("/:id", (req, res: Response, next) => {
+ordersRouter.delete("/:id", authenticate, authorize("PEMILIK", "KASIR"), (req, res: Response, next) => {
   try {
     const { id } = req.params;
     const result = getDb().prepare("DELETE FROM orders WHERE id = ?").run(id);

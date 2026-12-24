@@ -5,7 +5,8 @@ export type AppTab =
     | 'order-input'
     | 'menu-crud'
     | 'owner-summary'
-    | 'receipt-settings';
+    | 'receipt-settings'
+    | 'users-crud';
 
 export interface RoleOption {
     role: UserRole;

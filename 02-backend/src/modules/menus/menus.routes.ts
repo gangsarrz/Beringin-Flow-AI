@@ -1,4 +1,5 @@
 import { Router, type Response } from "express";
+import { authenticate, authorize } from "../../middlewares/auth";
 import { z } from "zod";
 import { getDb } from "../../db/database";
 import type { MenuItem } from "../../types";
@@ -70,7 +71,7 @@ function generateMenuId(): string {
   return `MNU-${String(maxNum + 1).padStart(2, "0")}`;
 }
 
-menusRouter.get("/", (req, res: Response, next) => {
+menusRouter.get("/", authenticate, authorize("PEMILIK", "KASIR", "DAPUR"), (req, res: Response, next) => {
   try {
     const { category, categoryId, available } = req.query;
     const conditions: string[] = [];
@@ -107,7 +108,7 @@ menusRouter.get("/", (req, res: Response, next) => {
   }
 });
 
-menusRouter.post("/", (req, res: Response, next) => {
+menusRouter.post("/", authenticate, authorize("PEMILIK", "KASIR"), (req, res: Response, next) => {
   try {
     const body = menuSchema.parse(req.body);
     const id = generateMenuId();
@@ -143,7 +144,7 @@ menusRouter.post("/", (req, res: Response, next) => {
   }
 });
 
-menusRouter.put("/:id", (req, res: Response, next) => {
+menusRouter.put("/:id", authenticate, authorize("PEMILIK", "KASIR"), (req, res: Response, next) => {
   try {
     const { id } = req.params;
     const body = menuSchema.parse(req.body);
@@ -184,7 +185,7 @@ menusRouter.put("/:id", (req, res: Response, next) => {
   }
 });
 
-menusRouter.patch("/:id/availability", (req, res: Response, next) => {
+menusRouter.patch("/:id/availability", authenticate, authorize("PEMILIK", "KASIR"), (req, res: Response, next) => {
   try {
     const { id } = req.params;
     const body = availabilitySchema.parse(req.body);
@@ -214,7 +215,7 @@ menusRouter.patch("/:id/availability", (req, res: Response, next) => {
   }
 });
 
-menusRouter.delete("/:id", (req, res: Response, next) => {
+menusRouter.delete("/:id", authenticate, authorize("PEMILIK", "KASIR"), (req, res: Response, next) => {
   try {
     const { id } = req.params;
     const result = getDb().prepare("DELETE FROM menus WHERE id = ?").run(id);

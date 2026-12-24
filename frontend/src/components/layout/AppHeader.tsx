@@ -1,14 +1,50 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { BRAND_ASSETS, DEMO_REFERENCE_DATE_LABEL } from '@/data/presets';
 import { formatLiveClock } from '@/utils/dateTime';
 import { useAppStore } from '@/store/AppStoreContext';
-import { RoleSwitcher } from '@/features/auth/RoleSwitcher';
+import { api } from '@/utils/api';
 
 export function AppHeader() {
-    const { dispatch } = useAppStore();
+    const { dispatch, currentRole } = useAppStore();
+    const router = useRouter();
     const [clock, setClock] = useState('--:--:--');
+    const [userInfo, setUserInfo] = useState<{ name: string; role: string } | null>(null);
+
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            try {
+                const raw = localStorage.getItem('beringin_user');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    setUserInfo({
+                        name: parsed.name || parsed.full_name || parsed.username || 'Pengguna',
+                        role: (parsed.role || currentRole || '').toLowerCase(),
+                    });
+                }
+            } catch {
+                // ignore parse error
+            }
+        }
+    }, [currentRole]);
+
+    async function handleLogout() {
+        try {
+            await api.post('/api/auth/logout');
+        } catch {
+            // ignore network error on logout
+        } finally {
+            if (typeof window !== 'undefined') {
+                localStorage.removeItem('beringin_token');
+                localStorage.removeItem('token');
+                localStorage.removeItem('beringin_user');
+            }
+            dispatch({ type: 'LOGOUT' });
+            router.replace('/login');
+        }
+    }
 
     useEffect(() => {
         const updateClock = () =>
@@ -36,10 +72,17 @@ export function AppHeader() {
                     >
                         {clock}
                     </div>
-                    <RoleSwitcher />
+                    <div className="flex items-center gap-2 rounded-md border border-border bg-muted/30 px-2.5 py-1">
+                        <span className="text-xs font-semibold text-foreground">
+                            {userInfo?.name ?? 'Pengguna'}
+                        </span>
+                        <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium uppercase text-amber-800">
+                            {userInfo?.role ?? currentRole.toLowerCase()}
+                        </span>
+                    </div>
                     <button
                         type="button"
-                        onClick={() => dispatch({ type: 'LOGOUT' })}
+                        onClick={handleLogout}
                         title="Keluar"
                         aria-label="Keluar"
                         className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-input bg-background text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"

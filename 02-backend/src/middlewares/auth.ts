@@ -1,11 +1,22 @@
 import type { NextFunction, Request, Response } from "express";
-import { getDb } from "../db/database";
-import type { User } from "../types";
+import jwt from "jsonwebtoken";
+import type { User, UserRole } from "../types";
 import { AppError } from "../utils/errors";
 
+export interface JwtUserPayload {
+  sub: string;
+  username: string;
+  role: UserRole;
+  full_name: string;
+}
+
 export interface AuthenticatedRequest extends Request {
-  user?: User;
+  user?: User & { full_name?: string };
   token?: string;
+}
+
+function getJwtSecret(): string {
+  return process.env.JWT_SECRET ?? "beringin_flow_ai_sate_pak_mail_secret_2026_32chars";
 }
 
 export function extractBearerToken(req: Request): string | null {
@@ -16,7 +27,7 @@ export function extractBearerToken(req: Request): string | null {
   return token.trim();
 }
 
-export function requireAuth(
+export function authenticate(
   req: AuthenticatedRequest,
   _res: Response,
   next: NextFunction,
@@ -27,22 +38,45 @@ export function requireAuth(
     return;
   }
 
-  const db = getDb();
-  const row = db
-    .query<User, [string]>(
-      `SELECT u.id, u.username, u.name, u.role
-       FROM sessions s
-       JOIN users u ON u.id = s.user_id
-       WHERE s.token = ?`,
-    )
-    .get(token);
-
-  if (!row) {
-    next(new AppError("Sesi tidak valid atau telah berakhir", 401, "UNAUTHORIZED"));
-    return;
+  try {
+    const decoded = jwt.verify(token, getJwtSecret()) as JwtUserPayload;
+    req.user = {
+      id: decoded.sub,
+      username: decoded.username,
+      name: decoded.full_name,
+      full_name: decoded.full_name,
+      role: decoded.role,
+    };
+    req.token = token;
+    next();
+  } catch {
+    next(new AppError("Token tidak valid atau telah kedaluwarsa", 401, "UNAUTHORIZED"));
   }
+}
 
-  req.user = row;
-  req.token = token;
-  next();
+export const requireAuth = authenticate;
+
+function normalizeRole(role: string): string {
+  const r = role.toUpperCase();
+  if (r === "OWNER" || r === "PEMILIK") return "PEMILIK";
+  if (r === "KASIR") return "KASIR";
+  if (r === "DAPUR") return "DAPUR";
+  return r;
+}
+
+export function authorize(...allowedRoles: string[]) {
+  const normalizedAllowed = allowedRoles.map(normalizeRole);
+  return (req: AuthenticatedRequest, _res: Response, next: NextFunction) => {
+    if (!req.user) {
+      next(new AppError("Autentikasi diperlukan", 401, "UNAUTHORIZED"));
+      return;
+    }
+
+    if (!normalizedAllowed.includes(normalizeRole(req.user.role))) {
+      next(new AppError("Akses ditolak: Anda tidak memiliki izin", 403, "FORBIDDEN"));
+      return;
+    }
+
+    next();
+  };
 }

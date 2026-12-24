@@ -18,6 +18,8 @@ function canAccessTab(role: UserRole, tab: AppTab): boolean {
             return permissions.canAccessOwnerSummary;
         case 'receipt-settings':
             return permissions.canAccessReceiptSettings;
+        case 'users-crud':
+            return role === 'PEMILIK';
         default:
             return false;
     }

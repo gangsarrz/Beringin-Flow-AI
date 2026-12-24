@@ -42,10 +42,16 @@ export async function apiRequest<T>(
 ): Promise<T> {
     const { body, params, headers, ...rest } = options;
 
+    const token =
+        typeof window !== 'undefined'
+            ? localStorage.getItem('beringin_token') || localStorage.getItem('token')
+            : null;
+
     const response = await fetch(buildUrl(endpoint, params), {
         ...rest,
         headers: {
             'Content-Type': 'application/json',
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
             ...headers,
         },
         body: body !== undefined ? JSON.stringify(body) : undefined,
@@ -55,6 +61,14 @@ export async function apiRequest<T>(
     const data = contentType.includes('application/json')
         ? await response.json().catch(() => null)
         : await response.text().catch(() => null);
+
+    if (response.status === 401 && typeof window !== 'undefined') {
+        localStorage.removeItem('beringin_token');
+        localStorage.removeItem('token');
+        if (window.location.pathname !== '/login') {
+            window.location.href = '/login';
+        }
+    }
 
     if (!response.ok) {
         const message =

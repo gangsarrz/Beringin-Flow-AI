@@ -11,6 +11,7 @@ const NAV_TABS: Array<{ id: AppTab; label: string }> = [
     { id: 'menu-crud', label: 'Kelola Menu' },
     { id: 'owner-summary', label: 'Rekap & Insight Pemilik' },
     { id: 'receipt-settings', label: 'Nota & Printer' },
+    { id: 'users-crud', label: 'Kelola User' },
 ];
 
 export function SubHeaderTabs() {
@@ -30,6 +31,8 @@ export function SubHeaderTabs() {
                 return permissions.canAccessOwnerSummary;
             case 'receipt-settings':
                 return permissions.canAccessReceiptSettings;
+            case 'users-crud':
+                return currentRole === 'PEMILIK';
         }
     });
 

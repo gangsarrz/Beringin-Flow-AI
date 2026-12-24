@@ -1,4 +1,5 @@
 import { Router, type Response } from "express";
+import { authenticate, authorize } from "../../middlewares/auth";
 import { z } from "zod";
 import { getDb } from "../../db/database";
 import type { Order, OrderAddon, OwnerPeriod } from "../../types";
@@ -44,7 +45,7 @@ function getPeriodCutoffDate(period: OwnerPeriod): string {
   return todayYYYYMMDD(cutoff);
 }
 
-ownerRouter.get("/summary", (req, res: Response, next) => {
+ownerRouter.get("/summary", authenticate, authorize("PEMILIK", "KASIR"), (req, res: Response, next) => {
   try {
     const { period } = periodQuerySchema.parse(req.query);
     const cutoff = getPeriodCutoffDate(period);

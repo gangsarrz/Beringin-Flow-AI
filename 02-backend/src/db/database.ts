@@ -1,6 +1,7 @@
 import { Database } from "bun:sqlite";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+import bcrypt from "bcryptjs";
 import type { PrinterConfig } from "../types";
 
 let dbInstance: Database | null = null;
@@ -60,7 +61,8 @@ function migrate(db: Database) {
       username TEXT UNIQUE NOT NULL,
       password_hash TEXT NOT NULL,
       name TEXT NOT NULL,
-      role TEXT NOT NULL,
+      role TEXT NOT NULL CHECK(role IN ('owner', 'kasir', 'dapur', 'PEMILIK', 'KASIR', 'DAPUR')),
+      is_active INTEGER NOT NULL DEFAULT 1,
       created_at TEXT NOT NULL
     );
 
@@ -146,30 +148,30 @@ function seedIfEmpty(db: Database) {
     .get();
   if (!userCount || userCount.count === 0) {
     const insertUser = db.prepare(
-      "INSERT INTO users (id, username, password_hash, name, role, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+      "INSERT INTO users (id, username, password_hash, name, role, is_active, created_at) VALUES (?, ?, ?, ?, ?, 1, ?)",
     );
     insertUser.run(
-      "USR-01",
-      "kasir",
-      Bun.password.hashSync("kasir123"),
-      "Staf Kasir",
-      "KASIR",
-      now,
-    );
-    insertUser.run(
-      "USR-02",
-      "dapur",
-      Bun.password.hashSync("dapur123"),
-      "Staf Dapur",
-      "DAPUR",
-      now,
-    );
-    insertUser.run(
-      "USR-03",
+      crypto.randomUUID(),
       "owner",
-      Bun.password.hashSync("owner123"),
+      bcrypt.hashSync(process.env.SEED_PEMILIK_PASSWORD ?? "SatePemilik2026!", 10),
       "Bpk. Abdul Nasir",
-      "PEMILIK",
+      "owner",
+      now,
+    );
+    insertUser.run(
+      crypto.randomUUID(),
+      "kasir",
+      bcrypt.hashSync(process.env.SEED_KASIR_PASSWORD ?? "SateKasir2026!", 10),
+      "Staf Kasir",
+      "kasir",
+      now,
+    );
+    insertUser.run(
+      crypto.randomUUID(),
+      "dapur",
+      bcrypt.hashSync(process.env.SEED_DAPUR_PASSWORD ?? "SateDapur2026!", 10),
+      "Staf Dapur",
+      "dapur",
       now,
     );
   }
