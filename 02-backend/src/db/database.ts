@@ -138,6 +138,13 @@ function migrate(db: Database) {
       updated_at TEXT NOT NULL
     );
   `);
+
+  const userColumns = db
+    .query<{ name: string }, []>("PRAGMA table_info(users)")
+    .all();
+  if (!userColumns.some((col) => col.name === "is_active")) {
+    db.exec("ALTER TABLE users ADD COLUMN is_active INTEGER NOT NULL DEFAULT 1;");
+  }
 }
 
 function seedIfEmpty(db: Database) {
