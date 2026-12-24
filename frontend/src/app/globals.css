@@ -96,25 +96,42 @@
 
     html,
     body {
-        width: auto;
-        min-height: 0;
-        margin: 0;
-        background: #FFFFFF;
+        width: auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+        overflow: visible !important;
     }
 
-    body * {
-        visibility: hidden !important;
+    body *:not(.thermal-receipt):not(.thermal-receipt *):not(:has(.thermal-receipt)) {
+        display: none !important;
     }
 
-    .thermal-receipt,
-    .thermal-receipt * {
-        visibility: visible !important;
+    body *:has(.thermal-receipt) {
+        position: static !important;
+        display: block !important;
+        width: auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        overflow: visible !important;
     }
 
     .thermal-receipt {
-        position: absolute;
-        inset: 0 auto auto 0;
-        padding: 3mm;
+        position: static !important;
+        margin: 0 !important;
+        padding: 3mm !important;
+        border: none !important;
+        border-radius: 0 !important;
         box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
     }
 }
