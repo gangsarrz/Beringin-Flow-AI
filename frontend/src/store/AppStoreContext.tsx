@@ -249,6 +249,16 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
                             break;
                     }
                 } catch (err) {
+                    if (
+                        action.type === 'SAVE_MENU_ITEM' ||
+                        action.type === 'DELETE_MENU_ITEM' ||
+                        action.type === 'TOGGLE_MENU_AVAILABILITY'
+                    ) {
+                        rawDispatch({
+                            type: 'SET_MENUS',
+                            menuItems: prevState.menuItems,
+                        });
+                    }
                     const msg =
                         err instanceof Error
                             ? err.message

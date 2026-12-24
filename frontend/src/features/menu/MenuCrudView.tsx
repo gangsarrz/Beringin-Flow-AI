@@ -49,8 +49,7 @@ export function MenuCrudView() {
             })
             .catch(() => {
                 if (!isMounted) return;
-                dispatch({ type: 'SET_MENUS', menuItems: [] });
-                dispatch({ type: 'SET_CATEGORIES', categories: [] });
+                showToast('Gagal memuat data menu dan kategori dari server.');
             });
         return () => {
             isMounted = false;

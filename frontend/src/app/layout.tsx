@@ -21,6 +21,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
     title: "Sate Beringin Pak Mail — Sistem Manajemen Pesanan Terpadu",
     description: "Sistem Manajemen Pesanan Terpadu Real-Time untuk Sate Beringin Pak Mail Salatiga.",
+    icons: {
+        icon: "/assets/brand/favicon.jpg",
+        shortcut: "/assets/brand/favicon.jpg",
+        apple: "/assets/brand/favicon.jpg",
+    },
 };
 
 export default function RootLayout({
