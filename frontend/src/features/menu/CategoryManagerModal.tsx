@@ -5,6 +5,7 @@ import type { FormEvent } from 'react';
 import type { CategoryColorKey, CategoryIconKey } from '@/types';
 import { Modal } from '@/components/ui/Modal';
 import { COLOR_STYLES, ICON_LIBRARY } from '@/data/categories';
+import { categoriesApi } from '@/services/apiServices';
 import { useAppStore } from '@/store/AppStoreContext';
 import { getCategoryVisual } from '@/utils/menu';
 
@@ -48,6 +49,7 @@ export function CategoryManagerModal({
     const [categoryToDelete, setCategoryToDelete] = useState<string | null>(
         null
     );
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const close = useCallback(() => onClose(), [onClose]);
 
     useEffect(() => {
@@ -76,7 +78,7 @@ export function CategoryManagerModal({
         setCategoryToDelete(null);
     };
 
-    const submitCategory = (event: FormEvent<HTMLFormElement>) => {
+    const submitCategory = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         const trimmedName = name.trim();
         if (!trimmedName) {
@@ -94,24 +96,44 @@ export function CategoryManagerModal({
             return;
         }
 
-        dispatch({
-            type: 'SAVE_CATEGORY',
-            values: {
-                ...(categoryId ? { id: categoryId } : {}),
-                name: trimmedName,
-                icon,
-                color,
-            },
-        });
-        showToast(
-            categoryId
-                ? `Kategori "${trimmedName}" diperbarui.`
-                : `Kategori "${trimmedName}" ditambahkan.`
-        );
-        resetForm();
+        setIsSubmitting(true);
+        try {
+            if (categoryId) {
+                const updated = await categoriesApi.update(categoryId, {
+                    name: trimmedName,
+                    icon,
+                    color,
+                });
+                dispatch({
+                    type: 'SAVE_CATEGORY',
+                    values: updated,
+                });
+                showToast(`Kategori "${trimmedName}" diperbarui.`);
+            } else {
+                const created = await categoriesApi.create({
+                    name: trimmedName,
+                    icon,
+                    color,
+                });
+                dispatch({
+                    type: 'SET_CATEGORIES',
+                    categories: [...categories, created],
+                });
+                showToast(`Kategori "${trimmedName}" ditambahkan.`);
+            }
+            resetForm();
+        } catch (err) {
+            showToast(
+                err instanceof Error
+                    ? err.message
+                    : 'Gagal menyimpan kategori ke server.'
+            );
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
-    const confirmDeleteCategory = () => {
+    const confirmDeleteCategory = async () => {
         if (!categoryToDelete) return;
         if (categories.length <= 1) {
             showToast('Minimal satu kategori harus tersedia.');
@@ -122,19 +144,32 @@ export function CategoryManagerModal({
             (item) => item.id === categoryToDelete
         );
         if (!category) return;
-        if (menuCrudFilter === category.name) {
+
+        setIsSubmitting(true);
+        try {
+            await categoriesApi.remove(category.id);
+            if (menuCrudFilter === category.name) {
+                dispatch({
+                    type: 'SET_MENU_CRUD_FILTER',
+                    filter: 'ALL',
+                });
+            }
             dispatch({
-                type: 'SET_MENU_CRUD_FILTER',
-                filter: 'ALL',
+                type: 'DELETE_CATEGORY',
+                categoryId: category.id,
             });
+            if (categoryId === category.id) resetForm();
+            setCategoryToDelete(null);
+            showToast(`Kategori "${category.name}" dihapus.`);
+        } catch (err) {
+            showToast(
+                err instanceof Error
+                    ? err.message
+                    : 'Gagal menghapus kategori di server.'
+            );
+        } finally {
+            setIsSubmitting(false);
         }
-        dispatch({
-            type: 'DELETE_CATEGORY',
-            categoryId: category.id,
-        });
-        if (categoryId === category.id) resetForm();
-        setCategoryToDelete(null);
-        showToast(`Kategori "${category.name}" dihapus.`);
     };
 
     const categoryPendingDelete = categories.find(
@@ -360,9 +395,10 @@ export function CategoryManagerModal({
                 <div className="flex justify-end pt-1">
                     <button
                         type="submit"
-                        className="h-8 rounded-md bg-primary px-4 text-xs font-medium text-white shadow-2xs transition-colors hover:bg-[#9A3412] active:bg-[#7C2D12]"
+                        disabled={isSubmitting}
+                        className="h-8 rounded-md bg-primary px-4 text-xs font-medium text-white shadow-2xs transition-colors hover:bg-[#9A3412] active:bg-[#7C2D12] disabled:opacity-50"
                     >
-                        Simpan Kategori
+                        {isSubmitting ? 'Menyimpan...' : 'Simpan Kategori'}
                     </button>
                 </div>
             </form>
