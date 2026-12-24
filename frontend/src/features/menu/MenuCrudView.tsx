@@ -49,8 +49,7 @@ export function MenuCrudView() {
             })
             .catch(() => {
                 if (!isMounted) return;
-                dispatch({ type: 'SET_MENUS', menuItems: [] });
-                dispatch({ type: 'SET_CATEGORIES', categories: [] });
+                showToast('Gagal memuat data menu dan kategori dari server.');
             });
         return () => {
             isMounted = false;
@@ -167,6 +166,10 @@ export function MenuCrudView() {
                         {['ALL', ...categories.map((category) => category.name)].map(
                             (category) => {
                                 const active = menuCrudFilter === category;
+                                const visual =
+                                    category === 'ALL'
+                                        ? null
+                                        : getCategoryVisual(category, categories);
                                 return (
                                     <button
                                         key={category}
@@ -178,12 +181,21 @@ export function MenuCrudView() {
                                                 filter: category,
                                             })
                                         }
-                                        className={`h-7 rounded-md border px-2.5 text-xs font-medium transition-colors ${
+                                        className={`inline-flex h-7 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors ${
                                             active
                                                 ? 'border-success bg-success text-white'
                                                 : 'border-[#E2E2E2] bg-white text-[#171826] hover:bg-[#F5F5F5]'
                                         }`}
                                     >
+                                        {visual && (
+                                            <span
+                                                aria-hidden="true"
+                                                className="inline-flex h-3.5 w-3.5 items-center justify-center [&>svg]:h-3.5 [&>svg]:w-3.5"
+                                                dangerouslySetInnerHTML={{
+                                                    __html: visual.svg,
+                                                }}
+                                            />
+                                        )}
                                         {category === 'ALL'
                                             ? 'Semua Kategori'
                                             : category}
