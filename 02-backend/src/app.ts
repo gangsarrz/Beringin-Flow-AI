@@ -14,6 +14,7 @@ export function createApp() {
   app.use(express.json());
 
   app.use("/health", healthRouter);
+  app.use("/api/v1/health", healthRouter);
   app.use("/api", apiRouter);
 
   app.use(notFoundHandler);

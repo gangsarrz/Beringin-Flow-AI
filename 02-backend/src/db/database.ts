@@ -31,7 +31,9 @@ export function createDatabase(dbPath?: string): Database {
   }
 
   const db = new Database(targetPath, { create: true });
-  db.exec("PRAGMA journal_mode = WAL;");
+  if (process.env.SQLITE_WAL === "true") {
+    db.exec("PRAGMA journal_mode = WAL;");
+  }
   db.exec("PRAGMA foreign_keys = ON;");
 
   migrate(db);
@@ -196,18 +198,18 @@ function seedIfEmpty(db: Database) {
     const seedMenus: Array<
       [string, string, string, number, string, number, number, string | null, number, number, number]
     > = [
-      ["MNU-01", "Sate Ayam Daging Murni", "Makanan Utama", 2500, "tusuk", 10, 0, null, 1, 1, 0],
-      ["MNU-02", "Lontong Buatan Sendiri", "Pelengkap", 3000, "buah", 1, 0, null, 1, 0, 1],
-      ["MNU-03", "Es Teh Manis / Tawar", "Minuman", 4000, "gelas", 1, 0, null, 1, 0, 0],
-      ["MNU-05", "Kerupuk Kaleng / Putih", "Snack", 2000, "buah", 1, 0, null, 1, 0, 0],
-      ["MNU-07", "Sate 10 Tusuk + Lontong 1", "Makanan Utama", 20000, "porsi", 1, 1, "/assets/menu/sate-10-lontong-white-shadow.webp", 0, 10, 1],
-      ["MNU-08", "Sate 10 Tusuk + Nasi", "Makanan Utama", 21000, "porsi", 1, 1, "/assets/menu/sate-nasi-white-shadow.webp", 0, 10, 0],
-      ["MNU-09", "Sate 10 Tusuk", "Makanan Utama", 18000, "porsi", 1, 1, "/assets/menu/sate-only-white-shadow.webp", 0, 10, 0],
-      ["MNU-10", "Paket Sate 7 Tusuk + Lontong 1", "Makanan Utama", 15000, "porsi", 1, 1, "/assets/menu/sate-paket-lontong-white-shadow.webp", 0, 7, 1],
-      ["MNU-13", "Es Teh", "Minuman", 3000, "gelas", 1, 1, "/assets/menu/teh-dingin.webp", 0, 0, 0],
-      ["MNU-14", "Teh Panas", "Minuman", 3000, "gelas", 1, 1, "/assets/menu/teh-panas.webp", 0, 0, 0],
-      ["MNU-15", "Es Jeruk", "Minuman", 4000, "gelas", 1, 1, "/assets/menu/jeruk-dingin.webp", 0, 0, 0],
-    ];
+        ["MNU-01", "Sate Ayam Daging Murni", "Makanan Utama", 2500, "tusuk", 10, 0, null, 1, 1, 0],
+        ["MNU-02", "Lontong Buatan Sendiri", "Pelengkap", 3000, "buah", 1, 0, null, 1, 0, 1],
+        ["MNU-03", "Es Teh Manis / Tawar", "Minuman", 4000, "gelas", 1, 0, null, 1, 0, 0],
+        ["MNU-05", "Kerupuk Kaleng / Putih", "Snack", 2000, "buah", 1, 0, null, 1, 0, 0],
+        ["MNU-07", "Sate 10 Tusuk + Lontong 1", "Makanan Utama", 20000, "porsi", 1, 1, "/assets/menu/sate-10-lontong-white-shadow.webp", 0, 10, 1],
+        ["MNU-08", "Sate 10 Tusuk + Nasi", "Makanan Utama", 21000, "porsi", 1, 1, "/assets/menu/sate-nasi-white-shadow.webp", 0, 10, 0],
+        ["MNU-09", "Sate 10 Tusuk", "Makanan Utama", 18000, "porsi", 1, 1, "/assets/menu/sate-only-white-shadow.webp", 0, 10, 0],
+        ["MNU-10", "Paket Sate 7 Tusuk + Lontong 1", "Makanan Utama", 15000, "porsi", 1, 1, "/assets/menu/sate-paket-lontong-white-shadow.webp", 0, 7, 1],
+        ["MNU-13", "Es Teh", "Minuman", 3000, "gelas", 1, 1, "/assets/menu/teh-dingin.webp", 0, 0, 0],
+        ["MNU-14", "Teh Panas", "Minuman", 3000, "gelas", 1, 1, "/assets/menu/teh-panas.webp", 0, 0, 0],
+        ["MNU-15", "Es Jeruk", "Minuman", 4000, "gelas", 1, 1, "/assets/menu/jeruk-dingin.webp", 0, 0, 0],
+      ];
     for (const m of seedMenus) {
       insertMenu.run(...m, now, now);
     }

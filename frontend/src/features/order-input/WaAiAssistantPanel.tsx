@@ -62,11 +62,10 @@ export function WaAiAssistantPanel({
                     </span>
                 </div>
                 <span
-                    className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${
-                        extraction
-                            ? 'border-emerald-300 bg-emerald-50 font-semibold text-emerald-800'
-                            : 'border-border bg-background text-muted-foreground'
-                    }`}
+                    className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${extraction
+                        ? 'border-emerald-300 bg-emerald-50 font-semibold text-emerald-800'
+                        : 'border-border bg-background text-muted-foreground'
+                        }`}
                 >
                     {extraction ? `Intent: ${extraction.intent}` : 'Siap Analisis'}
                 </span>

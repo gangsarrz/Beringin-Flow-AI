@@ -8,5 +8,4 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
-      - ./data:/app/data
     command: ["bun", "--watch", "src/server.ts"]
