@@ -4,7 +4,7 @@ import { useState } from 'react';
 import type { AiExtractionResult, WaPresetType } from '@/types';
 import { WA_CHAT_PRESETS } from '@/data/presets';
 import { useAppStore } from '@/store/AppStoreContext';
-import { extractOrderFromWaText } from '@/utils/waExtractor';
+import { api, ApiError } from '@/utils/api';
 
 interface WaAiAssistantPanelProps {
     extraction: AiExtractionResult | null;
@@ -19,22 +19,104 @@ export function WaAiAssistantPanel({
     onExtraction,
     onTargetOrderChange,
 }: WaAiAssistantPanelProps) {
-    const { orders, lastExtractedPayload, showToast } = useAppStore();
+    const { orders, menuItems, lastExtractedPayload, showToast } = useAppStore();
     const [rawText, setRawText] = useState('');
+    const [loading, setLoading] = useState(false);
+    const [errorMsg, setErrorMsg] = useState<string | null>(null);
+    const [aiWarning, setAiWarning] = useState<{ message?: string; missingFields?: string[] } | null>(null);
     const [showPayload, setShowPayload] = useState(Boolean(lastExtractedPayload));
     const [showJson, setShowJson] = useState(false);
 
-    const extract = (text = rawText) => {
-        const result = extractOrderFromWaText(text, orders);
-        if (!result) {
+    const extract = async (text = rawText) => {
+        const sanitizedText = text.trim();
+        if (!sanitizedText) {
             showToast('Tempel pesan WhatsApp terlebih dahulu.');
             return;
         }
-        onExtraction(result);
-        setShowPayload(true);
-        showToast(
-            `AI mengekstrak pesan (Intent: ${result.intent}). Silakan verifikasi form.`
-        );
+
+        setLoading(true);
+        setErrorMsg(null);
+        setAiWarning(null);
+
+        try {
+            const res = await api.post<{
+                intent: string;
+                should_extract: boolean;
+                extracted_data: {
+                    sate_qty?: number;
+                    lontong_qty?: number;
+                    addons?: Array<{ name: string; qty: number }>;
+                    pickup_time?: string | null;
+                    notes?: string | null;
+                };
+                missing_fields?: string[];
+                warning_message?: string | null;
+            }>('/api/ai/parse-whatsapp', { sanitized_text: sanitizedText });
+
+            if (res.warning_message || (res.missing_fields && res.missing_fields.length > 0)) {
+                setAiWarning({
+                    message: res.warning_message ?? undefined,
+                    missingFields: res.missing_fields,
+                });
+            }
+
+            if (!res.should_extract || res.intent === 'non_pesanan') {
+                showToast('Pesan terdeteksi sebagai non-pesanan. Tidak ada data yang diekstrak.');
+                return;
+            }
+
+            const rawIntent = res.intent.toLowerCase();
+            const mappedIntent =
+                rawIntent === 'ubah' ? 'UBAH' : rawIntent === 'batal' ? 'BATAL' : 'BARU';
+
+            const matchedAddons = (res.extracted_data?.addons || [])
+                .map((addon) => {
+                    const q = addon.name.toLowerCase();
+                    const found = menuItems.find((m) => m.name.toLowerCase().includes(q) || q.includes(m.name.toLowerCase()));
+                    if (!found) return null;
+                    return {
+                        menuId: found.id,
+                        name: found.name,
+                        price: found.price,
+                        qty: addon.qty,
+                    };
+                })
+                .filter((a): a is NonNullable<typeof a> => a !== null);
+
+            const result: AiExtractionResult = {
+                intent: mappedIntent,
+                sateQty: res.extracted_data?.sate_qty ?? 0,
+                lontongQty: res.extracted_data?.lontong_qty ?? 0,
+                pickupTime: res.extracted_data?.pickup_time ?? '',
+                customerName: '',
+                tehQty: 0,
+                detectedNotes: res.extracted_data?.notes ?? '',
+                matchedOrderId: '',
+                warningMessage: res.warning_message ?? '',
+                payload: {
+                    sateQty: res.extracted_data?.sate_qty ?? 0,
+                    lontongQty: res.extracted_data?.lontong_qty ?? 0,
+                    pickupTime: res.extracted_data?.pickup_time ?? '',
+                    notes: res.extracted_data?.notes ?? '',
+                    addons: matchedAddons,
+                } as unknown as AiExtractionResult['payload'],
+            };
+
+            onExtraction(result);
+            setShowPayload(true);
+            showToast(
+                `AI mengekstrak pesan (Intent: ${res.intent}). Silakan verifikasi form.`
+            );
+        } catch (err) {
+            const msg =
+                err instanceof ApiError
+                    ? err.message
+                    : 'Gagal terhubung ke layanan AI. Silakan isi form secara manual.';
+            setErrorMsg(msg);
+            showToast(msg);
+        } finally {
+            setLoading(false);
+        }
     };
 
     const loadPreset = (type: WaPresetType) => {
@@ -106,10 +188,28 @@ export function WaAiAssistantPanel({
                 />
             </div>
 
+            {errorMsg && (
+                <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+                    {errorMsg}
+                </div>
+            )}
+
+            {aiWarning && (
+                <div className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                    {aiWarning.message && <p className="font-medium">{aiWarning.message}</p>}
+                    {aiWarning.missingFields && aiWarning.missingFields.length > 0 && (
+                        <p className="mt-1">
+                            Perlu dicek manual: {aiWarning.missingFields.join(', ')}
+                        </p>
+                    )}
+                </div>
+            )}
+
             <button
                 type="button"
+                disabled={loading}
                 onClick={() => extract()}
-                className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-md bg-primary px-4 text-xs font-medium text-white shadow-2xs transition-colors hover:bg-[#9A3412] active:bg-[#7C2D12]"
+                className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-md bg-primary px-4 text-xs font-medium text-white shadow-2xs transition-colors hover:bg-[#9A3412] active:bg-[#7C2D12] disabled:cursor-not-allowed disabled:opacity-60"
             >
                 <svg
                     className="h-3.5 w-3.5"
@@ -125,7 +225,7 @@ export function WaAiAssistantPanel({
                         d="M13 10V3L4 14h7v7l9-11h-7z"
                     />
                 </svg>
-                Ekstrak ke Form Pesanan
+                {loading ? 'Menganalisis pesan...' : 'Ekstrak ke Form Pesanan'}
             </button>
 
             {extraction?.warningMessage && (

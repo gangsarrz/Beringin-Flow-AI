@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="frontend/public/assets/brand/logo-header.webp" alt="Logo Sate Beringin Pak Mail" width="320" />
+  <img src="frontend/public/assets/brand/favicon.jpg" alt="Logo Sate Beringin Pak Mail" width="150" />
 
   # Sistem Manajemen Pesanan Terpadu — Sate Beringin Pak Mail
 
