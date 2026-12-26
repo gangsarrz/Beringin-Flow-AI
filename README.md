@@ -11,7 +11,8 @@
   [![Bun & Express](https://img.shields.io/badge/Backend-Bun%20%2B%20Express-FBF0DF?style=flat-square&logo=bun)](https://bun.sh)
   [![FastAPI](https://img.shields.io/badge/AI%20Service-FastAPI-009688?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com)
   [![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?style=flat-square&logo=sqlite)](https://www.sqlite.org)
-  [![Status](https://img.shields.io/badge/Status-MVP%20Development%20(Local)-orange?style=flat-square)](#status-proyek--batasan-mvp)
+  [![Status](https://img.shields.io/badge/Status-Live%20Production-brightgreen?style=flat-square)](https://sateberingin.my.id/)
+  [![Live Demo](https://img.shields.io/badge/Live%20App-sateberingin.my.id-0B57D0?style=flat-square)](https://sateberingin.my.id/)
 </div>
 
 ---
@@ -43,7 +44,7 @@
 
 ## Ringkasan Proyek
 
-**Sistem Manajemen Pesanan Terpadu Sate Beringin Pak Mail** (`Beringin-Flow-AI`) adalah aplikasi *full-stack* berbasis web yang dikembangkan oleh **Tim A26-CS279** dalam program **Asah 2026** (led by Dicoding, supported by GoTo). Saat ini proyek berada pada tahap **MVP Development** dan dijalankan secara **lokal**.
+**Sistem Manajemen Pesanan Terpadu Sate Beringin Pak Mail** (`Beringin-Flow-AI`) adalah aplikasi *full-stack* berbasis web yang dikembangkan oleh **Tim A26-CS279** dalam program **Asah 2026** (led by Dicoding, supported by GoTo). Aplikasi ini telah dideploy secara publik dan dapat diakses langsung melalui **[https://sateberingin.my.id/](https://sateberingin.my.id/)**.
 
 ### Masalah yang Diselesaikan
 Pada jam sibuk, operasional **Sate Beringin Pak Mail** menghadapi beberapa kendala:
@@ -135,7 +136,7 @@ cp 03-ai-service/.env.example 03-ai-service/.env
 
 | Variabel | Fungsi | Wajib | Contoh Aman | Sumber / Catatan |
 | :--- | :--- | :--- | :--- | :--- |
-| `NEXT_PUBLIC_API_URL` | Base URL backend Express | Ya | `http://localhost:3001` | Sesuaikan dengan port `02-backend` |
+| `NEXT_PUBLIC_API_URL` | Base URL backend Express | Ya | `http://localhost:3001` (lokal) / `https://sateberingin.my.id` atau subdomain API (produksi) | Harus di-set sebelum `next build` karena dibundle saat build |
 | `NEXT_PUBLIC_AI_SERVICE_URL` | Base URL layanan AI FastAPI | Opsional | `http://localhost:8000` | Sesuaikan dengan port `03-ai-service` |
 | `NEXT_PUBLIC_APP_NAME` | Nama aplikasi di UI | Opsional | `"Beringin Flow AI"` | Bebas sesuai nama aplikasi |
 
@@ -147,13 +148,13 @@ cp 03-ai-service/.env.example 03-ai-service/.env
 | `HOST` | Host bind server | Ya | `0.0.0.0` | Default `0.0.0.0` |
 | `PORT` | Port internal server backend | Ya | `3001` | Default `3001` |
 | `HOST_PORT` | Port host yang diekspos Docker | Opsional | `3001` | Dipakai oleh `02-backend/compose.yaml` |
-| `CORS_ORIGIN` | Origin frontend yang diizinkan | Ya | `http://localhost:3000` | Harus sama dengan URL akses browser |
+| `CORS_ORIGIN` | Origin frontend yang diizinkan | Ya | `http://localhost:3000` (lokal) / `https://sateberingin.my.id` (produksi) | Harus sama persis dengan URL akses browser (tanpa trailing slash) |
 | `DATABASE_PATH` | Lokasi file database SQLite | Ya | `./data/beringin.db` | Docker memakai `/app/data/beringin.db` |
 | `AUTO_MIGRATE` | Flag auto-migrasi skema DB | Opsional | `true` | Default `true` |
-| `AI_SERVICE_URL` | URL endpoint `03-ai-service` | Ya | `http://localhost:8000` | Catatan: `.env.example` berisi `8001`; ubah ke `8000` agar sesuai port `03-ai-service` |
+| `AI_SERVICE_URL` | URL endpoint `03-ai-service` | Ya | `http://localhost:8000` (lokal) / `http://backend-ai:8000` (Docker) | Sesuai port `03-ai-service` (`8000`) |
 | `DS_SERVICE_URL` | URL layanan Data Science | Opsional | `http://localhost:8002` | Disiapkan untuk integrasi layanan DS |
-| `SERVICE_REQUEST_TIMEOUT_MS` | Timeout panggilan ke service AI (ms) | Opsional | `5000` | Default `5000` |
-| `JWT_SECRET` | Secret penandatanganan token JWT | Ya | `ganti_dengan_string_acak_minimal_32_karakter` | Buat string acak minimal 32 karakter |
+| `SERVICE_REQUEST_TIMEOUT_MS` | Timeout panggilan ke service AI (ms) | Opsional | `30000` | Default di `.env.example` adalah `30000` (fallback kode `5000`) |
+| `JWT_SECRET` | Secret penandatanganan token JWT | Ya | `ganti_dengan_string_acak_minimal_32_karakter` | Wajib diganti dengan string acak kuat di produksi |
 | `JWT_EXPIRES_IN` | Masa berlaku token JWT | Opsional | `12h` | Contoh: `12h`, `1d` |
 
 #### 3. `03-ai-service/.env`
@@ -228,7 +229,7 @@ Jalankan sesuai urutan berikut agar koneksi antar-service langsung siap:
 
 ### Alur Pemakaian Fitur Utama
 
-1. **Masuk ke Aplikasi**: Buka `http://localhost:3000` dan pilih peran (`PEMILIK`, `KASIR`, atau `DAPUR`) pada halaman login.
+1. **Masuk ke Aplikasi**: Buka **[https://sateberingin.my.id/](https://sateberingin.my.id/)** (atau `http://localhost:3000` saat dijalankan lokal) dan pilih peran (`PEMILIK`, `KASIR`, atau `DAPUR`) pada halaman login.
 2. **Input Pesanan**:
    - **Mode On-Site**: Buka tab **+ Input Pesanan**, pilih menu dari katalog, atur jumlah, isi nama pelanggan & waktu ambil, lalu simpan pesanan.
    - **Mode WhatsApp AI**: Tempel teks pesan WhatsApp pada panel ekstraksi AI. Sistem akan memanggil `/api/ai/parse-whatsapp` (yang meneruskan ke `03-ai-service`), menampilkan intent dan hasil ekstraksi (jumlah sate, lontong, catatan, jam ambil), lalu staf memvalidasi sebelum menyimpan.
@@ -371,21 +372,22 @@ npm run build     # Build produksi Next.js
 1. **Docker `03-ai-service` gagal start (`network sate-net declared as external, but could not be found`)**
    - **Solusi:** Jalankan `docker network create sate-net` sebelum `docker compose up -d --build`.
 2. **Ekstraksi WhatsApp gagal / timeout dari Backend ke AI Service**
-   - **Solusi:** Periksa `AI_SERVICE_URL` di `02-backend/.env`. Nilai bawaan di `.env.example` adalah `http://localhost:8001`, sedangkan `03-ai-service` berjalan di port `8000` (`http://localhost:8000` untuk lokal, atau `http://backend-ai:8000` antar container Docker). Pastikan juga `GEMINI_API_KEY` pada `03-ai-service/.env` valid.
+   - **Solusi:** Periksa `AI_SERVICE_URL` di `02-backend/.env` (`http://localhost:8000` untuk lokal, atau `http://backend-ai:8000` antar container Docker). Pastikan juga `SERVICE_REQUEST_TIMEOUT_MS` memadai (misal `30000` ms) dan `GEMINI_API_KEY` pada `03-ai-service/.env` valid.
 3. **Request frontend diblokir CORS atau perubahan menu/kategori hilang setelah refresh**
-   - **Solusi:** Akses frontend lewat `http://localhost:3000` sesuai `CORS_ORIGIN` di `02-backend/.env`, dan pastikan `frontend/.env` sudah berisi `NEXT_PUBLIC_API_URL=http://localhost:3001`.
+   - **Solusi:** Pastikan `CORS_ORIGIN` di `02-backend/.env` cocok dengan origin akses browser (`https://sateberingin.my.id` untuk produksi atau `http://localhost:3000` untuk lokal), dan pastikan `NEXT_PUBLIC_API_URL` sudah di-set sebelum `next build` dijalankan.
 4. **Error `no such column: is_active` atau gagal login setelah update database lama**
    - **Solusi:** Restart `02-backend` agar migrasi otomatis `PRAGMA table_info(users)` di `02-backend/src/db/database.ts` menambahkan kolom `is_active`. Jika tabel `users` masih menyimpan hash lama sebelum pembaruan `bcryptjs`, hapus baris di tabel `users` lalu restart backend agar di-seed ulang dengan hash `bcrypt`.
 
 ### Status Proyek & Batasan MVP
 
-- **Status:** Tahap **MVP Development** (berjalan secara lokal, belum di-deploy ke server publik).
+- **Status:** Tahap **MVP Production** — telah dideploy secara publik di **[https://sateberingin.my.id/](https://sateberingin.my.id/)**.
 - **Di luar cakupan MVP:** Integrasi otomatis WhatsApp Business API (menggunakan *copy-paste* manual), integrasi platform *online delivery* (GoFood/GrabFood/ShopeeFood), manajemen stok bahan baku, sistem akuntansi lengkap, aplikasi mobile native, multi-cabang, dan *payment gateway* otomatis.
 
 ### Privasi & Keamanan Data
 
 - Tidak ada data pribadi (PII) asli pelanggan yang disimpan di repositori atau dataset publik; seluruh dataset pengujian menggunakan data yang telah disamarkan.
-- File database produksi lokal (`.db`), API key, dan secret dikecualikan melalui `.gitignore` dan dikelola lewat `.env`.
+- File database produksi (`.db`), API key, dan secret dikecualikan melalui `.gitignore` dan dikelola lewat `.env`.
+- Untuk deployment publik, pastikan `JWT_SECRET` menggunakan string acak yang kuat dan password akun *seed* default (`owner`, `kasir`, `dapur`) segera diganti atau di-override melalui variabel environment `SEED_*_PASSWORD`.
 
 ### Tim Pengembang (A26-CS279)
 
@@ -400,5 +402,6 @@ npm run build     # Build produksi Next.js
 
 ### Dokumentasi & Tautan
 
+- **Aplikasi Live (Produksi):** [https://sateberingin.my.id/](https://sateberingin.my.id/)
 - **Dokumen Use Case:** [Google Docs — Use Case Sate Beringin Pak Mail](https://docs.google.com/document/d/1HGc3mtFslJ_2Wui4MPxrllh5r1Tihh33yg2jH3C70F8/edit?usp=sharing)
-- **Akses Aplikasi:** Lokal di `http://localhost:3000` (Frontend), `http://localhost:3001` (Backend API), dan `http://localhost:8000/docs` (AI Service Swagger).
+- **Akses Pengembangan Lokal:** `http://localhost:3000` (Frontend), `http://localhost:3001` (Backend API), dan `http://localhost:8000/docs` (AI Service Swagger).
