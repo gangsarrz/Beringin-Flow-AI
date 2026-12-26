@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="frontend/public/assets/brand/logo-header.webp" alt="Logo Sate Beringin Pak Mail" width="320" />
+  <img src="frontend/public/assets/brand/favicon.jpg" alt="Logo Sate Beringin Pak Mail" width="150" />
 
   # Sistem Manajemen Pesanan Terpadu — Sate Beringin Pak Mail
 
@@ -7,123 +7,398 @@
 
   [![Asah 2026](https://img.shields.io/badge/Program-Asah%202026-0B57D0?style=flat-square)](https://dicoding.com)
   [![Team ID](https://img.shields.io/badge/Team%20ID-A26--CS279-1B4332?style=flat-square)](#tim-pengembang-a26-cs279)
-  [![Next.js](https://img.shields.io/badge/Framework-Next.js-000000?style=flat-square&logo=next.js)](https://nextjs.org)
+  [![Next.js](https://img.shields.io/badge/Frontend-Next.js%2016-000000?style=flat-square&logo=next.js)](https://nextjs.org)
+  [![Bun & Express](https://img.shields.io/badge/Backend-Bun%20%2B%20Express-FBF0DF?style=flat-square&logo=bun)](https://bun.sh)
+  [![FastAPI](https://img.shields.io/badge/AI%20Service-FastAPI-009688?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com)
   [![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?style=flat-square&logo=sqlite)](https://www.sqlite.org)
-  [![Status](https://img.shields.io/badge/Status-MVP%20Development-orange?style=flat-square)](#jadwal-pengerjaan-4-minggu)
+  [![Status](https://img.shields.io/badge/Status-MVP%20Development%20(Local)-orange?style=flat-square)](#status-proyek--batasan-mvp)
 </div>
 
 ---
 
-## Deskripsi Singkat
+## Daftar Isi
 
-**Sistem Manajemen Pesanan Terpadu Sate Beringin Pak Mail** adalah aplikasi *full-stack* berbasis web yang dikembangkan oleh **Tim A26-CS279** dalam program **Asah 2026** (led by Dicoding, supported by GoTo). Sistem ini menjadi pusat pengelolaan pesanan secara *real-time* untuk mengatasi kendala pencatatan manual dan pesan *pre-order* WhatsApp berformat teks bebas.
-
-Dibangun menggunakan **Next.js** (sebagai *frontend* sekaligus *backend*) dan **SQLite** sebagai basis data yang ringan serta mudah dikelola, sistem ini juga mengintegrasikan **AI Pipeline (Klasifikasi Intent & Ekstraksi Entitas)** untuk membantu pemilik usaha, staf/kasir, dan bagian dapur mengurangi risiko pesanan terlewat, kesalahan produksi, pemborosan bahan baku, serta ketidakakuratan penagihan.
-
----
-
-## Latar Belakang & Masalah
-
-Pada jam sibuk, **Sate Beringin Pak Mail** menghadapi beberapa kendala operasional:
-- Pesanan masuk melalui WhatsApp dalam format teks bebas (campuran Bahasa Indonesia, Jawa, singkatan, dan emoji).
-- Pesanan langsung (*on-site*) masih dicatat secara manual di buku atau papan tulis.
-- Perubahan jumlah, waktu pengambilan, dan pembatalan pesanan disampaikan secara lisan ke dapur sehingga berisiko tidak tercatat dengan baik dan menimbulkan duplikasi atau kesalahan produksi.
-
----
-
-## Fitur Utama (MVP)
-
-1. **Pemrosesan Pesan WhatsApp Berbasis AI (Copy-Paste + AI Pipeline)**
-   - Staf menyalin teks pesan pesanan WhatsApp ke aplikasi.
-   - **Klasifikasi Intent** mengidentifikasi jenis pesan: `pesanan baru`, `ubah`, `batal`, atau `non-pesanan`.
-   - **Ekstraksi Entitas (Generative AI)** mengubah teks bebas Bahasa Indonesia/Jawa menjadi data JSON terstruktur (menu, jumlah, catatan, jam ambil) dan menandai *field* wajib yang masih kosong.
-   - **Form Pratinjau & Validasi Staf** memastikan data sudah akurat sebelum disimpan ke database.
-2. **Input Pesanan On-Site**
-   - Formulir ringan dan ramah HP untuk mencatat transaksi langsung di toko oleh staf/kasir.
-3. **Manajemen Perubahan & Pembatalan Terhubung**
-   - Memperbarui jumlah sate, lontong, atau waktu pengambilan yang langsung terhubung ke *record* pesanan lama tanpa duplikasi data.
-4. **Dashboard Antrean Dapur & Akumulasi Produksi Real-Time**
-   - Menampilkan antrean pesanan terurut berdasarkan jam pengambilan secara *real-time*.
-   - Menghitung otomatis akumulasi total tusuk sate dan lontong yang harus diproduksi.
-   - Pembaruan status produksi: `pending` → `diproses` → `selesai`.
-5. **Modul Kasir & Cetak Nota Thermal**
-   - Menghitung total tagihan otomatis (*pay-at-the-end*), memperbarui status pembayaran menjadi `Lunas`, serta mencetak nota/ringkasan produksi format thermal ringan.
-6. **Analisis Data & Rekomendasi Produksi (Data Science)**
-   - Menyajikan *insight* jam sibuk, pola pesanan rombongan, dan rasio revisi/batal bagi pemilik usaha.
+1. [Ringkasan Proyek](#ringkasan-proyek)
+2. [Cara Instalasi dan Penyiapan Proyek](#cara-instalasi-dan-penyiapan-proyek)
+   - [Prasyarat (Prerequisites)](#prasyarat-prerequisites)
+   - [Langkah Instalasi](#langkah-instalasi)
+   - [Konfigurasi Environment](#konfigurasi-environment)
+   - [Penyiapan Database & Model AI](#penyiapan-database--model-ai)
+   - [Cara Menjalankan Aplikasi](#cara-menjalankan-aplikasi)
+3. [Petunjuk Penggunaan](#petunjuk-penggunaan)
+   - [Alur Pemakaian Fitur Utama](#alur-pemakaian-fitur-utama)
+   - [Contoh Request & Response API](#contoh-request--response-api)
+   - [Verifikasi Aplikasi Berjalan](#verifikasi-aplikasi-berjalan)
+4. [Informasi Penting Lainnya Terkait Proyek](#informasi-penting-lainnya-terkait-proyek)
+   - [Arsitektur, Struktur Folder & Tech Stack](#arsitektur-struktur-folder--tech-stack)
+   - [Ringkasan Endpoint API & Skema Database](#ringkasan-endpoint-api--skema-database)
+   - [Pengujian & Build](#pengujian--build)
+   - [Troubleshooting Singkat](#troubleshooting-singkat)
+   - [Status Proyek & Batasan MVP](#status-proyek--batasan-mvp)
+   - [Privasi & Keamanan Data](#privasi--keamanan-data)
+   - [Tim Pengembang (A26-CS279)](#tim-pengembang-a26-cs279)
+   - [Dokumentasi & Tautan](#dokumentasi--tautan)
 
 ---
 
-## Alur Penggunaan Sistem
+## Ringkasan Proyek
 
-1. **Penerimaan Pesanan:** Pelanggan memesan lewat WhatsApp (*pre-order*) atau datang langsung (*on-site*).
-2. **Pemrosesan & Konfirmasi:** Pesan WhatsApp diproses oleh layanan FastAPI AI dan divalidasi oleh staf; pesanan *on-site* diinput manual dan dikonfirmasi staf.
-3. **Penyimpanan & Pengelolaan:** Pesanan tersimpan di database **SQLite** melalui *API Route / Server Actions* **Next.js** dan tampil di dashboard antrean.
-4. **Proses Produksi:** Dapur memantau antrean serta akumulasi produksi, lalu memperbarui status pesanan (`pending` → `diproses` → `selesai`).
-5. **Pembayaran & Penyelesaian:** Kasir melihat rincian tagihan, mencetak nota thermal, dan memperbarui status pembayaran menjadi `Lunas`.
+**Sistem Manajemen Pesanan Terpadu Sate Beringin Pak Mail** (`Beringin-Flow-AI`) adalah aplikasi *full-stack* berbasis web yang dikembangkan oleh **Tim A26-CS279** dalam program **Asah 2026** (led by Dicoding, supported by GoTo). Saat ini proyek berada pada tahap **MVP Development** dan dijalankan secara **lokal**.
+
+### Masalah yang Diselesaikan
+Pada jam sibuk, operasional **Sate Beringin Pak Mail** menghadapi beberapa kendala:
+- Pesanan *pre-order* masuk lewat WhatsApp dalam format teks bebas (campuran Bahasa Indonesia, Jawa, singkatan, dan emoji).
+- Transaksi langsung (*on-site*) dicatat secara manual di buku atau papan tulis.
+- Revisi jumlah, perubahan jam ambil, dan pembatalan sering disampaikan secara lisan ke dapur sehingga berisiko menimbulkan duplikasi, salah produksi, atau kesalahan penagihan.
+
+### Target Pengguna
+- **Pemilik (`PEMILIK` / `owner`)**: memantau ringkasan penjualan, jam sibuk, manajemen menu & kategori, manajemen akun pengguna, serta pengaturan nota.
+- **Staf Kasir (`KASIR` / `kasir`)**: menginput pesanan *on-site* maupun WhatsApp, memproses pembayaran, dan mencetak nota thermal.
+- **Staf Dapur (`DAPUR` / `dapur`)**: memantau antrean pesanan berdasarkan jam pengambilan dan akumulasi produksi tusuk sate & lontong.
+
+### Fitur Utama yang Sudah Berjalan
+1. **Ekstraksi Pesan WhatsApp Berbasis AI**: klasifikasi intent (`pesanan_baru`, `ubah`, `batal`, `non_pesanan`) dengan model `LinearSVC` (`scikit-learn`) dan ekstraksi entitas JSON menggunakan Gemini API, lengkap dengan form pratinjau/validasi staf.
+2. **Input Pesanan On-Site**: form transaksi cepat berbasis katalog menu dan keranjang.
+3. **Dashboard Antrean Dapur Real-Time**: pengurutan pesanan berdasarkan jam ambil, akumulasi total tusuk sate & lontong, serta pembaruan status (`PENDING` → `DIPROSES` → `SELESAI` / `DIBATALKAN`).
+4. **Modul Kasir & Cetak Nota Thermal**: perhitungan total/kembalian, pelunasan pembayaran, pengaturan layout struk (`58mm` / `80mm`), dan cetak nota via browser.
+5. **Manajemen Menu & Kategori (CRUD)**: tambah, ubah, hapus kategori (beserta ikon & warna) dan item menu (beserta foto & status ketersediaan stok).
+6. **Rekap & Insight Pemilik**: ringkasan metrik pesanan dan analitik periode (`DAILY`, `WEEKLY`, `MONTHLY`).
 
 ---
 
-## Arsitektur & Tech Stack
+## Cara Instalasi dan Penyiapan Proyek
 
-| Lapisan | Teknologi | Fungsi |
+### Prasyarat (Prerequisites)
+
+| Kebutuhan | Versi / Catatan | Digunakan Oleh |
 | :--- | :--- | :--- |
-| **Frontend & Backend** | **Next.js** | Antarmuka web ringan (ramah HP), API Routes / Server Actions, autentikasi peran, dan logika transaksi |
-| **Database** | **SQLite** | Penyimpanan lokal/terpadu yang ringan untuk data pesanan, status produksi, dan transaksi |
-| **AI Service** | FastAPI | REST API terpisah untuk serving model klasifikasi intent & ekstraksi GenAI |
-| **Machine Learning** | scikit-learn / Model Teks Pralatih | Klasifikasi intent pesan WhatsApp |
-| **Generative AI** | Gemini API | Ekstraksi entitas pesanan (Indonesia & Jawa) ke format JSON |
-| **Data Science** | Pandas, Jupyter / Google Colab | *Data wrangling*, anonimisasi, dan EDA |
-| **Deployment** | Vercel / VPS & Render / Railway | Hosting untuk aplikasi web dan layanan AI |
+| **Bun** | `>= 1.x` (image Docker memakai `oven/bun:1-slim` / `1-alpine`) | `02-backend` (wajib), `frontend` (opsional/Docker) |
+| **Node.js & npm** | `>= 20` | `frontend` (jika dijalankan lokal tanpa Bun) |
+| **Python & pip** | `>= 3.12` (image Docker memakai `python:3.12-slim`) | `03-ai-service`, `04-data-science` |
+| **Docker & Docker Compose** | Versi terbaru (opsional) | Menjalankan seluruh service via container |
+| **Gemini API Key** | Akun Google AI Studio | `03-ai-service` (ekstraksi entitas WhatsApp) |
 
----
+### Langkah Instalasi
 
-## Batasan Sistem (Di Luar Cakupan MVP)
+1. **Clone repositori dan masuk ke direktori proyek:**
+   ```bash
+   git clone <URL_REPOSITORI_GITHUB_ANDA>
+   cd Beringin-Flow-AI
+   ```
 
-Fitur berikut **tidak termasuk** dalam pengembangan MVP 4 minggu:
-- Integrasi otomatis langsung dengan WhatsApp Business API (menggunakan *copy-paste* manual).
-- Integrasi platform *online delivery* (GoFood, GrabFood, Shopee Food).
-- Manajemen stok bahan baku dan inventaris restoran.
-- Sistem akuntansi dan laporan keuangan lengkap.
-- Aplikasi mobile native (Android/iOS) dan sistem multi-cabang.
-- *Payment gateway* / pembayaran online otomatis.
-- Chatbot layanan pelanggan di luar proses pemesanan.
+2. **Instalasi dependensi Backend (`02-backend`):**
+   ```bash
+   cd 02-backend
+   bun install
+   cd ..
+   ```
 
----
+3. **Instalasi dependensi Frontend (`frontend`):**
+   ```bash
+   cd frontend
+   npm install
+   # atau: bun install
+   cd ..
+   ```
 
-## Privasi & Keamanan Data
+4. **Instalasi dependensi AI Service (`03-ai-service`):**
+   ```bash
+   cd 03-ai-service
+   python -m venv .venv
+   # Windows (PowerShell):
+   .venv\Scripts\Activate.ps1
+   # Linux/macOS:
+   # source .venv/bin/activate
+   pip install -r requirements.txt
+   cd ..
+   ```
 
-- **Tidak ada data pribadi (PII) asli** pelanggan (nama, nomor WhatsApp, alamat) yang disimpan di dalam repositori ini, README, atau dataset publik.
-- Seluruh dataset latih dan pengujian menggunakan data yang telah disamarkan dengan *placeholder* (`NAMA`, `ALAMAT`, `NOMOR`) atau data contoh fiktif.
-- File database SQLite lokal produksi (`.db` / `.sqlite`), API Key, dan kredensial dikelola melalui *environment variables* (`.env`) dan dikecualikan lewat `.gitignore`.
-- Saat memanggil layanan AI, hanya teks pesanan yang dikirim tanpa menyertakan nomor telepon pelanggan.
+### Konfigurasi Environment
 
----
+Salin berkas `.env.example` menjadi `.env` di masing-masing service:
 
-## Jadwal Pengerjaan (4 Minggu)
+```powershell
+# Windows PowerShell
+Copy-Item frontend\.env.example frontend\.env
+Copy-Item 02-backend\.env.example 02-backend\.env
+Copy-Item 03-ai-service\.env.example 03-ai-service\.env
+```
 
-| Minggu | Periode | Fokus Utama | Target Hasil |
+```bash
+# Linux / macOS
+cp frontend/.env.example frontend/.env
+cp 02-backend/.env.example 02-backend/.env
+cp 03-ai-service/.env.example 03-ai-service/.env
+```
+
+#### 1. `frontend/.env`
+
+| Variabel | Fungsi | Wajib | Contoh Aman | Sumber / Catatan |
+| :--- | :--- | :--- | :--- | :--- |
+| `NEXT_PUBLIC_API_URL` | Base URL backend Express | Ya | `http://localhost:3001` | Sesuaikan dengan port `02-backend` |
+| `NEXT_PUBLIC_AI_SERVICE_URL` | Base URL layanan AI FastAPI | Opsional | `http://localhost:8000` | Sesuaikan dengan port `03-ai-service` |
+| `NEXT_PUBLIC_APP_NAME` | Nama aplikasi di UI | Opsional | `"Beringin Flow AI"` | Bebas sesuai nama aplikasi |
+
+#### 2. `02-backend/.env`
+
+| Variabel | Fungsi | Wajib | Contoh Aman | Sumber / Catatan |
+| :--- | :--- | :--- | :--- | :--- |
+| `NODE_ENV` | Mode runtime Express | Ya | `development` | `development` atau `production` |
+| `HOST` | Host bind server | Ya | `0.0.0.0` | Default `0.0.0.0` |
+| `PORT` | Port internal server backend | Ya | `3001` | Default `3001` |
+| `HOST_PORT` | Port host yang diekspos Docker | Opsional | `3001` | Dipakai oleh `02-backend/compose.yaml` |
+| `CORS_ORIGIN` | Origin frontend yang diizinkan | Ya | `http://localhost:3000` | Harus sama dengan URL akses browser |
+| `DATABASE_PATH` | Lokasi file database SQLite | Ya | `./data/beringin.db` | Docker memakai `/app/data/beringin.db` |
+| `AUTO_MIGRATE` | Flag auto-migrasi skema DB | Opsional | `true` | Default `true` |
+| `AI_SERVICE_URL` | URL endpoint `03-ai-service` | Ya | `http://localhost:8000` | Catatan: `.env.example` berisi `8001`; ubah ke `8000` agar sesuai port `03-ai-service` |
+| `DS_SERVICE_URL` | URL layanan Data Science | Opsional | `http://localhost:8002` | Disiapkan untuk integrasi layanan DS |
+| `SERVICE_REQUEST_TIMEOUT_MS` | Timeout panggilan ke service AI (ms) | Opsional | `5000` | Default `5000` |
+| `JWT_SECRET` | Secret penandatanganan token JWT | Ya | `ganti_dengan_string_acak_minimal_32_karakter` | Buat string acak minimal 32 karakter |
+| `JWT_EXPIRES_IN` | Masa berlaku token JWT | Opsional | `12h` | Contoh: `12h`, `1d` |
+
+#### 3. `03-ai-service/.env`
+
+| Variabel | Fungsi | Wajib | Contoh Aman | Sumber / Catatan |
+| :--- | :--- | :--- | :--- | :--- |
+| `GEMINI_API_KEY` | API key untuk ekstraksi entitas GenAI | Ya | `AIzaSy...` | Diperoleh dari Google AI Studio |
+
+### Penyiapan Database & Model AI
+
+- **Database SQLite (`02-backend`)**: Tidak memerlukan perintah migrasi manual. Saat `02-backend` dijalankan, fungsi `getDb()` di `02-backend/src/db/database.ts` otomatis membuat tabel, menjalankan migrasi kolom yang diperlukan, serta mengisi data awal (*seed*) jika tabel masih kosong.
+- **Akun Seed Default** (tersedia setelah backend pertama kali menyala):
+
+| Username | Role | Password Default | Env Override (Opsional) |
 | :--- | :--- | :--- | :--- |
-| **Minggu 1** | 20 Nov – 26 Nov 2026 | Pengumpulan & pelabelan chat, *data dictionary*, desain DB SQLite & mockup, kontrak API | Dataset berlabel, skema DB, repositori, kontrak API |
-| **Minggu 2** | 27 Nov – 3 Des 2026 | *Data wrangling*, pelatihan & perbandingan model, endpoint AI, input *on-site* | Analisis awal, 2 model terbandingkan, endpoint AI & CRUD dasar |
-| **Minggu 3** | 4 Des – 10 Des 2026 | Integrasi REST API ke form pratinjau, dashboard antrean, status dapur, kasir, deployment | Alur utama berjalan *end-to-end* |
-| **Minggu 4** | 11 Des – 18 Des 2026 | Pengujian menyeluruh, UAT bersama UMKM, perbaikan *bug*, dokumentasi | Aplikasi stabil & siap didemonstrasikan |
+| `owner` | `owner` | `SatePemilik2026!` | `SEED_PEMILIK_PASSWORD` |
+| `kasir` | `kasir` | `SateKasir2026!` | `SEED_KASIR_PASSWORD` |
+| `dapur` | `dapur` | `SateDapur2026!` | `SEED_DAPUR_PASSWORD` |
+
+- **Model Klasifikasi Intent (`03-ai-service`)**: Model pralatih sudah tersedia di `03-ai-service/models/best_intent_model.joblib` sehingga langsung siap dipakai tanpa melatih ulang.
+
+### Cara Menjalankan Aplikasi
+
+#### Opsi A — Menjalankan Secara Lokal (3 Terminal)
+
+Jalankan sesuai urutan berikut agar koneksi antar-service langsung siap:
+
+1. **Terminal 1 — AI Service (`http://localhost:8000`)**
+   ```bash
+   cd 03-ai-service
+   # pastikan virtual environment aktif
+   uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+   ```
+
+2. **Terminal 2 — Backend API (`http://localhost:3001`)**
+   ```bash
+   cd 02-backend
+   bun run dev
+   ```
+
+3. **Terminal 3 — Frontend Web (`http://localhost:3000`)**
+   ```bash
+   cd frontend
+   npm run dev
+   ```
+
+#### Opsi B — Menjalankan dengan Docker Compose
+
+1. Buat Docker network eksternal `sate-net` (dibutuhkan oleh `03-ai-service/docker-compose.yml`):
+   ```bash
+   docker network create sate-net
+   ```
+
+2. Build dan jalankan seluruh container:
+   ```bash
+   # 1. AI Service (port 8000)
+   cd 03-ai-service && docker compose up -d --build && cd ..
+
+   # 2. Backend (port 3001)
+   cd 02-backend && docker compose up -d --build && cd ..
+
+   # 3. Frontend (port 3000)
+   cd frontend && docker compose up -d --build && cd ..
+   ```
+
+> [!NOTE]
+> Jika mengakses UI secara lokal, buka `http://localhost:3000` (bukan `127.0.0.1:3000`) agar sesuai dengan `CORS_ORIGIN` default di `02-backend/.env`. Dokumentasi Swagger AI Service tersedia di `http://localhost:8000/docs`.
 
 ---
 
-## Tim Pengembang (A26-CS279)
+## Petunjuk Penggunaan
+
+### Alur Pemakaian Fitur Utama
+
+1. **Masuk ke Aplikasi**: Buka `http://localhost:3000` dan pilih peran (`PEMILIK`, `KASIR`, atau `DAPUR`) pada halaman login.
+2. **Input Pesanan**:
+   - **Mode On-Site**: Buka tab **+ Input Pesanan**, pilih menu dari katalog, atur jumlah, isi nama pelanggan & waktu ambil, lalu simpan pesanan.
+   - **Mode WhatsApp AI**: Tempel teks pesan WhatsApp pada panel ekstraksi AI. Sistem akan memanggil `/api/ai/parse-whatsapp` (yang meneruskan ke `03-ai-service`), menampilkan intent dan hasil ekstraksi (jumlah sate, lontong, catatan, jam ambil), lalu staf memvalidasi sebelum menyimpan.
+3. **Pemantauan Dapur**: Buka tab **Dashboard Antrean** untuk melihat urutan pesanan berdasarkan jam pengambilan dan total akumulasi produksi sate/lontong. Ubah status dari `PENDING` → `DIPROSES` → `SELESAI`.
+4. **Pembayaran & Cetak Nota**: Pada pesanan yang siap dibayar, buka modal **Kasir**, pilih metode pembayaran, konfirmasi pelunasan, lalu klik cetak untuk mencetak struk thermal (`58mm` atau `80mm`). Pengaturan header/footer dan urutan blok struk bisa diubah di tab **Nota & Printer**.
+5. **Kelola Menu & Kategori**: Pada tab **Kelola Menu**, gunakan tombol **Kelola Kategori** untuk CRUD kategori/ikon/warna dan **+ Tambah Menu Baru** untuk menambah atau memperbarui item menu.
+
+### Contoh Request & Response API
+
+#### 1. Login untuk Mendapatkan Token JWT (`POST /api/auth/login`)
+```bash
+curl -X POST http://localhost:3001/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"kasir","password":"SateKasir2026!"}'
+```
+Contoh response (`200 OK`):
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "user": {
+    "id": "5b194e71-cd12-4183-9b3a-abc302f163d7",
+    "username": "kasir",
+    "full_name": "Staf Kasir",
+    "name": "Staf Kasir",
+    "role": "kasir"
+  }
+}
+```
+
+#### 2. Mengambil Daftar Menu Terproteksi JWT (`GET /api/menus`)
+```bash
+curl http://localhost:3001/api/menus \
+  -H "Authorization: Bearer <TOKEN_JWT>"
+```
+
+#### 3. Ekstraksi Pesan WhatsApp Langsung ke AI Service (`POST /api/ai/v1/parse-whatsapp`)
+```bash
+curl -X POST http://localhost:8000/api/ai/v1/parse-whatsapp \
+  -H "Content-Type: application/json" \
+  -d '{"sanitized_text":"Mas pesen sate 20 tusuk sama lontong 2 ya, ambil jam 5 sore"}'
+```
+
+### Verifikasi Aplikasi Berjalan
+
+Pastikan ketiga layanan merespons dengan normal:
+
+```bash
+# 1. Cek Backend API
+curl http://localhost:3001/api/v1/health
+# Output: {"status":"ok","service":"beringin-flow-backend","timestamp":"..."}
+
+# 2. Cek AI Service
+curl http://localhost:8000/health
+# Output: {"status":"ok","service":"backend-ai"}
+
+# 3. Cek Frontend
+# Buka http://localhost:3000 di browser
+```
+
+---
+
+## Informasi Penting Lainnya Terkait Proyek
+
+### Arsitektur, Struktur Folder & Tech Stack
+
+```mermaid
+flowchart LR
+  U["Pengguna (Pemilik / Kasir / Dapur)"] --> FE["Frontend\nNext.js 16 (:3000)"]
+  FE -->|REST API + JWT| BE["Backend\nBun + Express 4 (:3001)"]
+  BE --> DB[("SQLite\nberingin.db")]
+  BE -->|POST /api/ai/v1/parse-whatsapp| AI["AI Service\nFastAPI (:8000)"]
+  AI --> ML["LinearSVC\nbest_intent_model.joblib"]
+  AI --> GEM["Gemini API\n(google-genai)"]
+```
+
+```text
+Beringin-Flow-AI/
+├── frontend/                  # Aplikasi web Next.js 16 (App Router, React 19, Tailwind CSS)
+│   ├── public/assets/         # Aset gambar brand (favicon, logo) & ilustrasi menu
+│   ├── src/
+│   │   ├── app/               # Layout, global CSS (@media print thermal), entry page
+│   │   ├── features/          # Modul UI: auth, queue, order-input, cashier, menu, owner-summary, receipt-settings
+│   │   ├── services/          # Klien REST API (apiServices.ts)
+│   │   ├── store/             # State management (AppStoreContext & reducers)
+│   │   └── utils/             # Fetch wrapper, formatter mata uang, kalkulasi pesanan
+│   ├── Dockerfile
+│   └── docker-compose.yml
+├── 02-backend/                # REST API Express 4 + Bun + SQLite (bun:sqlite)
+│   ├── src/
+│   │   ├── db/database.ts     # Skema SQLite, auto-migrasi, & seed awal
+│   │   ├── integrations/      # Klien integrasi ke 03-ai-service
+│   │   ├── middlewares/       # Auth JWT, authorize RBAC, errorHandler, requestLogger
+│   │   ├── modules/           # Route handlers: auth, users, orders, menus, categories, owner, receipt, ai, health
+│   │   └── app.ts & server.ts # Setup Express (JSON limit 10mb), CORS, Helmet, & entry point server
+│   ├── tests/integration/     # Integration test API (bun test)
+│   ├── Dockerfile
+│   └── compose.yaml
+├── 03-ai-service/             # Layanan AI Python 3.12 + FastAPI
+│   ├── app/                   # main.py, classifier.py (LinearSVC), extractor.py (google-genai), schemas.py
+│   ├── models/                # Model terlatih best_intent_model.joblib
+│   ├── requirements.txt
+│   ├── Dockerfile
+│   └── docker-compose.yml
+└── 04-data-science/           # Skrip EDA Python (Pandas, NumPy, Matplotlib) & laporan analisis PDF
+```
+
+### Ringkasan Endpoint API & Skema Database
+
+- **Skema Tabel SQLite (`02-backend/src/db/database.ts`)**: `users`, `sessions`, `categories`, `menus`, `orders`, `order_addons`, dan `receipt_settings`.
+- **Endpoint Utama Backend (`02-backend/src/routes/index.ts`)**:
+  - `GET /health` & `GET /api/v1/health` — *Health check* backend
+  - `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me` — Autentikasi JWT
+  - `GET/POST/PUT/PATCH/DELETE /api/users` — Manajemen pengguna
+  - `GET/POST/PUT/DELETE /api/categories` — CRUD kategori menu
+  - `GET/POST/PUT/PATCH/DELETE /api/menus` — CRUD menu & status ketersediaan
+  - `GET/POST/PATCH/DELETE /api/orders` — CRUD pesanan, status produksi (`/:id/status`), & pembayaran (`/:id/pay`)
+  - `GET /api/owner/summary` — Ringkasan metrik & tren pesanan pemilik
+  - `GET/PUT /api/receipt-settings` — Konfigurasi nota thermal
+  - `POST /api/ai/parse-whatsapp` — Proxy ekstraksi WhatsApp ke `03-ai-service`
+
+### Pengujian & Build
+
+**Backend (`02-backend`):**
+```bash
+cd 02-backend
+bun test          # Menjalankan integration tests (bun:test)
+bun run typecheck # Pengecekan TypeScript (tsc --noEmit)
+```
+
+**Frontend (`frontend`):**
+```bash
+cd frontend
+npx tsc --noEmit  # Pengecekan tipe TypeScript
+npm run lint      # Linting ESLint
+npm run build     # Build produksi Next.js
+```
+
+### Troubleshooting Singkat
+
+1. **Docker `03-ai-service` gagal start (`network sate-net declared as external, but could not be found`)**
+   - **Solusi:** Jalankan `docker network create sate-net` sebelum `docker compose up -d --build`.
+2. **Ekstraksi WhatsApp gagal / timeout dari Backend ke AI Service**
+   - **Solusi:** Periksa `AI_SERVICE_URL` di `02-backend/.env`. Nilai bawaan di `.env.example` adalah `http://localhost:8001`, sedangkan `03-ai-service` berjalan di port `8000` (`http://localhost:8000` untuk lokal, atau `http://backend-ai:8000` antar container Docker). Pastikan juga `GEMINI_API_KEY` pada `03-ai-service/.env` valid.
+3. **Request frontend diblokir CORS atau perubahan menu/kategori hilang setelah refresh**
+   - **Solusi:** Akses frontend lewat `http://localhost:3000` sesuai `CORS_ORIGIN` di `02-backend/.env`, dan pastikan `frontend/.env` sudah berisi `NEXT_PUBLIC_API_URL=http://localhost:3001`.
+4. **Error `no such column: is_active` atau gagal login setelah update database lama**
+   - **Solusi:** Restart `02-backend` agar migrasi otomatis `PRAGMA table_info(users)` di `02-backend/src/db/database.ts` menambahkan kolom `is_active`. Jika tabel `users` masih menyimpan hash lama sebelum pembaruan `bcryptjs`, hapus baris di tabel `users` lalu restart backend agar di-seed ulang dengan hash `bcrypt`.
+
+### Status Proyek & Batasan MVP
+
+- **Status:** Tahap **MVP Development** (berjalan secara lokal, belum di-deploy ke server publik).
+- **Di luar cakupan MVP:** Integrasi otomatis WhatsApp Business API (menggunakan *copy-paste* manual), integrasi platform *online delivery* (GoFood/GrabFood/ShopeeFood), manajemen stok bahan baku, sistem akuntansi lengkap, aplikasi mobile native, multi-cabang, dan *payment gateway* otomatis.
+
+### Privasi & Keamanan Data
+
+- Tidak ada data pribadi (PII) asli pelanggan yang disimpan di repositori atau dataset publik; seluruh dataset pengujian menggunakan data yang telah disamarkan.
+- File database produksi lokal (`.db`), API key, dan secret dikecualikan melalui `.gitignore` dan dikelola lewat `.env`.
+
+### Tim Pengembang (A26-CS279)
 
 | ID | Nama Lengkap | Learning Path | Peran Utama |
 | :--- | :--- | :--- | :--- |
-| `FS321B6Y0654` | Gangsar Rizkiyansah | Full-Stack (FS) | Desain Database SQLite, Autentikasi, Backend Next.js & Dashboard Antrean |
-| `FS013B6X1674` | Sri Wulandari | Full-Stack (FS) | Antarmuka Next.js (Ringan), Dashboard Dapur & Modul Kasir |
+| `FS321B6Y0654` | Gangsar Rizkiyansah | Full-Stack (FS) | Desain Database SQLite, Autentikasi, Backend & Dashboard Antrean |
+| `FS013B6X1674` | Sri Wulandari | Full-Stack (FS) | Antarmuka Web Next.js, Dashboard Dapur & Modul Kasir |
 | `DS312B6X1414` | Orisa Illa Sativa | Data Science (DS) | Pengumpulan Data, Anonimisasi & *Data Dictionary* |
 | `DS312B6X1313` | Nadia Putri Anggraini | Data Science (DS) | *Exploratory Data Analysis* (EDA) & Rekomendasi Produksi |
 | `AE321B6Y0865` | Kartiko Damarjati | AI Engineering (AE) | Ekstraksi Entitas GenAI & REST API Layanan AI (FastAPI) |
 | `AE312B6X0386` | Connary Zahra Rameyzanawa | AI Engineering (AE) | Model Klasifikasi Intent & Evaluasi Komparatif |
 
----
-
-## Dokumentasi & Tautan
+### Dokumentasi & Tautan
 
 - **Dokumen Use Case:** [Google Docs — Use Case Sate Beringin Pak Mail](https://docs.google.com/document/d/1HGc3mtFslJ_2Wui4MPxrllh5r1Tihh33yg2jH3C70F8/edit?usp=sharing)
-- **Prototipe UI / Live Demo:** *(Tambahkan tautan publik setelah deployment)*
+- **Akses Aplikasi:** Lokal di `http://localhost:3000` (Frontend), `http://localhost:3001` (Backend API), dan `http://localhost:8000/docs` (AI Service Swagger).
