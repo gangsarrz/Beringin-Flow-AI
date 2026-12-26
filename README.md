@@ -403,5 +403,6 @@ npm run build     # Build produksi Next.js
 ### Dokumentasi & Tautan
 
 - **Aplikasi Live (Produksi):** [https://sateberingin.my.id/](https://sateberingin.my.id/)
-- **Dokumen Use Case:** [Google Docs — Use Case Sate Beringin Pak Mail](https://docs.google.com/document/d/1HGc3mtFslJ_2Wui4MPxrllh5r1Tihh33yg2jH3C70F8/edit?usp=sharing)
+- **Dokumen Use Case:** [Google Drive — Use Case Sate Beringin Pak Mail](https://drive.google.com/file/d/1PKdci_L0VSJHp4nRzi2s4Eqlcktl2lQD/view?usp=sharing)
+- **Dokumen Project Plan:** [Google Drive — Project Plan Sate Beringin Pak Mail](https://drive.google.com/file/d/1i88zg7e5WdO1OdRUFJrzb1MekvoW3dz_/view?usp=sharing)
 - **Akses Pengembangan Lokal:** `http://localhost:3000` (Frontend), `http://localhost:3001` (Backend API), dan `http://localhost:8000/docs` (AI Service Swagger).
