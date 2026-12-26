@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="frontend/public/assets/brand/favicon.jpg" alt="Logo Sate Beringin Pak Mail" width="150" />
+  <img src="01-frontend/public/assets/brand/favicon.jpg" alt="Logo Sate Beringin Pak Mail" width="150" />
 
   # Sistem Manajemen Pesanan Terpadu — Sate Beringin Pak Mail
 
@@ -73,8 +73,8 @@ Pada jam sibuk, operasional **Sate Beringin Pak Mail** menghadapi beberapa kenda
 
 | Kebutuhan | Versi / Catatan | Digunakan Oleh |
 | :--- | :--- | :--- |
-| **Bun** | `>= 1.x` (image Docker memakai `oven/bun:1-slim` / `1-alpine`) | `02-backend` (wajib), `frontend` (opsional/Docker) |
-| **Node.js & npm** | `>= 20` | `frontend` (jika dijalankan lokal tanpa Bun) |
+| **Bun** | `>= 1.x` (image Docker memakai `oven/bun:1-slim` / `1-alpine`) | `02-backend` (wajib), `01-frontend` (opsional/Docker) |
+| **Node.js & npm** | `>= 20` | `01-frontend` (jika dijalankan lokal tanpa Bun) |
 | **Python & pip** | `>= 3.12` (image Docker memakai `python:3.12-slim`) | `03-ai-service`, `04-data-science` |
 | **Docker & Docker Compose** | Versi terbaru (opsional) | Menjalankan seluruh service via container |
 | **Gemini API Key** | Akun Google AI Studio | `03-ai-service` (ekstraksi entitas WhatsApp) |
@@ -94,9 +94,9 @@ Pada jam sibuk, operasional **Sate Beringin Pak Mail** menghadapi beberapa kenda
    cd ..
    ```
 
-3. **Instalasi dependensi Frontend (`frontend`):**
+3. **Instalasi dependensi Frontend (`01-frontend`):**
    ```bash
-   cd frontend
+   cd 01-frontend
    npm install
    # atau: bun install
    cd ..
@@ -120,19 +120,19 @@ Salin berkas `.env.example` menjadi `.env` di masing-masing service:
 
 ```powershell
 # Windows PowerShell
-Copy-Item frontend\.env.example frontend\.env
+Copy-Item 01-frontend\.env.example 01-frontend\.env
 Copy-Item 02-backend\.env.example 02-backend\.env
 Copy-Item 03-ai-service\.env.example 03-ai-service\.env
 ```
 
 ```bash
 # Linux / macOS
-cp frontend/.env.example frontend/.env
+cp 01-frontend/.env.example 01-frontend/.env
 cp 02-backend/.env.example 02-backend/.env
 cp 03-ai-service/.env.example 03-ai-service/.env
 ```
 
-#### 1. `frontend/.env`
+#### 1. `01-frontend/.env`
 
 | Variabel | Fungsi | Wajib | Contoh Aman | Sumber / Catatan |
 | :--- | :--- | :--- | :--- | :--- |
@@ -197,7 +197,7 @@ Jalankan sesuai urutan berikut agar koneksi antar-service langsung siap:
 
 3. **Terminal 3 — Frontend Web (`http://localhost:3000`)**
    ```bash
-   cd frontend
+   cd 01-frontend
    npm run dev
    ```
 
@@ -217,7 +217,7 @@ Jalankan sesuai urutan berikut agar koneksi antar-service langsung siap:
    cd 02-backend && docker compose up -d --build && cd ..
 
    # 3. Frontend (port 3000)
-   cd frontend && docker compose up -d --build && cd ..
+   cd 01-frontend && docker compose up -d --build && cd ..
    ```
 
 > [!NOTE]
@@ -307,7 +307,7 @@ flowchart LR
 
 ```text
 Beringin-Flow-AI/
-├── frontend/                  # Aplikasi web Next.js 16 (App Router, React 19, Tailwind CSS)
+├── 01-frontend/               # Aplikasi web Next.js 16 (App Router, React 19, Tailwind CSS)
 │   ├── public/assets/         # Aset gambar brand (favicon, logo) & ilustrasi menu
 │   ├── src/
 │   │   ├── app/               # Layout, global CSS (@media print thermal), entry page
@@ -359,9 +359,9 @@ bun test          # Menjalankan integration tests (bun:test)
 bun run typecheck # Pengecekan TypeScript (tsc --noEmit)
 ```
 
-**Frontend (`frontend`):**
+**Frontend (`01-frontend`):**
 ```bash
-cd frontend
+cd 01-frontend
 npx tsc --noEmit  # Pengecekan tipe TypeScript
 npm run lint      # Linting ESLint
 npm run build     # Build produksi Next.js
