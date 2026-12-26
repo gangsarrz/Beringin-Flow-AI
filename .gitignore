@@ -28,6 +28,9 @@ coverage/
 *.db-wal
 *.db-shm
 
+# Bug reports
+report bug/
+
 # Python
 *.py[cod]
 *.egg-info/

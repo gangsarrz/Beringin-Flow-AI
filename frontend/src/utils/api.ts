@@ -1,5 +1,5 @@
 export const API_BASE_URL =
-    process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, '') || 'http://localhost:3001';
+    process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, '') || 'https://api.sateberingin.my.id';
 
 export class ApiError extends Error {
     status: number;
