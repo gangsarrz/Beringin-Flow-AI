@@ -1,7 +1,7 @@
 <div align="center">
   <img src="01-frontend/public/assets/brand/favicon.jpg" alt="Logo Sate Beringin Pak Mail" width="150" />
 
-  # Sistem Manajemen Pesanan Terpadu — Sate Beringin Pak Mail
+  # Sistem Manajemen Pesanan Terpadu Sate Beringin Pak Mail
 
   **Real-Time Order Management System untuk Efisiensi Pre-Order WhatsApp dan Transaksi On-Site**
 
